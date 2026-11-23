@@ -44,7 +44,7 @@ const desc = 'email, SMS, push, and onsite messaging without duplicate offers. S
       <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
       <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
       <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
+      <p>SMS is scarce urgency — not a parallel blast channel. Email silence does not authorize SMS. Before any cart text, check separate SMS marketing permission, current opt-out and purchase state, quiet hours, and whether another sender already owns this recovery attempt.</p>
       <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
       <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
       <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
@@ -54,8 +54,9 @@ const desc = 'email, SMS, push, and onsite messaging without duplicate offers. S
       <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Cross-channel coordination respects review submission and tier before promo.</p>
       <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Cross-channel coordination caps texts at one per intent window; quiet hours enforced.</p>
       <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Cross-channel coordination audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Cross-channel coordination documented before winback migrates.</p>
+      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; welcome+cart first, with a queue inventory, one active sender per flow, and a rollback owner. Use fourteen days only as an illustrative observation window; retire the old sender after its scheduled jobs, retries, and late events are accounted for. Cross-channel coordination documented before winback migrates.</p>
         <h2>Implementation playbook (four weeks)</h2>
+        <p>This is an illustrative sequence, not a launch deadline. Advance only after consent mapping, queue ownership and current-state exclusions are verified. At dispatch, recheck purpose-specific channel permission, suppression, purchase and offer state; fail closed on stale or missing data. Transfer pending jobs explicitly, cancel old schedules and retries, and deduplicate replays with a stable event-and-flow key. Keep required service messages separate from marketing suppression.</p>
         <p><strong>Week 1:</strong> Inventory every customer-facing touchpoint for cross channel coordination. Assign one owner per layer.</p>
         <p><strong>Week 2:</strong> Define suppressions and consent mapping before scaling sends.</p>
         <p><strong>Week 3:</strong> Launch one deliverable with QA on mobile, gift buyers, and subscription states.</p>
@@ -79,32 +80,33 @@ const desc = 'email, SMS, push, and onsite messaging without duplicate offers. S
         <h3>Capture layer: Privy, Justuno</h3>
         <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Cross-channel coordination, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you distinguish attributed orders from incremental contribution and name the evidence that tests whether capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
         <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Cross-channel coordination, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you distinguish attributed orders from incremental contribution and name the evidence that tests whether lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
         <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Cross-channel coordination, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you distinguish attributed orders from incremental contribution and name the evidence that tests whether sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
         <h3>Proof layer: Yotpo</h3>
         <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Cross-channel coordination, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you distinguish attributed orders from incremental contribution and name the evidence that tests whether proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
         <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
         <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Cross-channel coordination, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you distinguish attributed orders from incremental contribution and name the evidence that tests whether loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
         <h3>Merchandising: Justuno onsite</h3>
         <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Cross-channel coordination, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you distinguish attributed orders from incremental contribution and name the evidence that tests whether merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
         <h3>Analytics: Shopify + platform</h3>
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Cross-channel coordination, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you distinguish attributed orders from incremental contribution and name the evidence that tests whether analytics improved margin last month? If not, pause new installs until measurement exists.</p>
         <h2>90-day implementation roadmap</h2>
+        <p>The repeated checkpoints below are a planning backlog, not twenty-four weeks inside ninety days or a requirement to relaunch every flow weekly. Select work by dependencies and capacity. SMS branches require independent SMS permission and current dispatch checks; email silence is not eligibility. A holdout needs a defined unit, comparable control and sufficient volume and observation time before drawing causal conclusions.</p>
         <p>
   <strong>Week 1:</strong> Stack sprint for Cross-channel coordination — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <p>
@@ -154,7 +156,7 @@ const desc = 'email, SMS, push, and onsite messaging without duplicate offers. S
         <p>
   <strong>Week 24:</strong> Stack sprint for Cross-channel coordination — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <h2>Pricing and stack economics for Cross-channel coordination</h2>
-        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Cross-channel coordination decisions should survive a finance review, not only a marketing demo.</p>
+        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. As a hypothetical comparison, a $400/mo stack might outperform a $150/mo stack, but only measured incremental contribution after matched costs can establish that. Include the same period, audience, send volume, discounts, returns, message/carrier fees, implementation, support and operator time in both cases; $8k/mo of incremental margin is an assumption to test, not an observed result. Cross-channel coordination decisions should survive a finance review, not only a marketing demo.</p>
         <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
         <h2>Cross-links for stack due diligence</h2>
         <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
@@ -185,15 +187,15 @@ const desc = 'email, SMS, push, and onsite messaging without duplicate offers. S
       </article>
       <article class="prose-shopify mt-12 max-w-4xl card">
       <h2>What this actually costs at your volume</h2>
-      <p>Pricing pages are a starting quote, not a contract. Build a twelve-month model with your real contact growth, send calendar, SMS volume, and seat count, and include the app fees of every layer that touches the same shopper. Verify current numbers on official pricing pages — this page deliberately does not quote figures that age badly.</p>
-      <p>Include failure costs: duplicate messages from missing suppressions, discount leakage to existing purchasers, and the hours your team spends reconciling platform attribution against Shopify net sales. Those line items routinely exceed the difference between two headline tiers.</p>
+      <p>Pricing pages are a starting quote, not a contract. Build a twelve-month model with your real contact growth, send calendar, SMS volume, and seat count, and include the app fees of every layer that touches the same shopper. Verify current numbers on official pricing pages — any figures elsewhere on this page remain unverified examples or supplier claims until checked against current terms.</p>
+      <p>Include failure costs: duplicate messages from missing suppressions, discount leakage to existing purchasers, and the hours your team spends reconciling platform attribution against Shopify net sales. Estimate those line items rather than assuming they exceed the difference between headline tiers.</p>
       <h2>Decision table</h2>
       <div class="overflow-x-auto"><table class="data-table">
       <thead><tr><th>If your bottleneck is…</th><th>Lean toward</th><th>Why it matters</th></tr></thead>
       <tbody>
-      <tr><td>Consent clarity and purchaser suppression</td><td>The tool that reads Shopify order state natively</td><td>Buyers should exit promo flows the day they purchase</td></tr>
+      <tr><td>Consent clarity and purchaser suppression</td><td>The tool that reads Shopify order state natively</td><td>Recheck current purchase and suppression state before dispatch; cancel obsolete acquisition offers while retaining required service messages</td></tr>
       <tr><td>Welcome and cart recovery depth</td><td>The tool your marketer can edit without a ticket</td><td>Sale-week editability is the real feature</td></tr>
-      <tr><td>SMS urgency after email silence</td><td>A dedicated SMS layer with shared suppression</td><td>One cart text beats three channels screaming one coupon</td></tr>
+      <tr><td>SMS eligibility after email silence</td><td>A dedicated SMS layer with shared suppression</td><td>Silence grants no SMS permission; check channel opt-in, current state and the single recovery owner</td></tr>
       <tr><td>Proof and loyalty handoffs</td><td>The tool that reads review and tier state</td><td>Winback offers should respect loyalty status</td></tr>
       <tr><td>Peak-season governance</td><td>The tool with visible exclusions and collision controls</td><td>BFCM punishes undocumented suppressions</td></tr>
       <tr><td>Reporting you can defend to finance</td><td>The tool that reconciles with Shopify net sales</td><td>Platform last-click is not margin</td></tr>
@@ -202,14 +204,14 @@ const desc = 'email, SMS, push, and onsite messaging without duplicate offers. S
       <h2>Consent, suppression, and margin checklist</h2>
       <ul>
       <li>Export consent timestamps and popup source tags before changing any sender</li>
-      <li>Suppress existing purchasers from acquisition offers the same day the order syncs</li>
+      <li>Recheck current order state before acquisition dispatch and cancel obsolete queued offers; define a safe pause when order sync is stale</li>
       <li>Share one suppression calendar across email, SMS, and onsite layers</li>
       <li>Cap discounts by cart value and customer discount-sensitivity history</li>
-      <li>Enforce SMS quiet hours and TCPA-safe opt-in language at checkout</li>
+      <li>Review applicable SMS consent and quiet-hour requirements; checkout language alone is not a compliance guarantee</li>
       <li>Read subscription pause, skip, and failed-payment state before replenishment sends</li>
-      <li>Exclude gift buyers from post-purchase replenishment and winback</li>
+      <li>Use reliable gift signals to exclude recipient-specific replenishment; keep relevant gift-buyer follow-up and required order service messages</li>
       <li>Exclude employees, wholesale accounts, and test orders from lifecycle metrics</li>
-      <li>Sunset unengaged profiles 30–90 days before peak season</li>
+      <li>Treat 30–90 days as a planning example; define inactivity from meaningful activity and buying cycles, retain opt-out records and service-message eligibility</li>
       <li>Reconcile platform-attributed revenue with Shopify net sales weekly</li>
       <li>Track app costs as a percentage of contribution margin, not of revenue</li>
       <li>Run a holdout on one flow per quarter if volume allows</li>
