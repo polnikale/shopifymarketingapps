@@ -1,97 +1,243 @@
 import type { UseCasePlaybookContent } from './types';
 
 export const abandonedCart: UseCasePlaybookContent = {
-  slug: 'abandoned-cart',
-  heroSubtitle:
-    'Cart recovery is a cross-stack coordination play — Sequenzy lifecycle owns timing and suppressions while Privy offer caps, Postscript SMS urgency, Yotpo proof, and Marsello loyalty state determine what the shopper sees, not three independent discounts firing on the same cart.',
-  tldrPicks: [
-    { label: 'Lifecycle', tool: 'Sequenzy', reason: 'Tiered cart recovery with stack suppressions' },
-    { label: 'Data depth', tool: 'Klaviyo', reason: 'Variant inventory and CLV-tiered incentives' },
-    { label: 'SMS urgency', tool: 'Postscript', reason: 'Cart nudge after email silence only' },
-    { label: 'Proof', tool: 'Yotpo', reason: 'UGC in cart email one before discount' },
+  "slug": "abandoned-cart",
+  "heroSubtitle": "Design cart recovery around demonstrated checkout events, current permission and purchase exits. Assign one promotional queue owner and test handoffs before combining email, SMS, reviews or loyalty.",
+  "tldrPicks": [
+    {
+      "label": "Starting point",
+      "tool": "Existing Shopify setup",
+      "reason": "Demonstrate checkout entry and purchase exit before adding a sender"
+    },
+    {
+      "label": "Integration gate",
+      "tool": "Candidate lifecycle sender",
+      "reason": "Prove event delivery, recoverable links and queue cancellation"
+    },
+    {
+      "label": "SMS gate",
+      "tool": "Eligible SMS provider",
+      "reason": "Use permission and purchase state, not unopened email, to assess eligibility"
+    },
+    {
+      "label": "Creative test",
+      "tool": "Approved product content",
+      "reason": "Verify review rights and SKU relevance before including proof"
+    }
   ],
-  intro: [
-    'Abandoned cart recovery on a full marketing stack is not a single automation checkbox — it is the highest-collision moment in your entire retention system. The shopper may have accepted a Privy popup offer, entered a welcome series, browsed three SKUs with Yotpo reviews loaded, and holds Marsello points — then abandons cart. Cart recovery only works when Sequenzy (or your lifecycle layer) reads all of that state before email one fires.',
-    'Timing standard for most Shopify categories: email one at 1 hour with product proof and cart contents, email two at 24 hours with objection handling, SMS at 4 hours only if opted in and email one unopened, stop immediately on purchase. High-AOV stores delay incentive to email three; impulse low-AOV may compress timing but still respect offer caps.',
-    'Variant inventory check is non-negotiable before any cart send. Fashion, beauty, and home goods stacks that email out-of-stock cart variants destroy trust faster than no email. Klaviyo and Sequenzy both need Shopify inventory sync at variant level — cart recovery pauses or swaps SKU when stock hits zero.',
-    'Discount tiering by cart value prevents margin leaks. $35 cart and $350 cart should not receive identical 15% codes. Segment: under $50 modest or no incentive, $50–200 proof-first, $200+ education and financing before discount. Document max discount depth in collision calendar.',
-    'Suppression rules define stack maturity. Cart recovery excludes: recent purchasers (7 days), active welcome series with same offer, wholesale/trade tags, employees, out-of-stock carts, VIP segments with pending personal outreach, gift registry edge cases, subscription first orders.',
-    'Privy popup offer collision is the weekly failure mode. If popup delivered 10% and cart email offers 10%, shopper learns to abandon intentionally. Collision calendar row: popup code active → cart email one shows social proof only, no duplicate code.',
-    'Postscript SMS after email silence — never parallel 15% on email and SMS same hour. One intent window, one offer maximum. Apply the sending-time, permission and frequency rules for the recipient and channel before every text; this is an operational requirement, not legal advice. Mobile purchase share alone does not establish a case for SMS; evaluate incremental contribution, eligibility and message cost.',
-    'Yotpo proof in cart email one for consideration categories — installation photos for furniture, fit reviews for apparel, taste testimonials for food gifts. Proof before discount is a proposed creative test; no completed test or measured lift is established here.',
-    'Marsello loyalty points display only when enrolled and points balance > 0 — showing empty loyalty module to first-time cart abandoners adds noise. Loyalty-earn reminder acceptable in email two for enrolled profiles only.',
-    'Subscription and replenishment collision: active Recharge subscriber abandoning one-time add-on cart is valid recovery target; abandoning subscribed SKU they already receive monthly is not. Read subscription status before send.',
-    'Analytics measure recovery rate, margin after discount, revenue per abandoned cart, SMS vs email recovery split, and incremental recovery on holdout cohort — not platform last-click alone. Finance reconciles recovered orders in Shopify weekly.',
-    'BFCM week: tighten cart discount caps, extend SMS quiet hours, suppress cart for recent full-price purchasers, document VIP exclusions. Cart recovery volume spikes — deliverability and collision risk spike with it.',
+  "intro": [
+    "First distinguish a cart event from an abandoned checkout. Record what the installed integration actually emits, how a permitted customer is identified and whether a valid recovery link survives price or variant changes. An anonymous cart is not automatically a contactable customer.",
+    "Choose delays using observed checkout-to-purchase intervals, product consideration and the recipient time zone. Start with a documented hypothesis and compare alternatives. No universal one-hour, four-hour or next-day schedule is established by this playbook.",
+    "Before each queued promotion, recheck purchase completion and recipient eligibility. Exercise delayed and duplicated order events in a test account. Record cancellation latency and the fallback when the receiving sender cannot cancel a queued message.",
+    "Check variant availability and price as close to sending as the integration permits. If live data is unavailable, avoid availability promises and use a link that lets the shopper inspect current options. Do not silently swap a personalized or selected variant.",
+    "Base any incentive on expected contribution after product, fulfillment, returns and messaging cost. Cart value alone does not determine margin. Compare a no-incentive reminder with a policy-approved offer; do not infer deliberate abandonment from recovery rate alone.",
+    "Create purpose-specific exclusion rules. A completed purchase exits its obsolete recovery queue; a recent unrelated purchase, trade account or subscription does not automatically invalidate a new cart. Validate each exclusion against the actual order and account context.",
+    "Reconcile existing welcome and popup offers by code, expiry and redemption state. If the integrations cannot share that state reliably, assign the offer to one flow or use a reminder without a second incentive. Two identical codes do not necessarily stack; test the actual checkout behavior.",
+    "Consider SMS only where current channel permission, sending-time rules and frequency policy permit it. An unopened email does not prove the shopper ignored it and is not permission for a text. Test incremental value against email-only where the sample can support a comparison.",
+    "Use approved product information or relevant reviews only when usage rights, moderation and variant relevance are established. Demonstrate the data feed and template fallback; no automatic review-to-sender integration is assumed.",
+    "If loyalty information is available, verify enrollment and balance freshness. Omit the module when state is unknown. A points balance must not be presented as a guaranteed redeemable discount without checking program terms.",
+    "For subscriptions, distinguish a duplicate recurring item from an intentional one-time addition. Use current subscription and order state where available; otherwise offer a management or support path rather than inferring duplication from SKU alone.",
+    "During sales, test current price, offer expiry, stock fallback and queued-message cancellation again. Keep a named operator responsible for pausing the flow when these checks fail. Reconcile attributed orders with Shopify and finance before reporting results."
   ],
-  scenarios: [
-    { name: 'Fashion variant cart', description: 'Inventory check → Yotpo fit review in email one → related in-stock variant if primary OOS → Postscript at 4h if unopened → no discount email one.' },
-    { name: 'Beauty replenishment cart', description: 'Subscription status check → routine reminder tone if replenishment SKU → exclude if active subscriber → modest incentive email two only for cold segment.' },
-    { name: 'High-AOV sectional', description: 'Dimensions module email one → financing badge email two → 5% max email three for 7+ day consideration → Postscript only after 48h silence.' },
-    { name: 'POD personalized cart', description: 'Personalized preview image email one → complete design CTA → 10% margin cap email two → no SMS unless high opt-in.' },
-    { name: 'B2B trade account', description: 'Suppress consumer cart recovery entirely — route to rep notification in ActiveCampaign if cart value exceeds MOQ threshold.' },
-    { name: 'Subscription box add-on', description: 'Recover one-time add-on only → suppress if abandoning duplicate of subscribed SKU → preview content not discount in email one.' },
+  "scenarios": [
+    {
+      "name": "Fashion variant cart",
+      "description": "Confirm selected size and current options; use approved fit guidance. If unavailable, link to current options without promising a substitute or holding inventory."
+    },
+    {
+      "name": "Beauty replenishment cart",
+      "description": "Distinguish one-time purchase from an active recurring order. Use declared preferences and approved usage guidance; do not infer depletion."
+    },
+    {
+      "name": "High-AOV sectional",
+      "description": "Offer dimensions, delivery terms and a consultation path. Use measured consideration intervals and actual financing policies before testing an incentive."
+    },
+    {
+      "name": "POD personalized cart",
+      "description": "Verify preview accuracy and whether the design can still be resumed. Model contribution after production and discount before presenting an offer."
+    },
+    {
+      "name": "B2B trade account",
+      "description": "Check account approval, MOQ and rep ownership. Choose a service follow-up or permitted promotion based on the account process rather than blanket suppression."
+    },
+    {
+      "name": "Subscription box add-on",
+      "description": "Check whether the cart is an intentional add-on, replacement or duplicate recurring item. Provide a management route when subscription state is unclear."
+    }
   ],
-  checklist: [
-    'Variant inventory verified before every cart send',
-    'Popup offer collision checked — no duplicate code email one',
-    'Recent purchaser suppression 7 days active',
-    'Welcome series overlap exclusion documented',
-    'Wholesale/trade/employee tags excluded',
-    'Cart value tier discount rules configured',
-    'Yotpo proof block in email one for consideration categories',
-    'SMS branch at 4h post-email-one if opt-in and unopened',
-    'SMS quiet hours and frequency cap enforced',
-    'Stop trigger on purchase within 1 hour',
-    'Holdout 5% monthly for incrementality measurement',
-    'Shopify reconciliation of recovered revenue weekly',
+  "checklist": [
+    "Document cart versus checkout entry event and contact identity",
+    "Test recoverable links on mobile and after price changes",
+    "Recheck permission and purchase status before each send",
+    "Measure queue cancellation latency under delayed order events",
+    "Reconcile popup and welcome offer validity and redemption",
+    "Define inventory freshness and unavailable-item fallback",
+    "Check review rights and template fallback before adding proof",
+    "Select SMS recipients by eligibility, never email opens alone",
+    "Apply recipient sending-time and frequency rules",
+    "Document offer contribution and maximum exposure",
+    "Size any randomized comparison for a defined outcome and uncertainty",
+    "Reconcile distinct recovered orders and costs with finance"
   ],
-  stackMapTitle: 'Six-layer abandoned cart stack map',
-  stackLayers: [
-    { name: 'Capture offer state', tools: 'Privy, Justuno', role: 'Know if popup offer already delivered before cart incentive fires.', playbookFit: 'Cart email one suppresses duplicate discount if popup code redeemed or shown in session.', failureMode: 'Popup 10% + cart 10% same session — trains intentional abandonment.', operatorTest: 'Collision audit: zero duplicate offers same session last month.' },
-    { name: 'Lifecycle execution', tools: 'Sequenzy', role: 'Tiered cart emails, inventory gates, suppression orchestration, stop-on-purchase.', playbookFit: 'Sequenzy owns timing, branches, and cross-layer suppressions.', failureMode: 'Static 3-email discount escalation regardless of cart value or category.', operatorTest: 'Recovery margin after discount — not just recovery rate.' },
-    { name: 'Inventory and catalog', tools: 'Klaviyo, Shopify', role: 'Variant stock check, dynamic cart contents, substitute SKU logic.', playbookFit: 'OOS primary variant triggers alternate recommendation or pause.', failureMode: 'Email shows abandoned SKU that is out of stock.', operatorTest: 'Zero OOS cart emails sent last 30 days.' },
-    { name: 'SMS urgency', tools: 'Postscript, Omnisend', role: 'Single cart text after email silence with same offer cap rules.', playbookFit: '4h post-email-one if unopened; quiet hours; opt-in only.', failureMode: 'SMS discount duplicates email discount same afternoon.', operatorTest: 'SMS recovery margin positive vs SMS cost.' },
-    { name: 'Proof layer', tools: 'Yotpo', role: 'Social proof in email one before incentive layer.', playbookFit: 'Category-matched UGC/reviews for cart SKU.', failureMode: 'Discount-first cart with no trust assets on high-consideration SKU.', operatorTest: 'Email one full-price recovery rate with proof block.' },
-    { name: 'Analytics', tools: 'Shopify, Klaviyo', role: 'Recovery rate, margin after discount, holdout incrementality, SMS split.', playbookFit: 'Weekly finance reconciliation of recovered orders.', failureMode: 'Platform-attributed recovery without margin context.', operatorTest: 'Holdout cohort documented monthly.' },
+  "stackMapTitle": "Six-layer abandoned cart stack map",
+  "stackLayers": [
+    {
+      "name": "Offer state",
+      "tools": "Existing capture and checkout systems",
+      "role": "Reconcile code validity and redemption.",
+      "playbookFit": "Use one offer owner if state cannot be shared.",
+      "failureMode": "Conflicting or expired offers.",
+      "operatorTest": "Exercise existing-code and expired-code checkouts."
+    },
+    {
+      "name": "Lifecycle execution",
+      "tools": "Sender that passes integration tests",
+      "role": "Own one recovery queue and purchase exits.",
+      "playbookFit": "Demonstrate idempotent entry and cancellation.",
+      "failureMode": "Duplicate events or stale queued promotions.",
+      "operatorTest": "Replay an entry event and complete an order while queued."
+    },
+    {
+      "name": "Catalog context",
+      "tools": "Shopify and verified integration",
+      "role": "Provide current variant and price context.",
+      "playbookFit": "Avoid availability promises when freshness is unknown.",
+      "failureMode": "Stale price or unavailable selected variant.",
+      "operatorTest": "Change price and stock between entry and send."
+    },
+    {
+      "name": "SMS eligibility",
+      "tools": "Verified SMS provider",
+      "role": "Apply current permission and sending policy.",
+      "playbookFit": "Compare with email-only when measurement is feasible.",
+      "failureMode": "Treating an unopened email as permission.",
+      "operatorTest": "Opt out during a queued delay and confirm cancellation."
+    },
+    {
+      "name": "Product proof",
+      "tools": "Approved content and verified review feed",
+      "role": "Provide relevant, authorized product information.",
+      "playbookFit": "Test proof against an appropriate comparison.",
+      "failureMode": "Wrong SKU, missing rights or broken dynamic module.",
+      "operatorTest": "Render missing-review and changed-variant cases."
+    },
+    {
+      "name": "Measurement",
+      "tools": "Shopify order ledger and finance",
+      "role": "Deduplicate orders and reconcile contribution.",
+      "playbookFit": "Report attribution separately from randomized estimates.",
+      "failureMode": "Counting the same order in multiple channels.",
+      "operatorTest": "Reconcile order IDs, refunds and message costs."
+    }
   ],
-  timingGovernance: [
-    'Email one: 1 hour post-abandon — proof and cart contents, no discount unless cold low-AOV segment policy.',
-    'Email two: 24 hours — objection handling, loyalty state if enrolled, tiered incentive if policy allows.',
-    'Email three: 48–72 hours — final incentive for discount-sensitive segment only; exclude full-price loyalists.',
-    'SMS: 4 hours after email one if unopened and opted in — never before email one.',
-    'Sale week: reduce max discount depth; extend suppressions for recent full-price buyers.',
+  "timingGovernance": [
+    "Define the abandonment event and observation window before choosing delays.",
+    "Use checkout-to-order distributions and recipient time zones to propose a schedule.",
+    "Recheck purchase, permission, offer and catalog state after every delay.",
+    "Do not branch SMS on unopened email; use eligible intent and a tested contact policy.",
+    "Retest sale changes and pause recovery when expiry or cancellation checks fail."
   ],
-  measurement: [
-    'Primary: recovered sales before discounts and returns, less discounts, returns and matched product, fulfillment and messaging costs gives contribution in currency. Recovery rate multiplied by a margin percentage is not a currency contribution.',
-    'Secondary: email one recovery without incentive — proof path performance.',
-    'SMS split: incremental recovery from SMS vs email-only holdout.',
-    'Guardrail: intentional abandonment proxy — recovery rate spike with margin drop signals over-discounting.',
+  "measurement": [
+    "Primary: recovered sales before discounts and returns, less discounts, returns and matched product, fulfillment and messaging costs gives contribution in currency. Recovery rate multiplied by a margin percentage is not a currency contribution.",
+    "Report distinct recovered orders per eligible abandoned checkout with a stated observation window; deduplicate channels.",
+    "Compare randomized groups only when sample size, baseline rate and minimum useful effect justify the design; report uncertainty and contamination. No fixed holdout percentage guarantees a reliable estimate.",
+    "Monitor unsubscribe, complaints, offer cost and cancellations. A recovery-rate increase with lower contribution warrants investigation, not a causal claim about shopper intent."
   ],
-  relatedPlaybooks: [
-    'Upstream: <a class="link" href="/use-cases/browse-abandonment">browse abandonment</a> — suppress cart if browse flow active with conflicting offer.',
-    'Governance: <a class="link" href="/use-cases/discount-strategy">discount strategy</a>, <a class="link" href="/guides/cross-channel-coordination">cross-channel coordination</a>.',
-    'Vertical: <a class="link" href="/for/fashion">fashion</a>, <a class="link" href="/for/high-aov">high-AOV</a> cart variants.',
+  "relatedPlaybooks": [
+    "Upstream: <a class=\"link\" href=\"/use-cases/browse-abandonment\">browse abandonment</a> — coordinate intent and offer priority with cart recovery.",
+    "Governance: <a class=\"link\" href=\"/use-cases/discount-strategy\">discount strategy</a>, <a class=\"link\" href=\"/guides/cross-channel-coordination\">cross-channel coordination</a>.",
+    "Vertical: <a class=\"link\" href=\"/for/fashion\">fashion</a>, <a class=\"link\" href=\"/for/high-aov\">high-AOV</a> cart variants."
   ],
-  faqs: [
-    { question: 'Best stack for Shopify cart recovery?', answer: 'Sequenzy lifecycle execution with Privy offer awareness, Klaviyo inventory/CLV depth, Postscript SMS after silence, Yotpo proof in email one. Governance doc mandatory.' },
-    { question: 'When should cart recovery email fire?', answer: 'Email one at 1h, email two at 24h, SMS at 4h after email one unopened if opted in. Adjust for high-AOV — slower incentive.' },
-    { question: 'Should cart recovery always discount?', answer: 'No. Email one proof-first for consideration categories. Tier incentive by cart value and segment. Popup collision check always.' },
-    { question: 'How prevent popup + cart double discount?', answer: 'Collision calendar + Privy offer state in lifecycle trigger. Cart email one skips code if popup already delivered.' },
-    { question: 'SMS cart recovery rules?', answer: 'After email silence, same offer cap, quiet hours, opt-in only. One SMS per cart intent window.' },
-    { question: 'Out-of-stock cart items?', answer: 'Pause send or recommend in-stock substitute — never email OOS variant.' },
-    { question: 'Cart vs welcome overlap?', answer: 'Suppress cart promo if subscriber in welcome with same offer. Priority: welcome completes or offer cap applies.' },
-    { question: 'Measure cart recovery how?', answer: 'Recovery rate, margin after discount, holdout incrementality, Shopify-reconciled revenue.' },
-    { question: 'Shopify Email enough?', answer: 'Assess the exact entry event, purchase exit, permission and offer rules available in your Shopify setup. Shopify Email should not be rejected on an unsupported blanket capability claim; add another tool only for a demonstrated gap.' },
-    { question: 'B2B cart recovery?', answer: 'Suppress consumer recovery on trade accounts — notify rep instead for MOQ carts.' },
-    { question: 'Subscription cart abandon?', answer: 'Recover one-time add-ons; suppress if cart duplicates active subscription SKU.' },
-    { question: 'Audit frequency?', answer: 'Quarterly timing and discount review; immediately after popup, catalog, or subscription logic changes.' },
+  "faqs": [
+    {
+      "question": "Best stack for Shopify cart recovery?",
+      "answer": "Use the existing Shopify setup as a starting point. Add a sender only after demonstrating required events, purchase exits, permissions and recovery links; no universal best stack is established."
+    },
+    {
+      "question": "When should cart recovery email fire?",
+      "answer": "Choose delays from observed purchase intervals and recipient time zones, then test a documented schedule. Recheck eligibility and purchase state after each delay."
+    },
+    {
+      "question": "Should cart recovery always discount?",
+      "answer": "No. Compare a useful reminder with a policy-approved offer and measure contribution after variable costs."
+    },
+    {
+      "question": "How prevent popup + cart double discount?",
+      "answer": "Check code validity, expiry and redemption. If state sharing is unreliable, keep one offer owner or omit a second incentive."
+    },
+    {
+      "question": "SMS cart recovery rules?",
+      "answer": "Require current SMS eligibility, sending-time and frequency checks. Unopened email is not evidence of inattention or SMS permission."
+    },
+    {
+      "question": "Out-of-stock cart items?",
+      "answer": "Check current options and avoid stock promises when data is stale. Link to current choices; do not silently substitute selected variants."
+    },
+    {
+      "question": "Cart vs welcome overlap?",
+      "answer": "Assign priority by purpose and current state. Avoid duplicate incentives without blocking necessary service messages."
+    },
+    {
+      "question": "Measure cart recovery how?",
+      "answer": "Reconcile distinct orders and contribution with finance. Separate attribution from any adequately powered randomized estimate."
+    },
+    {
+      "question": "Shopify Email enough?",
+      "answer": "Assess the exact entry event, purchase exit, permission and offer rules available in your Shopify setup. Shopify Email should not be rejected on an unsupported blanket capability claim; add another tool only for a demonstrated gap."
+    },
+    {
+      "question": "B2B cart recovery?",
+      "answer": "Follow account approval, MOQ and rep policy; trade status alone is not a blanket exclusion."
+    },
+    {
+      "question": "Subscription cart abandon?",
+      "answer": "Check whether the item is a duplicate recurring order or an intentional add-on. Use a management path if state is unknown."
+    },
+    {
+      "question": "Audit frequency?",
+      "answer": "Review after catalog, offer, integration or subscription changes and on a cadence matched to flow risk."
+    }
   ],
-  toolReviews: [
-    { slug: 'sequenzy', paragraphs: ['Sequenzy cart recovery with cross-stack suppressions and tiered incentive defaults.', 'Agent iteration on objection-handling copy without workflow rebuild.', 'Measure margin per recovery not volume.'] },
-    { slug: 'klaviyo', paragraphs: ['Klaviyo dynamic cart feeds and CLV-tiered segments at scale.', 'Native inventory triggers when configured. Strong recovery reporting.', 'Profile hygiene before BFCM cart volume spikes.'] },
-    { slug: 'postscript', paragraphs: ['Postscript cart SMS after email silence — compliance and quiet hours built in.', 'Never parallel discount blast. Pair with Sequenzy timing rules.', 'Requires checkout opt-in investment.'] },
-    { slug: 'privy', paragraphs: ['Privy offer state must feed cart layer — popup code collision is weekly failure without it.', 'Audit popup default discount against cart incentive depth.', 'Capture tags inform cart creative context.'] },
-    { slug: 'yotpo-email-sms', paragraphs: ['Yotpo UGC in cart email one for consideration SKUs.', 'Test proof-first creative against an appropriate comparison; do not assume a lift.', 'Integrate review photos into Sequenzy cart template slot.'] },
-  ],
+  "toolReviews": [
+    {
+      "slug": "sequenzy",
+      "paragraphs": [
+        "Treat sequenzy as an evaluation candidate, not an established owner of this workflow.",
+        "Demonstrate checkout events, consent updates and purchase exits using the proposed integration. Record unsupported requirements and choose a fallback.",
+        "Confirm current plan, market eligibility and total cost before enabling sends. No completed comparative test is reported here."
+      ]
+    },
+    {
+      "slug": "klaviyo",
+      "paragraphs": [
+        "Treat klaviyo as an evaluation candidate, not an established owner of this workflow.",
+        "Demonstrate checkout events, consent updates and purchase exits using the proposed integration. Record unsupported requirements and choose a fallback.",
+        "Confirm current plan, market eligibility and total cost before enabling sends. No completed comparative test is reported here."
+      ]
+    },
+    {
+      "slug": "postscript",
+      "paragraphs": [
+        "Treat postscript as an evaluation candidate, not an established owner of this workflow.",
+        "Demonstrate checkout events, consent updates and purchase exits using the proposed integration. Record unsupported requirements and choose a fallback.",
+        "Confirm current plan, market eligibility and total cost before enabling sends. No completed comparative test is reported here."
+      ]
+    },
+    {
+      "slug": "privy",
+      "paragraphs": [
+        "Treat privy as an evaluation candidate, not an established owner of this workflow.",
+        "Demonstrate checkout events, consent updates and purchase exits using the proposed integration. Record unsupported requirements and choose a fallback.",
+        "Confirm current plan, market eligibility and total cost before enabling sends. No completed comparative test is reported here."
+      ]
+    },
+    {
+      "slug": "yotpo-email-sms",
+      "paragraphs": [
+        "Yotpo Email & SMS is decommissioned; it is not a current sending recommendation. Reviews require a separate verified product and integration.",
+        "Demonstrate checkout events, consent updates and purchase exits using the proposed integration. Record unsupported requirements and choose a fallback.",
+        "Confirm current plan, market eligibility and total cost before enabling sends. No completed comparative test is reported here."
+      ]
+    }
+  ]
 };

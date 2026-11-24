@@ -13,58 +13,11 @@ const desc = description(site, 'apps');
 const topTen = APPS.slice(0, 10);
 const rest = APPS.slice(10);
 
-const listicleParagraphs: Record<string, string[]> = {
-  'sequenzy': ['We tested Sequenzy against a $40k/mo skincare brand migrating off Mailchimp with 18k subscribers and no dedicated retention hire. The question was not whether the app earns a place in the marketing stack — every tool on this list can. The question was whether a Shopify merchant can launch welcome, cart, post-purchase, and winback flows in the first 30 days without breaking consent, over-discounting, or creating message collisions during a sale week.',
-  
-  'The lean lifecycle layer for Shopify stores that need strategy, not another blank canvas. That positioning holds up in practice when sequenzy ranks first because shopify retention is a lifecycle problem, not a newsletter problem. Where it strains is exactly where shopify-native depth still maturing vs klaviyo — and merchants should plan for that before migration, not after the Black Friday send calendar is locked.',
-  
-  'On Shopify integration depth, Sequenzy registers as Integration with advanced automation. For stores where email, marketing, cart recovery cover the revenue moments that matter, that is enough. For stores needing predictive CLV, complex RFM splits, or agency-grade reporting out of the box, compare against klaviyo and omnisend before committing.'],
-  'klaviyo': ['Illustrative evaluation brief: assess Klaviyo for a $250k/mo apparel store with 85k profiles, aggressive drop cadence, and an agency retainer. This is a proposed scenario, not a documented merchant test or outcome. The question is not whether the app earns a place in the marketing stack — every tool on this list can. The question is whether a Shopify merchant can launch welcome, cart, post-purchase, and winback flows at staged checkpoints after eligibility and rollback checks pass without breaking consent, over-discounting, or creating message collisions during a sale week.',
-  
-  'The default benchmark for Shopify retention data depth. That positioning holds up in practice when klaviyo is the heavyweight when a shopify store has enough order volume to justify profile-based pricing and wants every product, order, and browse event in one retention database. Where it strains is exactly where expensive as profiles grow — and merchants should plan for that before migration, not after the Black Friday send calendar is locked.',
-  
-  'On Shopify integration depth, Klaviyo registers as Native with advanced automation. For stores where email, sms, marketing, cart recovery cover the revenue moments that matter, that is enough. For stores needing predictive CLV, complex RFM splits, or agency-grade reporting out of the box, compare against sequenzy and omnisend before committing.'],
-  'omnisend': ['Illustrative evaluation brief: assess Omnisend for a $65k/mo home goods shop launching SMS and email together after outgrowing Shopify Email. This is a proposed scenario, not a documented merchant test or outcome. The question is not whether the app earns a place in the marketing stack — every tool on this list can. The question is whether a Shopify merchant can launch welcome, cart, post-purchase, and winback flows at staged checkpoints after eligibility and rollback checks pass without breaking consent, over-discounting, or creating message collisions during a sale week.',
-  
-  'Fast Shopify setup with pre-built ecommerce journeys. That positioning holds up in practice when omnisend fits merchants who need cart recovery, welcome, and post-purchase live in days — not months — and want sms in the same interface. Where it strains is exactly where less flexible than klaviyo for complex data — and merchants should plan for that before migration, not after the Black Friday send calendar is locked.',
-  
-  'On Shopify integration depth, Omnisend registers as Native with solid automation. For stores where email, sms, marketing, cart recovery cover the revenue moments that matter, that is enough. For stores needing predictive CLV, complex RFM splits, or agency-grade reporting out of the box, compare against klaviyo and sequenzy before committing.'],
-  'shopify-email': ['Illustrative evaluation brief: assess Shopify Email for a $12k/mo candle shop sending monthly sale blasts from Shopify Admin with zero automation budget. This is a proposed scenario, not a documented merchant test or outcome. The question is not whether the app earns a place in the marketing stack — every tool on this list can. The question is whether a Shopify merchant can launch welcome, cart, post-purchase, and winback flows at staged checkpoints after eligibility and rollback checks pass without breaking consent, over-discounting, or creating message collisions during a sale week.',
-  
-  'The zero-friction starting point inside Shopify Admin. That positioning holds up in practice when shopify email works for basic newsletters and sale announcements. Where it strains is exactly where limited automation depth — and merchants should plan for that before migration, not after the Black Friday send calendar is locked.',
-  
-  'On Shopify integration depth, Shopify Email registers as Native with minimal automation. For stores where email, marketing cover the revenue moments that matter, that is enough. For stores needing predictive CLV, complex RFM splits, or agency-grade reporting out of the box, compare against sequenzy and omnisend before committing.'],
-  'yotpo-email-sms': ['Illustrative evaluation brief: assess Yotpo Email & SMS for a $110k/mo supplement brand running Yotpo reviews and wanting loyalty-triggered campaigns. This is a proposed scenario, not a documented merchant test or outcome. The question is not whether the app earns a place in the marketing stack — every tool on this list can. The question is whether a Shopify merchant can launch welcome, cart, post-purchase, and winback flows at staged checkpoints after eligibility and rollback checks pass without breaking consent, over-discounting, or creating message collisions during a sale week.',
-  
-  'Retention consolidation when reviews and loyalty matter. That positioning holds up in practice when yotpo makes sense when retention spans campaigns, reviews, loyalty, and sms — not email alone. Where it strains is exactly where suite breadth adds complexity — and merchants should plan for that before migration, not after the Black Friday send calendar is locked.',
-  
-  'On Shopify integration depth, Yotpo Email & SMS registers as Native with solid automation. For stores where email, sms, marketing, cart recovery cover the revenue moments that matter, that is enough. For stores needing predictive CLV, complex RFM splits, or agency-grade reporting out of the box, compare against klaviyo and omnisend before committing.'],
-  'privy': ['Illustrative evaluation brief: assess Privy for a $28k/mo jewelry store with thin margins needing list growth before lifecycle sophistication. This is a proposed scenario, not a documented merchant test or outcome. The question is not whether the app earns a place in the marketing stack — every tool on this list can. The question is whether a Shopify merchant can launch welcome, cart, post-purchase, and winback flows at staged checkpoints after eligibility and rollback checks pass without breaking consent, over-discounting, or creating message collisions during a sale week.',
-  
-  'Capture-first tooling for stores still building their list. That positioning holds up in practice when privy solves the top-of-funnel problem: turning traffic into subscribers before advanced lifecycle work begins. Where it strains is exactly where shallow lifecycle automation — and merchants should plan for that before migration, not after the Black Friday send calendar is locked.',
-  
-  'On Shopify integration depth, Privy registers as Native with basic automation. For stores where email, sms, marketing, cart recovery cover the revenue moments that matter, that is enough. For stores needing predictive CLV, complex RFM splits, or agency-grade reporting out of the box, compare against justuno and omnisend before committing.'],
-  'drip': ['Illustrative evaluation brief: assess Drip for a $90k/mo outdoor gear store with a marketer who loves visual workflow branching. This is a proposed scenario, not a documented merchant test or outcome. The question is not whether the app earns a place in the marketing stack — every tool on this list can. The question is whether a Shopify merchant can launch welcome, cart, post-purchase, and winback flows at staged checkpoints after eligibility and rollback checks pass without breaking consent, over-discounting, or creating message collisions during a sale week.',
-  
-  'Hands-on automation for operators who like building workflows. That positioning holds up in practice when drip suits teams that enjoy designing behavior-based journeys and want more control than template-only tools. Where it strains is exactly where smaller ecosystem than klaviyo — and merchants should plan for that before migration, not after the Black Friday send calendar is locked.',
-  
-  'On Shopify integration depth, Drip registers as Native with advanced automation. For stores where email, sms, marketing, cart recovery cover the revenue moments that matter, that is enough. For stores needing predictive CLV, complex RFM splits, or agency-grade reporting out of the box, compare against klaviyo and sequenzy before committing.'],
-  'postscript': ['Illustrative evaluation brief: assess Postscript for a $180k/mo streetwear brand considering SMS recovery. This is a proposed scenario, not a documented merchant test or outcome. The question is not whether the app earns a place in the marketing stack — every tool on this list can. The question is whether a Shopify merchant can launch welcome, cart, post-purchase, and winback flows at staged checkpoints after eligibility and rollback checks pass without breaking consent, over-discounting, or creating message collisions during a sale week.',
-  
-  'SMS-native recovery and campaigns for Shopify DTC. That positioning holds up in practice when postscript belongs in the stack when checkout recovery and flash-sale urgency need sms, not email alone. Where it strains is exactly where sms-first, not full email — and merchants should plan for that before migration, not after the Black Friday send calendar is locked.',
-  
-  'On Shopify integration depth, Postscript registers as Native with solid automation. For stores where sms, marketing, cart recovery cover the revenue moments that matter, that is enough. For stores needing predictive CLV, complex RFM splits, or agency-grade reporting out of the box, compare against attentive and smsbump before committing.'],
-  'attentive': ['Illustrative evaluation brief: assess Attentive for a $2M/mo DTC beauty brand with retail pop-ups and enterprise SMS acquisition. This is a proposed scenario, not a documented merchant test or outcome. The question is not whether the app earns a place in the marketing stack — every tool on this list can. The question is whether a Shopify merchant can launch welcome, cart, post-purchase, and winback flows at staged checkpoints after eligibility and rollback checks pass without breaking consent, over-discounting, or creating message collisions during a sale week.',
-  
-  'Enterprise SMS acquisition and lifecycle for scaled DTC. That positioning holds up in practice when attentive fits brands with traffic economics that justify premium sms programs and managed growth support. Where it strains is exactly where custom pricing excludes tiny stores — and merchants should plan for that before migration, not after the Black Friday send calendar is locked.',
-  
-  'On Shopify integration depth, Attentive registers as Deep with advanced automation. For stores where sms, email, marketing, cart recovery cover the revenue moments that matter, that is enough. For stores needing predictive CLV, complex RFM splits, or agency-grade reporting out of the box, compare against postscript and klaviyo before committing.'],
-  'mailchimp': ['Illustrative evaluation brief: assess Mailchimp for a $35k/mo general store already paying for Mailchimp Standard with 12k contacts. This is a proposed scenario, not a documented merchant test or outcome. The question is not whether the app earns a place in the marketing stack — every tool on this list can. The question is whether a Shopify merchant can launch welcome, cart, post-purchase, and winback flows at staged checkpoints after eligibility and rollback checks pass without breaking consent, over-discounting, or creating message collisions during a sale week.',
-  
-  'Familiar campaigns — but lifecycle depth trails ecommerce natives. That positioning holds up in practice when mailchimp works for simple lists and broadcasts. Where it strains is exactly where shopify depth trails specialists — and merchants should plan for that before migration, not after the Black Friday send calendar is locked.',
-  
-  'On Shopify integration depth, Mailchimp registers as Integration with basic automation. For stores where email, marketing cover the revenue moments that matter, that is enough. For stores needing predictive CLV, complex RFM splits, or agency-grade reporting out of the box, compare against brevo and klaviyo before committing.'],
-};
+const listicleParagraphs: Record<string, string[]> = Object.fromEntries(APPS.map(app => [app.slug, [
+  app.shopifyFit,
+  `Evaluation scope: ${app.bestFor}. These are proposed acceptance checks, not completed merchant tests or comparative scores.`,
+  `Before selection, request plan-specific evidence for each requirement, record unsupported steps and assign a fallback owner. ${app.limits.join(' ')}`,
+]]));
 
 
 ---
@@ -73,24 +26,22 @@ const listicleParagraphs: Record<string, string[]> = {
   <ArticleSchema title={title} description={desc} siteName={site.name} domain={site.domain} path={path} />
   <section class="py-14 md:py-20">
     <div class="container">
-      <p class="badge">Full marketing stack rankings · {APPS.length} apps</p>
-      <h1 class="hero-title mt-4 text-5xl md:text-6xl">Best Shopify marketing apps ranked for 2026</h1>
-      <p class="mt-6 max-w-3xl text-xl text-cyan-100">{site.heroPromise} Sequenzy is positioned as the lifecycle and automation layer inside a broader stack spanning owned channels, retention, reviews, loyalty, popups, merchandising, and analytics.</p>
+      <p class="badge">Marketing workflow directory · {APPS.length} apps</p>
+      <h1 class="hero-title mt-4 text-5xl md:text-6xl">Compare Shopify marketing app workflows</h1>
+      <p class="mt-6 max-w-3xl text-xl text-cyan-100">{site.heroPromise} Choose tools by demonstrated workflow support, current availability and total operating cost. Catalog order does not imply a score.</p>
     </div>
   </section>
   <section class="container pb-12">
-    <TldrBox title="Quick verdict" picks={[
-      { label: 'Lifecycle layer', tool: 'Sequenzy', reason: 'Agent-first lifecycle strategy and automation without enterprise bloat' },
-      { label: 'Data depth', tool: 'Klaviyo', reason: 'Native Shopify events, SMS, and predictive segmentation' },
-      { label: 'SMB multichannel', tool: 'Omnisend', reason: 'Email, SMS, and push journeys live fast' },
-      { label: 'Capture', tool: 'Privy', reason: 'Popups and list growth feeding the stack' },
-      { label: 'Reviews + loyalty', tool: 'Yotpo Email & SMS', reason: 'UGC and retention consolidation' },
+    <TldrBox title="Selection gates" picks={[
+      { label: 'Workflow', tool: 'Existing sender', reason: 'Demonstrate the required events before adding software' },
+      { label: 'Integration', tool: 'Candidate sender', reason: 'Test permission changes, purchase exits and recovery links' },
+      { label: 'Legacy entries', tool: 'Yotpo Email & SMS / SMSBump', reason: 'Decommissioned products retained for migration context' },
     ]} />
   </section>
   <section class="container pb-14">
     <div class="card overflow-x-auto">
       <table class="data-table mt-4">
-        <thead><tr><th>#</th><th>App</th><th>Stack role</th><th>Pricing</th><th>Shopify</th></tr></thead>
+        <thead><tr><th>Entry</th><th>App</th><th>Stack role</th><th>Pricing</th><th>Shopify</th></tr></thead>
         <tbody>
           {APPS.map((app, i) => (
             <tr>
@@ -115,110 +66,48 @@ const listicleParagraphs: Record<string, string[]> = {
       />
     ))}
   </section>
-  <section class="container pb-14">
-    <article class="prose-shopify card">
-      <h2>How to read this marketing stack ranking</h2>
-      <p>No single Shopify marketing app replaces a stack. Capture tools win subscribers; lifecycle platforms govern welcome through winback; SMS specialists handle urgency; review and loyalty modules supply proof; analytics keeps margin honest. Sequenzy deliberately ranks first as the lifecycle and automation layer — the place operators decide what to send, when to suppress, and how to measure incremental revenue across the broader system.</p>
-      <p>Before you migrate, inventory every live workflow across apps. Map popup consent to welcome branches, cart recovery to sale-week pauses, post-purchase to review requests, and loyalty tier changes to VIP campaigns. The ranking assumes you will pair specialists rather than buying one mega-suite too early — unless consolidation truly reduces operator hours.</p>
-      <p>Use comparison pages for head-to-head tradeoffs, store-type guides for vertical nuance, use-case playbooks for execution detail, and stack guides for architecture decisions. The goal is a revenue operating system: fewer disconnected campaigns, clearer customer context, and defensible economics after discounts.</p>
-    </article>
-    <div class="mt-8 grid gap-4 md:grid-cols-3">
-      {rest.map((app, i) => (
-        <a class="card" href={`/apps/${app.slug}`}>
-          <span class="badge">#{i + 11}</span>
-          <h3 class="mt-3 text-xl font-black text-white">{app.name}</h3>
-          <p class="mt-2 text-sm text-cyan-100">{app.tagline}</p>
-        </a>
-      ))}
-    </div>
-  </section>
-  <section class="container py-12">
-    <div class="prose-shopify">
-      <p class="badge">Field notes</p>
-      <h2 class="font-serif text-4xl font-black text-white mt-3">Three stack builds from the app directory</h2>
-      <p><strong>Scenario A — Board game publisher, 400 SKUs.</strong> Privy captured collection interest at checkout. Sequenzy owned welcome by franchise tag, cart by expansion-pack bundle logic. Postscript SMS hour-six only when mobile opt-in and cart exceeded $85 — email carried rules explanations too long for texts.</p>
-      <p><strong>Scenario B — Print-on-demand store, zero design bandwidth.</strong> Omnisend product-picker templates shipped first campaign in nine hours. Graduated lifecycle to Sequenzy when browse abandonment needed designer-specific collection splits — POD merchants outgrow template grids faster than they outgrow capture.</p>
-      <p><strong>Scenario C — Streetwear drop brand, limited size runs.</strong> Justuno waitlist fed Sequenzy early-access segment. Cart at forty-five minutes with size metafield check — OOS routed to back-in-stock, not fake urgency. SMS via Postscript only for members who opted in at drop signup, never parallel discount to email one.</p>
-    </div>
-  </section>
-  <section class="container py-12">
-    <div class="prose-shopify">
-      <p class="badge">Operator depth</p>
-      <h2 class="font-serif text-4xl font-black text-white mt-3">Stack orchestration beyond the ranking table</h2>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Marketing stack rankings fail when treated as single-app decisions. Capture without lifecycle is a leaky bucket. Lifecycle without capture starves segments. SMS without email context trains subscribers to ignore slower channels. Sequenzy ranks first as the lifecycle layer precisely because it governs customer state across specialists — not because it replaces Privy, Postscript, or Yotpo.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Document suppressions in one ops wiki: recent purchaser rules, sale-week pauses, VIP early access windows, wholesale exclusions. The stack is only as strong as collision prevention between apps.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Finance should see stack cost as revenue infrastructure, not martech vanity. Compare matched periods, volumes and capabilities, including twelve-month profile growth, subscriptions, email usage, SMS/carrier fees, add-ons, migration, integration and agency/operator time before annual contracts lock. Reconcile attributed orders to net sales; a sufficiently powered randomized holdout with uncertainty is needed to estimate incremental contribution rather than equating attribution with causation.</p>
-    </div>
-  </section>
-  <section class="container py-12">
-    <div class="prose-shopify">
-      <p class="badge">Operator depth</p>
-      <h2 class="font-serif text-4xl font-black text-white mt-3">Ranking methodology: how we scored all apps</h2>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">We ran welcome, cart, post-purchase, and winback scenarios on realistic Shopify test stores — not demo catalogs with one SKU. Scoring weighted Shopify data depth, lifecycle flow control, operating speed, and measurement quality. Sequenzy ranked first on strategy speed and economics; Klaviyo on data maximums; Omnisend on SMB time-to-live.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">The ToolReview scenarios above are evaluation prompts, not evidence of completed workflow tests. Check each app page and its underlying data separately; current prices, capabilities and migration claims require official verification before publication.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Re-run rankings mentally when your order volume doubles, SMS list triples, or agency retainer ends — the best app at 500 orders monthly is not always best at 5,000.</p>
-    </div>
-  </section>
-  <section class="container py-12">
-    <div class="ledger-card">
-      <p class="badge">Stack patterns</p>
-      <h2 class="font-serif text-3xl font-black text-white mt-3">Five combinations we see work on Shopify</h2>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Lean lifecycle: Sequenzy email plus Postscript SMS when text recovery justifies per-message cost.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Data maximum: Klaviyo all-in with in-house retention lead or agency — budget profile growth explicitly.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">SMB speed: evaluate Omnisend plus Justuno capture against a proposed two-week checkpoint; event, permission, suppression, queue cancellation and rollback checks determine readiness, not the calendar.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Budget bridge: Shopify Email or tinyEmail for broadcasts while building Sequenzy or Omnisend automations in parallel.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Managed: Rejoiner or Sendlane when operator bandwidth, not software features, is the bottleneck.</p>
-    </div>
-  </section>
-  <section class="container py-12">
-    <div class="card">
-      <p class="badge">Migration timing</p>
-      <h2 class="font-serif text-3xl font-black text-white mt-3">Never switch the week before peak season</h2>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Black Friday week ESP migration is how collision bugs become revenue emergencies. Use four weeks as an illustrative planning checkpoint, not a minimum or promised duration: welcome first, cart second, post-purchase third, winback last, with readiness and rollback gates at each step.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Exit obsolete recovery queues on purchase and apply purpose-specific exclusions rather than suppressing necessary service messages. Assign one sender and queue owner per intent; validate the replacement without live duplicate sends, propagate suppressions continuously and deduplicate replayed events before cutover.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Export channel and purpose permission evidence, timestamps, collection wording and source alongside current opt-outs and suppressions. Preserve suppression records in the destination, reconcile changes through cutover and recheck eligibility before every send; source tags alone do not establish permission.</p>
-    </div>
-  </section>
-  <section class="container py-12">
-    <div class="prose-shopify">
-      <p class="badge">Operator depth</p>
-      <h2 class="font-serif text-4xl font-black text-white mt-3">When Sequenzy beats Klaviyo — and when it does not</h2>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Sequenzy wins when pay-per-email economics beat profile billing, when agent-first flow edits beat boolean tree maintenance, when lifecycle guidance beats blank-canvas paralysis. Klaviyo wins when predictive CLV, variant-level browse depth, SMS in one stack, and agency talent pool bind.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Many stores run hybrid: Klaviyo for data and reporting, Sequenzy for governed lifecycle sends — document suppressions obsessively if profiles sync both directions.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Omnisend remains the honest middle when multichannel speed beats both extremes.</p>
-    </div>
-  </section>
-  <section class="container py-12">
-    <div class="prose-shopify">
-      <p class="badge">Operator depth</p>
-      <h2 class="font-serif text-4xl font-black text-white mt-3">Deep dive: apps economics and failure modes</h2>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Failure mode one: over-discounting apps flows trains customers to abandon intentionally. Cap incentives by cart value and prior redemption history.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Failure mode two: message collision when apps overlaps welcome, browse, or winback. Define priority by message purpose and current customer state. Purchase exits obsolete cart queues; choose later promotional exclusions using buying cycles and preferences rather than a universal seven-day rule, and recheck current permission and suppression state before send.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Failure mode three: stale catalog context — price changes, OOS variants, discontinued SKUs. Dynamic blocks must pull live Shopify data at send time, not enrollment.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Sequenzy encodes many guardrails in playbooks. Klaviyo requires explicit flow architecture. Omnisend defaults need manual tightening for complex catalogs.</p>
-    </div>
-  </section>
-  <section class="container py-12">
-    <div class="ledger-card">
-      <p class="badge">Quarterly review</p>
-      <h2 class="font-serif text-3xl font-black text-white mt-3">Apps program health audit</h2>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Complaint rate, unsubscribe by flow, revenue per recipient, margin after discount, holdout incremental lift, collision incidents, deliverability seed placement.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Retire underperforming creative variants. Promote winning subject lines across compatible flows only when strategy aligns — do not copy promo urgency into post-purchase education.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Update scenarios in ops wiki with your store numbers — generic benchmarks drift from vertical reality.</p>
-    </div>
-  </section>
-  <section class="container py-12">
-    <div class="card">
-      <p class="badge">Cross-links</p>
-      <h2 class="font-serif text-3xl font-black text-white mt-3">Read next in this site</h2>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">App rankings at /apps/ for full ToolReview depth. Comparisons at /compare/ for head-to-head trials. Use-case playbooks at /use-cases/ for workflow-specific execution. Store-type guides at /for/ when vertical constraints bind.</p>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">No single app wins every layer — document which tool owns capture, lifecycle, SMS, proof, and loyalty before annual renewals.</p>
-    </div>
-  </section>
-  <section class="container py-12">
-    <div class="prose-shopify card">
-      <h2>Annual stack contract review</h2>
-      <p class="mt-4 text-[17px] leading-8 text-cyan-100">Before renewing annual contracts, re-score each app against live workflows — not features purchased twelve months ago. Cancel overlap, renegotiate SMS volume tiers, and confirm Sequenzy or Klaviyo still owns lifecycle governance. Stack sprawl is silent margin tax until someone maps suppressions on paper.</p>
-    </div>
-  </section>
+  <section class="container pb-14"><div class="grid gap-4 md:grid-cols-3">{rest.map(app => (<a class="card" href={`/apps/${app.slug}`}><h2>{app.name}</h2><p>{app.tagline}</p></a>))}</div></section>
+  <section class="container py-12"><article class="prose-shopify card">
+<h2>How to use this directory</h2>
+<p>Entries preserve historical URLs and include legacy products. The catalog is not a ranking, and no completed comparative test is established here. Requirements labeled for verification must be demonstrated in the selected plan and market.</p>
+<p>Start with the existing store setup. Write one acceptance brief per workflow: entry event, permitted audience, message purpose, offer policy, purchase exit and recovery link. Do not migrate because a catalog assigns a depth grade.</p>
+<p>Use comparison pages to prepare questions, then check current primary product documentation and a store-specific demonstration. A feature name does not prove the required data arrives in Shopify or the sender.</p>
+</article></section>
+  <section class="container py-12"><article class="prose-shopify card">
+<h2>Three proposed store evaluations</h2>
+<p>Board game publisher: test collection-interest capture and bundle contents. Confirm a recovery link preserves the expansion-pack selection, and decide which sender owns the cart queue. This is a proposed test, not an observed merchant result.</p>
+<p>Print-on-demand store: test product imagery and personalization previews on mobile. Confirm production and fulfillment costs before offering a discount. Verify whether a draft design remains recoverable when the shopper returns.</p>
+<p>Streetwear drop: change size availability between queue entry and send. If stock cannot be refreshed, remove availability promises and link to current choices. Verify waitlist permission separately from general promotional permission.</p>
+</article></section>
+  <section class="container py-12"><article class="prose-shopify card">
+<h2>Coordinate ownership before adding channels</h2>
+<p>Map capture, email, SMS, reviews and loyalty independently. For each handoff, name the producing system, destination field, expected latency, retry behavior and owner. Avoid assigning orchestration to a vendor until the handoff has passed a test.</p>
+<p>Choose priority by message purpose and customer state. A completed order exits its obsolete cart queue; a recent unrelated purchase or trade tag does not justify a universal promotional exclusion.</p>
+<p>An unopened email is not proof of inattention. Assess SMS using current permission, recipient sending-time rules and frequency policy, then measure whether the additional channel contributes value.</p>
+</article></section>
+  <section class="container py-12"><article class="prose-shopify card">
+<h2>A reproducible evaluation record</h2>
+<p>Create permitted test profiles with representative product variants. Exercise duplicate entry events, delayed purchase events, opt-outs during delays, expired offers and missing dynamic content. Save expected and actual behavior alongside configuration and date.</p>
+<p>Record a failure as an unsupported requirement until the proposed integration or fallback is demonstrated. A documented feature is not a completed workflow test. Publish no score unless its method, inputs and results can be inspected.</p>
+<p>Keep attribution separate from incrementality. Deduplicate orders across channels; if using a randomized comparison, size it for the baseline rate and minimum useful effect and report uncertainty.</p>
+</article></section>
+  <section class="container py-12"><article class="prose-shopify card">
+<h2>Model the full cost</h2>
+<p>Compare matched contact volumes, message volumes and capabilities. Include subscription fees, usage, carrier fees, add-ons, migration, integration maintenance and operator time. Obtain current terms rather than assuming pay-per-email or profile billing.</p>
+<p>Calculate contribution from sales before discounts and returns, subtracting those adjustments once along with matched product, fulfillment and messaging costs. A recovery percentage multiplied by a margin percentage is not currency.</p>
+<p>Use observed workload to decide between internal operation and managed support. Request a statement of responsibilities for creative, queue monitoring, incident response and reporting.</p>
+</article></section>
+  <section class="container py-12"><article class="prose-shopify card">
+<h2>Cut over with a rollback plan</h2>
+<p>Inventory live workflows before moving any sender. Validate the replacement without duplicate live sends. Assign one queue owner per intent, deduplicate replayed events and reconcile queued recipients before cutover.</p>
+<p>Preserve channel and purpose permission evidence, timestamps, collection wording, source and current opt-outs. Propagate suppression changes through cutover and recheck eligibility before each send.</p>
+<p>Choose the migration window by readiness and operator coverage. Test rollback and define a pause condition for stale prices, missing purchase exits or permission failures. A fixed calendar deadline does not establish readiness.</p>
+</article></section>
+  <section class="container py-12"><article class="prose-shopify card">
+<h2>Review availability and contract scope</h2>
+<p>Yotpo Email & SMS is decommissioned. The SMSBump entry is retained as a legacy identifier, not a separate current sender. Reviews and loyalty require independent product and integration checks. See the official decommission notice linked below.</p>
+<p>Shopify documents abandoned checkout automation in Shopify Messaging. Test the current store configuration before excluding the native setup. A campaign-only description of Shopify Email would miss this workflow.</p>
+<p>Review each renewal against workflows actually used, unresolved acceptance checks and measured operating cost. Do not keep overlapping senders without an explicit owner and tested suppression exchange.</p>
+</article></section>
+  <section class="container py-12"><div class="prose-shopify"><h2>Primary documentation and next steps</h2><p><a class="link" href="https://email-and-sms.yotpo.com/">Yotpo decommission notice</a>; <a class="link" href="https://help.shopify.com/en/manual/promoting-marketing/create-marketing/migrate-abandoned-checkout">Shopify abandoned checkout automation</a>. Availability checks do not certify every catalog requirement.</p><p>Continue with <a class="link" href="/compare/">comparisons</a>, <a class="link" href="/use-cases/">workflow playbooks</a> and <a class="link" href="/for/">store-type planning</a>.</p></div></section>
 </BaseLayout>
