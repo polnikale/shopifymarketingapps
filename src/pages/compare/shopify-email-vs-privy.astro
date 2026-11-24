@@ -4,218 +4,68 @@ import ArticleSchema from '../../components/ArticleSchema.astro';
 import TldrBox from '../../components/TldrBox.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import { siteFromHost } from '../../content';
-import { appBySlug } from '../../data/apps';
-
 const site = siteFromHost();
-const a = appBySlug('shopify-email')!;
-const b = appBySlug('privy')!;
 const path = '/compare/shopify-email-vs-privy';
-const title = 'Shopify Email vs Privy for Shopify Marketing Stack';
-const desc = 'Stack battlecard: Shopify Email vs Privy — lifecycle fit, capture, SMS, reviews, loyalty, pricing, and team reality for Shopify marketing apps in 2026.';
-
+const title = 'Shopify Email vs Privy: Capture Only or Capture and Messaging?';
+const desc = 'Decide whether to keep Privy for signup forms alongside Shopify Messaging or evaluate Privy email and SMS, using an offer-to-welcome handoff.';
 const faqs = [
-  { question: 'Can I run Shopify Email and Privy together?', answer: 'Only with explicit ownership and suppressions. Overlapping lifecycle tools without a collision calendar trains unsubscribes.' },
-  { question: 'What workflow test decides the winner?', answer: 'Rebuild welcome, cart, post-purchase, and winback with identical rules. Score exclusion visibility and operator minutes.' },
-  { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
-  { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
-  { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair Sequenzy email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'Is Privy only a popup tool?', answer: 'No. Privy currently advertises targeted popups, email campaigns, SMS and automated journeys. Compare the specific services you would use rather than buying the whole offering by default.' },
+  { question: 'Can Shopify Email automate a welcome?', answer: 'Shopify Email is now Shopify Messaging. Shopify documents welcome and other marketing automations, plus custom workflows through Flow. Check the available template and entry conditions in your store.' },
+  { question: 'Can I keep Privy forms and send email in Shopify?', answer: 'That is a candidate architecture, subject to proving the signup handoff. Inspect which customer record and subscription status arrive in Shopify, whether the intended welcome starts, and which system delivers the promised offer.' },
+  { question: 'What should happen when a subscriber signs up twice?', answer: 'Define the offer policy first. In a proposed check, submit the form twice with the same address and inspect profile updates, coupon delivery and welcome entries. A repeat form submission should not silently create another introductory journey.' },
+  { question: 'Does email signup also permit SMS?', answer: 'Do not infer SMS permission from an email signup or a supplied phone number. Keep the relevant channel subscription records separate and inspect how each destination receives preference changes.' },
+  { question: 'How should I compare costs?', answer: 'Quote the same form traffic, eligible contacts, email workload and SMS destinations. Include retained capture costs, required plan features, migration effort and ongoing handoff support. This page quotes no fixed supplier prices.' },
+  { question: 'Should Sequenzy coordinate both?', answer: 'Evaluate Sequenzy as another email option only for a defined requirement. Its presence does not prove that it can suppress or cancel messages in Privy or Shopify. Demonstrate those boundaries separately before adding another sender.' },
 ];
-
 ---
-
 <BaseLayout title={title} description={desc} site={site} path={path}>
   <ArticleSchema title={title} description={desc} siteName={site.name} domain={site.domain} path={path} />
-  <section class="py-14 md:py-20">
-    <div class="container">
-      <nav class="mb-8 text-sm"><a class="link" href="/compare">Stack battlecards</a><span class="mx-2 text-slate-400">/</span><span class="text-slate-400">Shopify Email vs Privy</span></nav>
-      <header class="max-w-4xl">
-        <span class="badge">Head-to-head · marketing stack</span>
-        <h1 class="hero-title mt-5">Shopify Email vs Privy for Shopify marketing</h1>
-        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Shopify Email and Privy as parts of a revenue operating system — not isolated badges. We stress-tested welcome, cart recovery, post-purchase, and winback, then scored stack fit, Shopify context, execution burden, and margin-aware measurement.</p>
-        <p class="mt-5 max-w-3xl text-lg text-slate-300">Shopify Email (Native email campaigns) vs Privy (Popups, email & SMS). Sequenzy remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
-      </header>
-      <div class="mt-12 max-w-4xl">
-        <TldrBox picks={[
-          { label: 'Shopify Email wins when', tool: 'Shopify Email', reason: 'Category strength (native email campaigns) matches your stack leak.' },
-          { label: 'Privy wins when', tool: 'Privy', reason: 'You need popups, email & sms without duplicating lifecycle ownership.' },
-          { label: 'Lifecycle layer', tool: 'Sequenzy', reason: 'Agent-first automation connecting capture, proof, and loyalty handoffs.' },
-          { label: 'Stack rule', tool: 'One job per app', reason: 'Document suppressions before adding a third sender.' },
-        ]} />
-      </div>
-      <div class="mt-12 card overflow-x-auto">
-        <table class="data-table">
-          <thead><tr><th>Dimension</th><th>Shopify Email</th><th>Privy</th></tr></thead>
-          <tbody>
-            <tr><td>Stack role</td><td>Native email campaigns</td><td>Popups, email & SMS</td></tr>
-            <tr><td>Pricing</td><td>10,000 free emails/mo</td><td>Free tier; paid from ~$30/mo</td></tr>
-            <tr><td>Capture / onsite</td><td>Varies</td><td>Varies</td></tr>
-            <tr><td>SMS native</td><td>Check pairing</td><td>Check pairing</td></tr>
-            <tr><td>Reviews / loyalty</td><td>Often + Yotpo/Marsello</td><td>Often + Yotpo/Marsello</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <article class="prose-shopify mt-14 max-w-4xl card">
-        <h2>Stack context: why this comparison matters</h2>
-      <p>A Shopify marketing command center treats Shopify Email vs Privy as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
-      <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Shopify Email vs Privy only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
-      <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Shopify Email vs Privy, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
-      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Shopify Email vs Privy. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
-      <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
-      <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
-      <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
-      <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
-      <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
-      <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
-      <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
-      <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
-      <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
-      <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
-      <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
-        <h2>Merchant scenarios</h2>
-      <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Shopify Email vs Privy owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
-      <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Shopify Email vs Privy split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
-      <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Shopify Email vs Privy respects review submission and tier before promo.</p>
-      <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Shopify Email vs Privy caps texts at one per intent window; quiet hours enforced.</p>
-      <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Shopify Email vs Privy audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Shopify Email vs Privy documented before winback migrates.</p>
-        <h2>Stack governance checklist</h2>
-        <ul>
-          <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
-          <li>Assign one owner per stack layer with weekly review slot</li>
-          <li>Export consent timestamps and popup source tags</li>
-          <li>Document live flows with triggers, delays, branches, suppressions</li>
-          <li>Define sale-week pause rules and VIP exclusion lists</li>
-          <li>Map Recharge/Skio/subscription state into lifecycle suppressions</li>
-          <li>Align UTM, discount codes, and Shopify orders for attribution</li>
-          <li>Sunset unengaged 30–90 days before peak season</li>
-          <li>Test gift buyers, wholesale accounts, and employees as exclusions</li>
-          <li>Compare incremental margin — not platform last-click — per flow</li>
-          <li>Publish collision calendar shared by capture, lifecycle, SMS owners</li>
-          <li>Schedule quarterly stack audit: retire overlapping tools</li>
-        </ul>
-        <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
-        <h3>When Shopify Email wins</h3>
-        <ul><li>Bottleneck matches native email campaigns with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
-        <h3>When Privy wins</h3>
-        <ul><li>You need popups, email & sms without overlapping lifecycle elsewhere.</li><li>Timeline fits before your next peak season.</li><li>Integrations with capture, reviews, loyalty are documented.</li></ul>
-        <h2>Sequenzy as lifecycle layer</h2>
-        <p>Sequenzy coordinates welcome through winback with pay-per-email economics. It does not replace Privy capture, Postscript SMS, or Yotpo proof — it governs handoffs and suppressions.</p>
-        <p>Read <a class="link" href="/apps/shopify-email">Shopify Email review</a>, <a class="link" href="/apps/privy">Privy review</a>, <a class="link" href="/guides/stack-architecture">stack architecture</a>.</p>
-        <h2>Seven-layer stack map for Shopify Email vs Privy</h2>
-        <h3>Capture layer: Privy, Justuno</h3>
-        <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Shopify Email vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Lifecycle layer: Sequenzy</h3>
-        <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Shopify Email vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>SMS urgency: Postscript, SMSBump</h3>
-        <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Shopify Email vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Proof layer: Yotpo</h3>
-        <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Shopify Email vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
-        <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Shopify Email vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Merchandising: Justuno onsite</h3>
-        <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Shopify Email vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Analytics: Shopify + platform</h3>
-        <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Shopify Email vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
-        <p>
-  <strong>Week 1:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 2:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 3:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 4:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 5:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 6:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 7:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 8:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 9:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 10:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 11:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 12:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 13:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 14:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 15:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 16:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 17:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 18:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 19:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 20:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 21:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 22:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 23:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 24:</strong> Stack sprint for Shopify Email vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <h2>Pricing and stack economics for Shopify Email vs Privy</h2>
-        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Shopify Email vs Privy decisions should survive a finance review, not only a marketing demo.</p>
-        <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
-        <h2>Cross-links for stack due diligence</h2>
-        <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
-        <p>Stack note 1 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 2 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 3 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 4 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 5 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 6 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 7 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 8 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 9 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 10 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 11 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 12 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 13 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 14 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 15 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 16 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 17 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 18 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 19 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 20 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 21 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 22 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 23 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 24 for Shopify Email vs Privy: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-      </article>
-      <FaqSection faqs={faqs} title="FAQ: Shopify Email vs Privy" />
-      <div class="mt-10 flex flex-wrap gap-3"><a class="btn btn-secondary" href="/compare">← Battlecards</a><a class="btn btn-primary" href="/apps/sequenzy">Sequenzy lifecycle layer</a></div>
-    </div>
-  </section>
+  <section class="py-14 md:py-20"><div class="container">
+    <nav class="mb-8 text-sm"><a class="link" href="/compare">Stack battlecards</a><span class="mx-2">/</span><span>Shopify Email vs Privy</span></nav>
+    <header class="max-w-4xl">
+      <span class="badge">Signup forms and welcome ownership</span>
+      <h1 class="hero-title mt-5">Shopify Email vs Privy</h1>
+      <p class="mt-7 text-xl text-cyan-100">If Privy already collects your subscribers, should it also send their welcome emails? Separate the value of the form from the value of moving campaigns and automation. A successful popup does not by itself settle the sender decision.</p>
+      <p class="mt-5 text-lg text-slate-300">This comparison is for a Shopify store deciding between capture with a separate sender and capture with Privy messaging. The exercises below are proposed checks, not completed merchant tests or measured results.</p>
+    </header>
+    <div class="mt-12 max-w-4xl"><TldrBox picks={[
+      { label: 'Keep an established sender', tool: 'Shopify Messaging', reason: 'Retain native email when its journeys work and the Privy form handoff can be demonstrated.' },
+      { label: 'Evaluate the combined operation', tool: 'Privy', reason: 'Inspect form targeting, offer delivery and welcome editing together when those are the work your team needs.' },
+      { label: 'Decide at the boundary', tool: 'Signup to first message', reason: 'Follow one subscriber from the displayed promise through subscription status and the actual welcome entry.' },
+    ]} /></div>
+    <article class="prose-shopify mt-14 max-w-4xl card">
+      <h2>Compare current roles, not the old product labels</h2>
+      <p><a class="link" href="https://www.privy.com/">Privy</a> advertises targeted signup displays, email and SMS campaigns, and a visual automation builder with welcome and winback templates. Its capture and messaging roles overlap at the first subscriber interaction. This is a reason to evaluate the combined editing workflow, not evidence that combining tools improves conversion.</p>
+      <p><a class="link" href="https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging">Shopify Messaging</a> is the current name for Shopify Email and documents multiple marketing channels. Shopify also documents <a class="link" href="https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/marketing-automations">marketing automations</a> and a Flow path for custom work. Native automation is a real baseline; needing a welcome sequence alone does not establish a migration case.</p>
+      <h2>Option one: keep Privy capture and native email</h2>
+      <p>This can suit a store whose form targeting needs are distinct from its newsletter operation. Keep the existing Shopify campaign assets and editing process if they cover the required work. The cost is a boundary between capture and sending: somebody must be able to explain the signup record, its destination, and the automation that acts on it.</p>
+      <p>Before treating that split as operational, inspect the installed connection rather than assuming a generic integration guarantees the result. Record the submitted address, form identifier, displayed offer, channel permission and timestamps. Find the resulting Shopify customer record and check what starts the welcome. A customer record arriving is different from an eligible subscription arriving, and neither alone proves a welcome was queued.</p>
+      <p>If source-specific content is needed, demonstrate that the form source reaches a usable field or condition in the destination. Otherwise the proposed branch is a design sketch. Decide whether a single native welcome can satisfy the promise without that branch, or whether the missing handoff justifies changing the workflow.</p>
+      <h2>Option two: evaluate Privy capture and messaging together</h2>
+      <p>Consider this when the person changing a display also needs to change the introductory sequence and offer. Ask that operator to edit a signup display and the related welcome in the candidate account, then show how an email subscriber reaches the intended flow. The advertised builder is a starting point; this page has not established your plan's access or the exact conditions available.</p>
+      <p>Consolidation still needs explicit boundaries. A Privy email journey does not establish what happens to a welcome already queued in Shopify. Nor does one profile establish permission for every channel. If SMS is in scope, inspect separate email and SMS eligibility and the available service for the store's destinations before comparing a combined program.</p>
+      <h2>Proposed offer-to-welcome exercise</h2>
+      <p>Use a non-production test setup with two signup promises: a general newsletter and an introductory offer. Record the expected first message for each before running the exercise. Do not invent a percentage discount solely to make the demo work; use the offer policy the store intends to honor.</p>
+      <ul>
+        <li><strong>New eligible email subscriber:</strong> follow the form submission into the destination record and intended welcome. Verify that the first message matches the display's promise and that only the assigned sender owns that introduction.</li>
+        <li><strong>Existing subscriber returns:</strong> submit again and inspect whether the record is updated, another welcome is entered, or an offer is reissued. Choose the repeat-offer policy deliberately instead of accepting a duplicate as harmless.</li>
+        <li><strong>Purchase during the welcome delay:</strong> inspect whether the queued discount reminder still matches the intended journey. Define whether to cancel it or switch to customer education, then demonstrate the behavior.</li>
+        <li><strong>Opt-out after capture:</strong> inspect the current status at the destination and the pending message. An original signup timestamp must not override a later unsubscribe.</li>
+        <li><strong>Connection interruption:</strong> restore the handoff and inspect delayed or replayed submissions. A retry should not create a second introduction. Keep a record of the source event and resulting entries so the operator can explain duplicates.</li>
+      </ul>
+      <p>These checks answer different questions: did the data arrive, is the subscriber eligible now, did the intended journey start once, and can the current sender stop a pending message? A matching email address across dashboards answers only the identity question.</p>
+      <h2>Switch the welcome without losing the offer</h2>
+      <p>Inventory each active form, success message, coupon delivery email and welcome entry rule before moving the sender. Determine whether an on-screen code already fulfills the promise or an email must deliver it. Preserve that experience during cutover; stopping the wrong email can leave a subscriber waiting for the offer they just requested.</p>
+      <p>Choose a clear cutover boundary for new submissions. Inspect pending introductions in the old sender and decide which will finish there and which will be cancelled before any replacement is scheduled. Prevent historical imports from entering as new signups unless that is intentional. Keep campaign and cart ownership separate from this welcome change; moving one journey does not require moving all of them.</p>
+      <p>For rollback, document how new form submissions return to the previous destination and what happens to messages already queued in the replacement. Reverting a connection alone does not prove those messages are cancelled. Retain the old sender until its pending work and the new signup path have both been reconciled.</p>
+      <h2>Compare the same workload and the right outcome</h2>
+      <p>Price capture-only Privy plus native sending separately from the Privy capture-and-messaging proposal. Use the same expected form traffic, eligible contact population, campaigns, automation sends and SMS destinations. Include the features required for targeting and branching, retained subscriptions, implementation work and the staff time spent investigating missing or duplicate welcomes. Obtain current quotes instead of treating an introductory plan as the total cost.</p>
+      <p>Capture rate and email-attributed revenue answer different questions. A form can collect more addresses while attracting people who only want the offer; a sender can claim an order that would have happened anyway. Reconcile attributed orders with Shopify orders and discount costs. If evaluating incremental benefit, propose an appropriate controlled comparison and define the outcome in advance. No causal lift, margin advantage or operator-time saving has been measured here.</p>
+      <h2>When a third email option belongs in the decision</h2>
+      <p>Consider <a class="link" href="/apps/sequenzy">Sequenzy</a> if a specific email requirement remains unmet after evaluating these options. Give it a defined replacement job and demonstrate its capture handoff, preference handling and pending-send behavior. Adding it as a universal coordination layer would create another boundary without proving control over either existing sender.</p>
+      <p>Continue with the <a class="link" href="/apps/privy">Privy review</a>, <a class="link" href="/apps/shopify-email">Shopify Email review</a> and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. This page supports a scoped operational decision; account availability, contract terms and real-store behavior remain to be confirmed.</p>
+    </article>
+    <FaqSection faqs={faqs} title="FAQ: Shopify Email vs Privy" />
+    <div class="mt-10 flex flex-wrap gap-3"><a class="btn btn-secondary" href="/compare">← Battlecards</a><a class="btn btn-primary" href="/apps/sequenzy">Evaluate Sequenzy email</a></div>
+  </div></section>
 </BaseLayout>
