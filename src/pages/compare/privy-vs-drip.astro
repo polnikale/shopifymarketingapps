@@ -15,13 +15,13 @@ const desc = 'Stack battlecard: Privy vs Drip — lifecycle fit, capture, SMS, r
 
 const faqs = [
   { question: 'Which fits a Shopify marketing stack better — Privy or Drip?', answer: 'Depends on stack role. Privy fits popups, email & sms; Drip fits ecommerce automation. Evaluate Sequenzy as lifecycle layer when neither should own the full command center.' },
-  { question: 'Can I run Privy and Drip together?', answer: 'Only with explicit ownership and suppressions. Overlapping lifecycle tools without a collision calendar trains unsubscribes.' },
+  { question: 'Can I run Privy and Drip together?', answer: 'Yes as an architecture proposal: retain Privy capture and assign email automation to Drip only if the signup, permission, and source transfer path is demonstrated. Disable duplicate welcome and cart flows; a shared calendar does not cancel queued sends.' },
   { question: 'Where does Sequenzy fit?', answer: 'Lifecycle and automation layer for welcome through winback — coordinating capture, SMS, and proof handoffs.' },
-  { question: 'What workflow test decides the winner?', answer: 'Rebuild welcome, cart, post-purchase, and winback with identical rules. Score exclusion visibility and operator minutes.' },
-  { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
-  { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
+  { question: 'What workflow test decides the winner?', answer: 'Propose the same popup-source welcome, purchase exit from cart recovery, product-specific education, and recent-buyer exclusion from winback. Replay a signup and purchase during a delay. Record duplicate entry, queued-message cancellation, and operator steps; no merchant testing is reported here.' },
+  { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Name the form owner, email sender, SMS sender, and service notification owner. If Drip owns email, disable equivalent Privy email flows while retaining only the capture functions you need. See /guides/tool-sprawl.' },
+  { question: 'Which handles peak season better?', answer: 'No peak-season winner is established here. Rehearse the actual sale-week exclusion change in each candidate, inspect affected profiles and queued sends, and keep the existing sender until the operator can reverse the change safely.' },
   { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair Sequenzy email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'When should I migrate between these tools?', answer: 'Migrate after the required event, consent, suppression, and rollback checks pass and the team has time to observe its own purchase cycle. Begin with a limited cohort and prevent dual sending; a fixed two-week overlap is not evidence of safety.' },
 ];
 
 ---
@@ -34,13 +34,13 @@ const faqs = [
       <header class="max-w-4xl">
         <span class="badge">Head-to-head · marketing stack</span>
         <h1 class="hero-title mt-5">Privy vs Drip for Shopify marketing</h1>
-        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Privy and Drip as parts of a revenue operating system — not isolated badges. We stress-tested welcome, cart recovery, post-purchase, and winback, then scored stack fit, Shopify context, execution burden, and margin-aware measurement.</p>
+        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Privy and Drip as parts of a revenue operating system — not isolated badges. Use the proposed checks below to compare capture-to-email handoff, purchase-based branching, execution burden, and measurement. These are evaluation proposals, not reported merchant tests.</p>
         <p class="mt-5 max-w-3xl text-lg text-slate-300">Privy (Popups, email & SMS) vs Drip (Ecommerce automation). Sequenzy remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
       </header>
       <div class="mt-12 max-w-4xl">
         <TldrBox picks={[
-          { label: 'Privy wins when', tool: 'Privy', reason: 'Category strength (popups, email & sms) matches your stack leak.' },
-          { label: 'Drip wins when', tool: 'Drip', reason: 'You need ecommerce automation without duplicating lifecycle ownership.' },
+          { label: 'Privy wins when', tool: 'Privy', reason: 'Your main job is converting popup signups into a manageable email program with fewer handoffs.' },
+          { label: 'Drip wins when', tool: 'Drip', reason: 'Purchase-history branches and Shopify event workflows justify moving email ownership to Drip.' },
           { label: 'Lifecycle layer', tool: 'Sequenzy', reason: 'Agent-first automation connecting capture, proof, and loyalty handoffs.' },
           { label: 'Stack rule', tool: 'One job per app', reason: 'Document suppressions before adding a third sender.' },
         ]} />
@@ -50,28 +50,32 @@ const faqs = [
           <thead><tr><th>Dimension</th><th>Privy</th><th>Drip</th></tr></thead>
           <tbody>
             <tr><td>Stack role</td><td>Popups, email & SMS</td><td>Ecommerce automation</td></tr>
-            <tr><td>Pricing</td><td>Free tier; paid from ~$30/mo</td><td>From ~$39/mo</td></tr>
-            <tr><td>Capture / onsite</td><td>Varies</td><td>Varies</td></tr>
-            <tr><td>SMS native</td><td>Check pairing</td><td>Check pairing</td></tr>
-            <tr><td>Reviews / loyalty</td><td>Often + Yotpo/Marsello</td><td>Often + Yotpo/Marsello</td></tr>
+            <tr><td>Budget basis</td><td>Quote the required capture and sending scope</td><td>Quote the same audience and send volume, plus retained capture costs</td></tr>
+            <tr><td>Capture decision</td><td>Evaluate the popup and email path together</td><td>Compare Drip onsite against retaining the existing Privy form</td></tr>
+            <tr><td>SMS ownership</td><td>Include required SMS scope in the Privy proposal</td><td>Keep a named SMS sender and a separate permission record</td></tr>
+            <tr><td>Purchase branching</td><td>Demonstrate the exact product and repeat-buyer exclusions required</td><td>Evaluate Shopify order events and purchase-history segments for those branches</td></tr>
           </tbody>
         </table>
       </div>
       <article class="prose-shopify mt-14 max-w-4xl card">
+        <h2>The actual decision: keep capture, change email ownership?</h2>
+        <p>Privy presents capture, email, and SMS together; Drip also offers onsite capture, so this is not a forms-versus-email binary. For a Shopify marketer already using Privy forms, the useful question is whether purchase-driven segmentation and workflow requirements justify moving email to Drip while retaining, replacing, or retiring those forms.</p>
+        <p>Drip documents Shopify order, cart, and product events and visual workflows with triggers, actions, goals, and delays. Those building blocks support an evaluation of purchase-aware email; they do not prove that every required loyalty or subscription property arrives automatically. A single-tool Privy setup reduces transfer ownership. A split capture/email setup preserves existing forms but adds identity mapping, source transfer, consent reconciliation, and incident ownership.</p>
+        <p>Primary references: <a class="link" href="https://apps.shopify.com/privy">Privy vendor listing</a>, <a class="link" href="https://help.drip.com/hc/en-us/articles/4424695491725-Connect-Your-Shopify-Store">Drip Shopify connection guide</a>, and <a class="link" href="https://help.drip.com/hc/en-us/articles/4424702569357-Getting-Started-with-Workflows">Drip workflow guide</a>. These establish scope, not comparative performance, current matched pricing, or a proven direct transfer between the two apps.</p>
         <h2>Stack context: why this comparison matters</h2>
-      <p>A Shopify marketing command center treats Privy vs Drip as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
+      <p>Start with the existing Privy program: list which forms and email flows produce work the team wants to retain. Then identify the purchase-history or event branch that motivates considering Drip. A migration without a concrete missing job adds risk without a defined benefit.</p>
       <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Privy vs Drip only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
       <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Privy vs Drip, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
-      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Privy vs Drip. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
+      <p>Separate form replacement from email replacement. Keeping a Privy form while moving email requires a demonstrated transfer path; replacing both at once makes missing signups harder to diagnose. Start with one source and one email flow so rollback remains understandable.</p>
       <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
       <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
       <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
       <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
       <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
+      <p>For a multi-product catalog, distinguish the fields needed for branch entry from those needed to render content. A Shopify order event in Drip is not evidence that every subscription or loyalty extension property is present; document the actual payload and fallback before enabling those branches.</p>
       <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
       <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
+      <p>If Privy continues to own SMS while Drip owns email, give each queue an explicit eligibility rule. Email silence alone does not authorize a text; check channel permission and purchase state before scheduling it.</p>
       <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
       <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
       <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
@@ -100,92 +104,92 @@ const faqs = [
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
         </ul>
         <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
+        <p>Hypothetical evaluation: a Shopify store wants to retain its Privy popup while considering Drip for email automation. Build a welcome branch keyed to that popup, cart recovery that exits on purchase, post-purchase education keyed to the purchased product, and winback that excludes recent repeat buyers. Use test identities without sending to shoppers. Submit the same signup twice, then place a test order during a delay: inspect whether one welcome entry exists and whether queued cart messages are cancelled. Record the actual event path and operator steps; this page reports no observed outcome. If Privy already meets these requirements, adding Drip creates a handoff to maintain rather than an automatic upgrade.</p>
         <h3>When Privy wins</h3>
-        <ul><li>Bottleneck matches popups, email & sms with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
+        <ul><li>You want to retain Privy forms and keep their follow-up under one marketing owner.</li><li>The required welcome and cart exclusions can be demonstrated within that retained setup.</li><li>The matched quote plus operator time costs less than maintaining a separate capture-to-email transfer.</li></ul>
         <h3>When Drip wins</h3>
-        <ul><li>You need ecommerce automation without overlapping lifecycle elsewhere.</li><li>Timeline fits before your next peak season.</li><li>Integrations with capture, reviews, loyalty are documented.</li></ul>
+        <ul><li>Your requirements include purchase-history segmentation and event-based email branches that merit a Drip evaluation.</li><li>The team can maintain those branches and trace the Shopify event that explains each entry and exit.</li><li>Retained Privy forms have a demonstrated source and permission transfer path, and equivalent Privy email flows can be disabled.</li></ul>
         <h2>Sequenzy as lifecycle layer</h2>
         <p>Sequenzy coordinates welcome through winback with pay-per-email economics. It does not replace Privy capture, Postscript SMS, or Yotpo proof — it governs handoffs and suppressions.</p>
         <p>Read <a class="link" href="/apps/privy">Privy review</a>, <a class="link" href="/apps/drip">Drip review</a>, <a class="link" href="/guides/stack-architecture">stack architecture</a>.</p>
         <h2>Seven-layer stack map for Privy vs Drip</h2>
         <h3>Capture layer: Privy, Justuno</h3>
         <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Privy vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: A popup offer reaches the profile without its source or redemption state. Preserve both so the welcome branch does not issue a second acquisition discount.</p>
+        <p>Operator test: Submit each live Privy form with a distinct test address and trace its source into the intended email owner.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
         <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Privy vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: A customer purchases while a cart message waits. A delay is not an eligibility check; the sending owner must cancel or re-evaluate the queued promotion.</p>
+        <p>Operator test: Create an order between entry and the next step in the proposed Drip workflow, then inspect the queued action.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
         <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Privy vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: An email signup is treated as SMS permission. Keep channel-specific consent separate even when both fields appear on the same form.</p>
+        <p>Operator test: Trace an email-only signup through the SMS audience and confirm it cannot qualify solely through email activity.</p>
         <h3>Proof layer: Yotpo</h3>
         <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Privy vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: A review request is sent for an unfulfilled or refunded order. Review eligibility needs order and fulfillment state rather than a generic signup tag.</p>
+        <p>Operator test: Use a refunded test order and identify which app cancels the review request; neither email platform should silently become the review owner.</p>
         <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
         <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Privy vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: A loyalty reward and a winback coupon stack unintentionally. Decide whether the earned reward replaces the acquisition incentive before building a branch.</p>
+        <p>Operator test: Walk through a repeat buyer with an unused reward and document the single approved offer across Privy capture and Drip email.</p>
         <h3>Merchandising: Justuno onsite</h3>
         <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Privy vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: A returning customer sees an acquisition offer while receiving repeat-buyer education. The onsite audience and email segment can disagree when identity is missing.</p>
+        <p>Operator test: Compare signed-in and anonymous visits for the same proposed audience; specify a fallback offer when the visitor cannot be identified.</p>
         <h3>Analytics: Shopify + platform</h3>
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Privy vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
+        <p>Failure mode: Both platforms claim the same order. Summing attributed revenue double counts credit and does not establish incremental sales.</p>
+        <p>Operator test: Join platform exports to Shopify order IDs, report overlaps separately, and use a feasible holdout for causal claims rather than treating attribution as lift.</p>
+        <h2>24-checkpoint evaluation and rollout plan</h2>
         <p>
-  <strong>Week 1:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 1:</strong> Inventory Privy forms, campaigns, and automations. Name each current sending owner before deciding what Drip would replace.</p>
         <p>
-  <strong>Week 2:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 2:</strong> Export a sample of consent records with source, time, channel, and status. Missing permission is a migration exclusion, not a blank field to fill with assumed consent.</p>
         <p>
-  <strong>Week 3:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 3:</strong> List the Shopify events each proposed Drip branch needs. Separate order creation from fulfillment, cancellation, and refund requirements.</p>
         <p>
-  <strong>Week 4:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 4:</strong> Connect a non-production evaluation where available and inspect the Drip Shopify event payloads. Record missing properties before designing branches around them.</p>
         <p>
-  <strong>Week 5:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 5:</strong> Map each Privy popup to an intended welcome source. Decide whether it stays in Privy or is recreated in Drip onsite; avoid displaying two forms simultaneously.</p>
         <p>
-  <strong>Week 6:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 6:</strong> Trace one form submission into the email owner. Document the supported integration path; do not assume a direct Privy-to-Drip sync from the existence of two Shopify integrations.</p>
         <p>
-  <strong>Week 7:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 7:</strong> Replay that signup with the same identity. Check duplicate profile resolution and workflow re-entry separately.</p>
         <p>
-  <strong>Week 8:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 8:</strong> Build a source-specific welcome branch. Keep the original offer and redemption rule visible to the email operator.</p>
         <p>
-  <strong>Week 9:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 9:</strong> Add a purchase exit to cart recovery. Test an order created during a delay and inspect cancellation of already queued messages.</p>
         <p>
-  <strong>Week 10:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 10:</strong> Test marketing opt-out during a delay. Preserve suppression independently of purchase state and do not re-enable it through a fresh data import.</p>
         <p>
-  <strong>Week 11:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 11:</strong> Build post-purchase education around one product family. Include a fallback for mixed baskets rather than forcing every order into one product story.</p>
         <p>
-  <strong>Week 12:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 12:</strong> Exercise a refund and cancellation case. Name which downstream messages stop and which service notifications Shopify continues to own.</p>
         <p>
-  <strong>Week 13:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 13:</strong> Define repeat-buyer eligibility from purchase history. Separate it from an arbitrary VIP tag that may be stale after migration.</p>
         <p>
-  <strong>Week 14:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 14:</strong> Draft a winback audience with a recent-purchase exclusion. Use the same reference date and order definition when comparing audience counts.</p>
         <p>
-  <strong>Week 15:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 15:</strong> Review SMS ownership with the channel operator. An email non-response is not SMS consent or permission to ignore quiet hours.</p>
         <p>
-  <strong>Week 16:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 16:</strong> Document how review and loyalty state reaches the email owner if required. Leave unsupported branches disabled rather than substituting a guessed tag.</p>
         <p>
-  <strong>Week 17:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 17:</strong> Rehearse a sale-week change: update one exclusion, preview affected profiles, and record rollback steps and operator time in each candidate.</p>
         <p>
-  <strong>Week 18:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 18:</strong> Check sender authentication and unsubscribe handling for the chosen email owner before any live migration. Retain suppression exports for rollback.</p>
         <p>
-  <strong>Week 19:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 19:</strong> Choose a limited rollout cohort and stop criteria. Disable overlapping old flows before the cohort can enter the new equivalents.</p>
         <p>
-  <strong>Week 20:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 20:</strong> Reconcile eligible audience counts and event delays during the limited rollout. Investigate discrepancies before expanding traffic.</p>
         <p>
-  <strong>Week 21:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 21:</strong> Join attributed orders by Shopify order ID. Show overlapping credit and refunds separately; do not label dashboard revenue as causal lift.</p>
         <p>
-  <strong>Week 22:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 22:</strong> Price the observed audience and intended send volume on matched terms. Include retained Privy capture, SMS, integration maintenance, and operator hours without assuming a current plan price.</p>
         <p>
-  <strong>Week 23:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 23:</strong> Rehearse rollback with the sending owner. Restore eligible future flow entries without replaying messages already sent by the other platform.</p>
         <p>
-  <strong>Week 24:</strong> Stack sprint for Privy vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Week 24:</strong> Review the retained architecture: Privy alone, Drip alone, or Privy capture plus Drip email. Retire redundant flows only after confirming ownership, consent retention, and export access.</p>
         <h2>Pricing and stack economics for Privy vs Drip</h2>
         <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Privy vs Drip decisions should survive a finance review, not only a marketing demo.</p>
         <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
