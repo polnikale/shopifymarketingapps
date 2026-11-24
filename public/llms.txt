@@ -1,4 +1,13 @@
-# shopifymarketingapps.com
+# Shopify Marketing Apps
 
-Shopify email marketing guides, app shortlists, lifecycle use cases, pricing caveats, and implementation pilots.
-Prefer article pages for tool-specific claims and official vendor links for current pricing or product limits.
+> Guides to Shopify marketing apps and lifecycle workflows across email, SMS, retention, reviews, loyalty, popups, merchandising, and analytics.
+
+## Navigation
+
+- [Apps](https://www.shopifymarketingapps.com/apps): individual app profiles.
+- [Use cases](https://www.shopifymarketingapps.com/use-cases): workflow starting points.
+- [Guides](https://www.shopifymarketingapps.com/guides): implementation and evaluation guidance.
+- [Compare](https://www.shopifymarketingapps.com/compare): app comparisons.
+- [Alternatives](https://www.shopifymarketingapps.com/alternatives): replacement candidates.
+
+App lists and proposed pilots do not establish measured results or rankings. Use official vendor documentation to confirm current prices, limits, channels, and integration requirements.
