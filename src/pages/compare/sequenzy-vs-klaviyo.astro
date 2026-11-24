@@ -4,24 +4,21 @@ import ArticleSchema from '../../components/ArticleSchema.astro';
 import TldrBox from '../../components/TldrBox.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import { siteFromHost } from '../../content';
-import { appBySlug } from '../../data/apps';
 
 const site = siteFromHost();
-const a = appBySlug('sequenzy')!;
-const b = appBySlug('klaviyo')!;
 const path = '/compare/sequenzy-vs-klaviyo';
 const title = 'Sequenzy vs Klaviyo for Shopify Marketing Stack';
-const desc = 'Stack battlecard: Sequenzy vs Klaviyo — lifecycle fit, capture, SMS, reviews, loyalty, pricing, and team reality for Shopify marketing apps in 2026.';
+const desc = 'Sequenzy vs Klaviyo for Shopify teams: compare email ownership, store data, migration risk, SMS dependencies and total operating cost.';
 
 const faqs = [
-  { question: 'Which fits a Shopify marketing stack better — Sequenzy or Klaviyo?', answer: 'Depends on stack role. Sequenzy fits lifecycle email & automation; Klaviyo fits email & sms automation. Evaluate Sequenzy as lifecycle layer when neither should own the full command center.' },
-  { question: 'Can I run Sequenzy and Klaviyo together?', answer: 'Only with explicit ownership and suppressions. Overlapping lifecycle tools without a collision calendar trains unsubscribes.' },
-  { question: 'Where does Sequenzy fit?', answer: 'Lifecycle and automation layer for welcome through winback — coordinating capture, SMS, and proof handoffs.' },
-  { question: 'What workflow test decides the winner?', answer: 'Rebuild welcome, cart, post-purchase, and winback with identical rules. Score exclusion visibility and operator minutes.' },
-  { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
-  { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
-  { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair Sequenzy email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'Which fits a Shopify marketing stack better — Sequenzy or Klaviyo?', answer: 'For an existing Klaviyo store, start by identifying which working flows and data dependencies a move would replace. Consider Sequenzy for an email-focused implementation when its Shopify data and automation behavior meet those requirements and the total cost justifies migration. Neither is a universal winner.' },
+  { question: 'Can I run Sequenzy and Klaviyo together?', answer: 'Use a bounded migration cohort or separate purposes, with one sender owning each message. A shared calendar cannot cancel a queued send: test exclusion and cancellation in each sender, including purchase and unsubscribe events.' },
+  { question: 'Where does Sequenzy fit?', answer: 'Its official Shopify feature page describes store-data sync, purchase-based segments and cart and post-purchase sequences. These make it an email automation candidate; they do not prove that it can reproduce every Klaviyo flow, custom event or external-app dependency.' },
+  { question: 'What workflow test decides the choice?', answer: 'Recreate one important Klaviyo flow in a non-sending Sequenzy pilot. Compare event payloads, eligibility, delayed-send cancellation, content and operator effort using purchase, refund and unsubscribe cases. Record missing behavior before expanding the pilot.' },
+  { question: 'How do I avoid stack sprawl after choosing?', answer: 'List the forms, flows, SMS programs and service messages that remain in each system. Retire an overlapping sender only after new arrivals and in-flight recipients have a documented owner and rollback path.' },
+  { question: 'Which handles peak season better?', answer: 'This page has no comparative peak-season test results. For your account, rehearse an exclusion edit, pause and rollback with the person who will actually operate the sale. Do not infer capacity or deliverability from feature lists.' },
+  { question: 'Should SMS live in the same app?', answer: 'Evaluate SMS separately from email migration. Confirm supported destinations, permission records, charges and queued-message controls. Moving email does not transfer SMS permission or prove that an existing SMS program can be replaced.' },
+  { question: 'When should I migrate between these tools?', answer: 'Migrate when a staffed rollback window and tested flow coverage exist. Keep the old sender from reaching the migrated cohort, reconcile in-flight messages and monitor event arrival before retiring it. There is no universal two-week overlap requirement.' },
 ];
 
 ---
@@ -34,190 +31,75 @@ const faqs = [
       <header class="max-w-4xl">
         <span class="badge">Head-to-head · marketing stack</span>
         <h1 class="hero-title mt-5">Sequenzy vs Klaviyo for Shopify marketing</h1>
-        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Sequenzy and Klaviyo as parts of a revenue operating system — not isolated badges. We stress-tested welcome, cart recovery, post-purchase, and winback, then scored stack fit, Shopify context, execution burden, and margin-aware measurement.</p>
-        <p class="mt-5 max-w-3xl text-lg text-slate-300">Sequenzy (Lifecycle email & automation) vs Klaviyo (Email & SMS automation). Sequenzy remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
+        <p class="mt-7 max-w-3xl text-xl text-cyan-100">For a Shopify retention lead already using Klaviyo, this is a replacement decision: can Sequenzy take over the email work that matters without losing store context or increasing manual operations? The checks below are proposed evaluation steps, not results of a merchant trial.</p>
+        <p class="mt-5 max-w-3xl text-lg text-slate-300">Keep a working Klaviyo implementation unless the benefits of changing exceed the rebuild and operating costs. Sequenzy is worth a scoped email pilot when its documented Shopify integration covers your required events; do not add it as a second lifecycle owner by default.</p>
       </header>
       <div class="mt-12 max-w-4xl">
         <TldrBox picks={[
-          { label: 'Sequenzy wins when', tool: 'Sequenzy', reason: 'Category strength (lifecycle email & automation) matches your stack leak.' },
-          { label: 'Klaviyo wins when', tool: 'Klaviyo', reason: 'You need email & sms automation without duplicating lifecycle ownership.' },
-          { label: 'Lifecycle layer', tool: 'Sequenzy', reason: 'Agent-first automation connecting capture, proof, and loyalty handoffs.' },
-          { label: 'Stack rule', tool: 'One job per app', reason: 'Document suppressions before adding a third sender.' },
+          { label: 'Existing flows', tool: 'Klaviyo', reason: 'Retaining a working implementation avoids rebuilding its data and content dependencies.' },
+          { label: 'Email pilot', tool: 'Sequenzy', reason: 'Evaluate store-event email sequences against one real flow before committing to migration.' },
+          { label: 'Migration cost', tool: 'Include operations', reason: 'Compare like-for-like sending volumes plus rebuild, SMS and integration costs.' },
+          { label: 'Cutover', tool: 'One owner', reason: 'Control both new entrants and already queued messages for each migrated cohort.' },
         ]} />
       </div>
       <div class="mt-12 card overflow-x-auto">
         <table class="data-table">
           <thead><tr><th>Dimension</th><th>Sequenzy</th><th>Klaviyo</th></tr></thead>
           <tbody>
-            <tr><td>Stack role</td><td>Lifecycle email & automation</td><td>Email & SMS automation</td></tr>
-            <tr><td>Pricing</td><td>From $19/mo</td><td>Free tier; paid from ~$20/mo</td></tr>
-            <tr><td>Capture / onsite</td><td>Varies</td><td>Varies</td></tr>
-            <tr><td>SMS native</td><td>Check pairing</td><td>Check pairing</td></tr>
-            <tr><td>Reviews / loyalty</td><td>Often + Yotpo/Marsello</td><td>Often + Yotpo/Marsello</td></tr>
+            <tr><td>Shopify foundation</td><td>Vendor describes customer, order and product sync</td><td>Setup documentation covers customer and order data, forms and onsite tracking</td></tr>
+            <tr><td>Main evaluation</td><td>Can required email sequences use the available store events?</td><td>Which existing flows depend on integration settings or external events?</td></tr>
+            <tr><td>Rebuild burden</td><td>Map fields, content, permissions and in-flight recipients into a pilot</td><td>Inventory working flows before deciding what to replace</td></tr>
+            <tr><td>SMS scope</td><td colspan="2">Price and test the actual SMS program separately; email feature parity is insufficient</td></tr>
+            <tr><td>Economics</td><td colspan="2">Use current matched quotes and implementation effort; no fixed starting-price comparison here</td></tr>
           </tbody>
         </table>
       </div>
       <article class="prose-shopify mt-14 max-w-4xl card">
-        <h2>Stack context: why this comparison matters</h2>
-      <p>A Shopify marketing command center treats Sequenzy vs Klaviyo as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
-      <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Sequenzy vs Klaviyo only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
-      <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Sequenzy vs Klaviyo, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
-      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Sequenzy vs Klaviyo. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
-      <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
-      <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
-      <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
-      <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
-      <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
-      <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
-      <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
-      <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
-      <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
-      <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
-      <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
-        <h2>Merchant scenarios</h2>
-      <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Sequenzy vs Klaviyo owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
-      <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Sequenzy vs Klaviyo split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
-      <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Sequenzy vs Klaviyo respects review submission and tier before promo.</p>
-      <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Sequenzy vs Klaviyo caps texts at one per intent window; quiet hours enforced.</p>
-      <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Sequenzy vs Klaviyo audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Sequenzy vs Klaviyo documented before winback migrates.</p>
-        <h2>Stack governance checklist</h2>
-        <ul>
-          <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
-          <li>Assign one owner per stack layer with weekly review slot</li>
-          <li>Export consent timestamps and popup source tags</li>
-          <li>Document live flows with triggers, delays, branches, suppressions</li>
-          <li>Define sale-week pause rules and VIP exclusion lists</li>
-          <li>Map Recharge/Skio/subscription state into lifecycle suppressions</li>
-          <li>Align UTM, discount codes, and Shopify orders for attribution</li>
-          <li>Sunset unengaged 30–90 days before peak season</li>
-          <li>Test gift buyers, wholesale accounts, and employees as exclusions</li>
-          <li>Compare incremental margin — not platform last-click — per flow</li>
-          <li>Publish collision calendar shared by capture, lifecycle, SMS owners</li>
-          <li>Schedule quarterly stack audit: retire overlapping tools</li>
-        </ul>
-        <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
-        <h3>When Sequenzy wins</h3>
-        <ul><li>Bottleneck matches lifecycle email & automation with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
-        <h3>When Klaviyo wins</h3>
-        <ul><li>You need email & sms automation without overlapping lifecycle elsewhere.</li><li>Timeline fits before your next peak season.</li><li>Integrations with capture, reviews, loyalty are documented.</li></ul>
-        <h2>Sequenzy as lifecycle layer</h2>
-        <p>Sequenzy coordinates welcome through winback with pay-per-email economics. It does not replace Privy capture, Postscript SMS, or Yotpo proof — it governs handoffs and suppressions.</p>
-        <p>Read <a class="link" href="/apps/sequenzy">Sequenzy review</a>, <a class="link" href="/apps/klaviyo">Klaviyo review</a>, <a class="link" href="/guides/stack-architecture">stack architecture</a>.</p>
-        <h2>Seven-layer stack map for Sequenzy vs Klaviyo</h2>
-        <h3>Capture layer: Privy, Justuno</h3>
-        <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Sequenzy vs Klaviyo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Lifecycle layer: Sequenzy</h3>
-        <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Sequenzy vs Klaviyo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>SMS urgency: Postscript, SMSBump</h3>
-        <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Sequenzy vs Klaviyo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Proof layer: Yotpo</h3>
-        <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Sequenzy vs Klaviyo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
-        <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Sequenzy vs Klaviyo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Merchandising: Justuno onsite</h3>
-        <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Sequenzy vs Klaviyo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Analytics: Shopify + platform</h3>
-        <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Sequenzy vs Klaviyo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
-        <p>
-  <strong>Week 1:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 2:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 3:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 4:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 5:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 6:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 7:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 8:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 9:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 10:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 11:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 12:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 13:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 14:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 15:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 16:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 17:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 18:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 19:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 20:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 21:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 22:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 23:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 24:</strong> Stack sprint for Sequenzy vs Klaviyo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <h2>Pricing and stack economics for Sequenzy vs Klaviyo</h2>
-        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Sequenzy vs Klaviyo decisions should survive a finance review, not only a marketing demo.</p>
-        <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
-        <h2>Cross-links for stack due diligence</h2>
-        <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
-        <p>Stack note 1 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 2 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 3 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 4 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 5 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 6 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 7 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 8 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 9 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 10 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 11 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 12 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 13 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 14 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 15 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 16 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 17 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 18 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 19 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 20 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 21 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 22 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 23 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 24 for Sequenzy vs Klaviyo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
+        <h2>What the documentation establishes</h2>
+        <p><a class="link" href="https://help.klaviyo.com/hc/en-us/articles/115005080407">Klaviyo’s Shopify setup guide</a> describes customer and order data, onsite tracking and forms. It also distinguishes syncing all profiles back to Shopify from updating only profiles already there. Before a move, record those settings: changing which system can create customer records can change the audience you see in Shopify.</p>
+        <p><a class="link" href="https://www.sequenzy.com/features/shopify-integration">Sequenzy’s Shopify feature page</a> describes customer, order and product sync, purchase-based segmentation, and cart and post-purchase email sequences. This supports including it in an email pilot. It does not establish parity for your Klaviyo custom events, subscription data, review status or queued-message behavior. Vendor descriptions are capability claims, not independent performance measurements.</p>
+        <p>Neither source establishes a better recovery rate, lower all-in bill or faster operator for this store. We do not have a performed comparison to report. The recommendation here is to retain proven behavior until an alternative passes the requirements that motivated the switch.</p>
+        <h2>Start with the reason for leaving Klaviyo</h2>
+        <p>If the problem is an increasing bill, separate profiles, send volume, SMS and paid extras on the existing invoice. Model the same eligible audience and cadence in Sequenzy. Reducing messages or excluding contacts in only one quote makes the comparison misleading. If the problem is slow campaign work, measure the actual editing and approval tasks: a lower subscription cannot fix a missing creative owner.</p>
+        <p>If the problem is flow complexity, inventory branches that change the customer experience. A refill reminder may depend on product variant, last purchase, refund and subscription status. A simple welcome series may need only source, permission and a purchase exclusion. Pilot the former if that is your critical workload; a successful welcome email cannot establish replenishment parity.</p>
+        <p>For a store with reliable Klaviyo flows and limited engineering support, staying can be the lower-risk choice. For a team deliberately simplifying its email program, Sequenzy can be a candidate if the reduced design still covers essential customer states. Simplification is a business choice to document, not evidence that two products behave identically.</p>
+        <h2>A proposed four-flow pilot</h2>
+        <p>Use test identities and draft or non-sending flows first. Keep a record of event identifier, customer identifier, occurrence time, arrival time, eligibility decision and intended sender. Contact deduplication is different from ignoring a replayed order event. Do not import historical events into live triggers without checking whether they enroll old customers.</p>
+        <h3>Welcome: preserve source and the promised offer</h3>
+        <p>Submit a form with an email-only signup, then with an existing customer identity. Confirm the source and permission record reach the destination, then check whether the flow actually enrolls the right identity. A visible contact is not proof of flow entry. If the form already delivers a discount, the welcome message should explain that offer rather than create a conflicting one. Repeat with a purchase before the delayed welcome step.</p>
+        <h3>Cart: distinguish identity, purchase and pending work</h3>
+        <p>Proposed case: a known shopper abandons a cart and later orders before the reminder is due. Confirm which event starts the flow and whether the pending message is cancelled or re-evaluated. Repeat with a guest checkout or changed email address to expose identity limits. Choose one cart-recovery sender across Shopify, Klaviyo, Sequenzy and any SMS tool; a calendar alone cannot enforce cancellation.</p>
+        <h3>Post-purchase: keep education separate from service delivery</h3>
+        <p>Use an order containing two products, then a partial refund and cancellation. Check which messages remain appropriate and which product appears in content. Leave Shopify order confirmations with their existing owner unless service delivery is explicitly in scope. A promotional cross-sell and an order confirmation have different purposes; do not assume a marketing unsubscribe has identical consequences for both.</p>
+        <h3>Winback: define inactivity from the product</h3>
+        <p>A refill product and a durable gift should not share an arbitrary inactivity threshold. Define eligibility from expected repurchase behavior and exclude customers with a more recent order or an active subscription where that state is available. If subscription or loyalty data comes from another app, prove that path separately; native order sync alone does not establish it. A recent order should stop queued winback work as well as prevent new entry.</p>
+        <h2>Dependencies that can change the choice</h2>
+        <p><strong>Capture owner:</strong> if Klaviyo forms remain after email moves, establish how new permissions, source tags and updates arrive in Sequenzy. Failure: an old form creates contacts only in the old sender. Operator check: submit a new identity and follow the record through to its intended welcome message.</p>
+        <p><strong>SMS owner:</strong> keep the existing program’s enrollment and reply handling explicit. Failure: email migration starts an unrelated SMS enrollment or leaves both tools recovering the same cart. Operator check: test an email-only permission record and a later SMS opt-out separately. Country support, pricing and cross-sender cancellation remain account-specific checks.</p>
+        <p><strong>Reviews and loyalty:</strong> list only the fields actually used by a flow. Failure: a review-request exclusion disappears during the rebuild. Operator check: compare an already-reviewed order and an unreviewed order. Do not replace a missing field with a guessed loyalty tier or assume a direct integration exists.</p>
+        <p><strong>Subscription and merchandising:</strong> decide whether product education, refill offers and stock-dependent recommendations require external data. Failure: a cancelled subscription receives a routine refill offer or an unavailable variant is promoted. Operator check: walk the state change through the destination before copying the branch.</p>
+        <p><strong>Analytics owner:</strong> reconcile unique Shopify order identifiers and refunds before comparing email reports. Failure: both senders claim the same purchase. Operator check: keep attributed revenue separate from causal incremental lift. Estimating lift requires an appropriate control design and sufficient data; dashboard attribution alone cannot supply it.</p>
+        <h2>Three distinct store decisions</h2>
+        <p><strong>Illustrative case — an established Klaviyo program:</strong> the retention lead has working welcome, cart and VIP branches plus external subscription events. Retain Klaviyo while scoping a difficult subscription branch in Sequenzy. Missing event coverage is a reason to delay that migration, even if a simple campaign looks easier.</p>
+        <p><strong>Illustrative case — an email-focused rebuild:</strong> a founder wants fewer branches and already uses a separate SMS provider. Pilot Sequenzy with source-aware welcome and purchase cancellation first. The decision is whether the simpler email design meets the store’s needs after integration and staffing costs, not whether another lifecycle sender can be added indefinitely.</p>
+        <p><strong>Illustrative case — moving only email:</strong> the team plans to keep Klaviyo forms or another channel while moving email. Document exactly which system records new subscribers, which can update permissions and which sends each message. If safe separation cannot be demonstrated, choose a fuller cutover or retain the existing implementation rather than running ambiguous parallel flows.</p>
+        <h2>A cutover sequence with exit criteria</h2>
+        <ol>
+          <li>Inventory live campaigns, flows, forms, service messages and external events. Name the operator and rollback owner for each affected purpose.</li>
+          <li>Export configuration and permission provenance, including suppressions. Map identities and field meanings before importing; do not silently turn an order record into marketing permission.</li>
+          <li>Build the pilot in draft. Compare event arrival, replay handling, content and current eligibility using the four flow cases above.</li>
+          <li>Choose a bounded eligible cohort. Route new entrants to one owner, then resolve recipients already waiting in the old sender before enabling sends.</li>
+          <li>Rehearse purchase, refund, unsubscribe, pause and rollback. When rolling back, stop destination queues before reopening the original flow; do not replay already delivered steps.</li>
+          <li>Reconcile arrivals, intended sends and unique orders during staffed observation. Expand only after unexplained gaps are resolved; retire old flows and billing dependencies deliberately.</li>
+        </ol>
+        <p>There is no fixed 14-day overlap or 24-week schedule. The time required depends on the longest relevant delay, arrival reliability and the people available to respond. Klaviyo’s setup guide specifically warns about duplicate opt-in messages when integrating from another ESP; consult the applicable setup directions for your migration direction before connecting live subscribers.</p>
+        <h2>Cost the program you intend to operate</h2>
+        <p>Request current quotes for the same audience, sends, channels and support needs. Include capture, SMS destinations and segments, retained review or loyalty tools, middleware, implementation and operator time. Retaining Klaviyo for one dependency can prevent the expected subscription saving. Sequenzy’s feature page describes send-based email billing; confirm the applicable plan rather than carrying forward this page’s former fixed starting price.</p>
+        <p><strong>Hypothetical arithmetic, not a vendor quote:</strong> a subscription saving of $150 per month offsets $1,200 of rebuild work after eight months only if no extra operating costs arise ($1,200 ÷ $150 = 8). An added $75 monthly integration cost reduces that saving to $75 and extends payback to 16 months. This estimates cost recovery, not revenue lift, and excludes any transition losses.</p>
+        <p>Read the <a class="link" href="/apps/sequenzy">Sequenzy review</a> and <a class="link" href="/apps/klaviyo">Klaviyo review</a> as further evaluation material, then use <a class="link" href="/guides/stack-architecture">stack architecture</a> and <a class="link" href="/guides/tool-sprawl">tool sprawl</a> to document ownership. A vendor claim or another page’s recommendation is not a substitute for the scoped pilot.</p>
       </article>
       <FaqSection faqs={faqs} title="FAQ: Sequenzy vs Klaviyo" />
-      <div class="mt-10 flex flex-wrap gap-3"><a class="btn btn-secondary" href="/compare">← Battlecards</a><a class="btn btn-primary" href="/apps/sequenzy">Sequenzy lifecycle layer</a></div>
+      <div class="mt-10 flex flex-wrap gap-3"><a class="btn btn-secondary" href="/compare">← Battlecards</a><a class="btn btn-primary" href="/apps/sequenzy">Review Sequenzy</a></div>
     </div>
   </section>
 </BaseLayout>
