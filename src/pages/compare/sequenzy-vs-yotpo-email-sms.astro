@@ -4,220 +4,78 @@ import ArticleSchema from '../../components/ArticleSchema.astro';
 import TldrBox from '../../components/TldrBox.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import { siteFromHost } from '../../content';
-import { appBySlug } from '../../data/apps';
-
 const site = siteFromHost();
-const a = appBySlug('sequenzy')!;
-const b = appBySlug('yotpo-email-sms')!;
 const path = '/compare/sequenzy-vs-yotpo-email-sms';
-const title = 'Sequenzy vs Yotpo Email & SMS for Shopify Marketing Stack';
-const desc = 'Stack battlecard: Sequenzy vs Yotpo Email & SMS — lifecycle fit, capture, SMS, reviews, loyalty, pricing, and team reality for Shopify marketing apps in 2026.';
-
+const title = 'Sequenzy vs Yotpo Email & SMS: Shopify Migration';
+const desc = 'Evaluate Sequenzy for email after Yotpo Email & SMS retirement: recover permissions, rebuild sequences, retain Reviews and plan a separate SMS replacement.';
 const faqs = [
-  { question: 'Which fits a Shopify marketing stack better — Sequenzy or Yotpo Email & SMS?', answer: 'Depends on stack role. Sequenzy fits lifecycle email & automation; Yotpo Email & SMS fits retention marketing suite. Evaluate Sequenzy as lifecycle layer when neither should own the full command center.' },
-  { question: 'Can I run Sequenzy and Yotpo Email & SMS together?', answer: 'Only with explicit ownership and suppressions. Overlapping lifecycle tools without a collision calendar trains unsubscribes.' },
-  { question: 'Where does Sequenzy fit?', answer: 'Lifecycle and automation layer for welcome through winback — coordinating capture, SMS, and proof handoffs.' },
-  { question: 'What workflow test decides the winner?', answer: 'Rebuild welcome, cart, post-purchase, and winback with identical rules. Score exclusion visibility and operator minutes.' },
-  { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
-  { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
-  { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair Sequenzy email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'Can I still choose Yotpo Email & SMS?', answer: 'Yotpo announced full Email and SMS deprecation for December 31, 2025. Its current SMS notice confirms decommissioning, with the dashboard and background services inactive. Treat this as a replacement decision, rather than a choice between two active messaging products.' },
+  { question: 'Does this mean Yotpo Reviews stopped sending invitations?', answer: 'No. Reviews is a separate product with documented automatic review request emails. Inventory its invitations and reminders separately from the retired marketing product before enabling a replacement post-purchase sequence.' },
+  { question: 'What makes Sequenzy worth evaluating?', answer: 'Its documented Shopify customer, order and product sync and store-event email sequences make it an email candidate. Demonstrate the specific recovery and follow-up requirements you need; those capabilities do not prove an import from retired Yotpo accounts or an SMS replacement.' },
+  { question: 'Can I recover my old messaging history?', answer: 'Do not assume the retired dashboard can export it. Locate exports already held by your team and ask support what recovery remains possible for your account. Keep unknown consent or suppression records out of automated enrollment until reconciled.' },
+  { question: 'Should old subscribers receive a new welcome series?', answer: 'Not merely because they were imported. Separate historical customer sync from new subscription entry. Preserve known offer use and suppression records so a migration does not restart onboarding or repeat a welcome discount.' },
+  { question: 'What happens to SMS?', answer: 'Select and validate its replacement separately unless a provider demonstrates both channels against your requirements. Email consent does not establish SMS permission, sender portability or migration of opt-out history.' },
+  { question: 'Is this a tested migration or a price comparison?', answer: 'No merchant migration result or supplier price winner is established here. The proposed checks focus on eligibility, historical imports, duplicate prevention and retained Reviews. Obtain current quotes for the complete replacement setup.' },
 ];
-
 ---
-
 <BaseLayout title={title} description={desc} site={site} path={path}>
   <ArticleSchema title={title} description={desc} siteName={site.name} domain={site.domain} path={path} />
-  <section class="py-14 md:py-20">
-    <div class="container">
-      <nav class="mb-8 text-sm"><a class="link" href="/compare">Stack battlecards</a><span class="mx-2 text-slate-400">/</span><span class="text-slate-400">Sequenzy vs Yotpo Email & SMS</span></nav>
-      <header class="max-w-4xl">
-        <span class="badge">Head-to-head · marketing stack</span>
-        <h1 class="hero-title mt-5">Sequenzy vs Yotpo Email & SMS for Shopify marketing</h1>
-        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Sequenzy and Yotpo Email & SMS as parts of a revenue operating system — not isolated badges. We stress-tested welcome, cart recovery, post-purchase, and winback, then scored stack fit, Shopify context, execution burden, and margin-aware measurement.</p>
-        <p class="mt-5 max-w-3xl text-lg text-slate-300">Sequenzy (Lifecycle email & automation) vs Yotpo Email & SMS (Retention marketing suite). Sequenzy remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
-      </header>
-      <div class="mt-12 max-w-4xl">
-        <TldrBox picks={[
-          { label: 'Sequenzy wins when', tool: 'Sequenzy', reason: 'Category strength (lifecycle email & automation) matches your stack leak.' },
-          { label: 'Yotpo Email & SMS wins when', tool: 'Yotpo Email & SMS', reason: 'You need retention marketing suite without duplicating lifecycle ownership.' },
-          { label: 'Lifecycle layer', tool: 'Sequenzy', reason: 'Agent-first automation connecting capture, proof, and loyalty handoffs.' },
-          { label: 'Stack rule', tool: 'One job per app', reason: 'Document suppressions before adding a third sender.' },
-        ]} />
-      </div>
-      <div class="mt-12 card overflow-x-auto">
-        <table class="data-table">
-          <thead><tr><th>Dimension</th><th>Sequenzy</th><th>Yotpo Email & SMS</th></tr></thead>
-          <tbody>
-            <tr><td>Stack role</td><td>Lifecycle email & automation</td><td>Retention marketing suite</td></tr>
-            <tr><td>Pricing</td><td>From $19/mo</td><td>Free and paid tiers</td></tr>
-            <tr><td>Capture / onsite</td><td>Varies</td><td>Varies</td></tr>
-            <tr><td>SMS native</td><td>Check pairing</td><td>Check pairing</td></tr>
-            <tr><td>Reviews / loyalty</td><td>Often + Yotpo/Marsello</td><td>Often + Yotpo/Marsello</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <article class="prose-shopify mt-14 max-w-4xl card">
-        <h2>Stack context: why this comparison matters</h2>
-      <p>A Shopify marketing command center treats Sequenzy vs Yotpo Email & SMS as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
-      <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Sequenzy vs Yotpo Email & SMS only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
-      <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Sequenzy vs Yotpo Email & SMS, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
-      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Sequenzy vs Yotpo Email & SMS. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
-      <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
-      <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
-      <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
-      <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
-      <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
-      <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
-      <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
-      <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
-      <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
-      <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
-      <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
-        <h2>Merchant scenarios</h2>
-      <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Sequenzy vs Yotpo Email & SMS owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
-      <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Sequenzy vs Yotpo Email & SMS split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
-      <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Sequenzy vs Yotpo Email & SMS respects review submission and tier before promo.</p>
-      <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Sequenzy vs Yotpo Email & SMS caps texts at one per intent window; quiet hours enforced.</p>
-      <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Sequenzy vs Yotpo Email & SMS audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Sequenzy vs Yotpo Email & SMS documented before winback migrates.</p>
-        <h2>Stack governance checklist</h2>
-        <ul>
-          <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
-          <li>Assign one owner per stack layer with weekly review slot</li>
-          <li>Export consent timestamps and popup source tags</li>
-          <li>Document live flows with triggers, delays, branches, suppressions</li>
-          <li>Define sale-week pause rules and VIP exclusion lists</li>
-          <li>Map Recharge/Skio/subscription state into lifecycle suppressions</li>
-          <li>Align UTM, discount codes, and Shopify orders for attribution</li>
-          <li>Sunset unengaged 30–90 days before peak season</li>
-          <li>Test gift buyers, wholesale accounts, and employees as exclusions</li>
-          <li>Compare incremental margin — not platform last-click — per flow</li>
-          <li>Publish collision calendar shared by capture, lifecycle, SMS owners</li>
-          <li>Schedule quarterly stack audit: retire overlapping tools</li>
-        </ul>
-        <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
-        <h3>When Sequenzy wins</h3>
-        <ul><li>Bottleneck matches lifecycle email & automation with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
-        <h3>When Yotpo Email & SMS wins</h3>
-        <ul><li>You need retention marketing suite without overlapping lifecycle elsewhere.</li><li>Timeline fits before your next peak season.</li><li>Integrations with capture, reviews, loyalty are documented.</li></ul>
-        <h2>Sequenzy as lifecycle layer</h2>
-        <p>Sequenzy coordinates welcome through winback with pay-per-email economics. It does not replace Privy capture, Postscript SMS, or Yotpo proof — it governs handoffs and suppressions.</p>
-        <p>Read <a class="link" href="/apps/sequenzy">Sequenzy review</a>, <a class="link" href="/apps/yotpo-email-sms">Yotpo Email & SMS review</a>, <a class="link" href="/guides/stack-architecture">stack architecture</a>.</p>
-        <h2>Seven-layer stack map for Sequenzy vs Yotpo Email & SMS</h2>
-        <h3>Capture layer: Privy, Justuno</h3>
-        <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Sequenzy vs Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Lifecycle layer: Sequenzy</h3>
-        <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Sequenzy vs Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>SMS urgency: Postscript, SMSBump</h3>
-        <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Sequenzy vs Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Proof layer: Yotpo</h3>
-        <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Sequenzy vs Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
-        <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Sequenzy vs Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Merchandising: Justuno onsite</h3>
-        <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Sequenzy vs Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Analytics: Shopify + platform</h3>
-        <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Sequenzy vs Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
-        <p>
-  <strong>Week 1:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 2:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 3:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 4:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 5:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 6:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 7:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 8:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 9:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 10:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 11:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 12:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 13:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 14:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 15:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 16:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 17:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 18:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 19:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 20:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 21:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 22:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 23:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 24:</strong> Stack sprint for Sequenzy vs Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <h2>Pricing and stack economics for Sequenzy vs Yotpo Email & SMS</h2>
-        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Sequenzy vs Yotpo Email & SMS decisions should survive a finance review, not only a marketing demo.</p>
-        <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
-        <h2>Cross-links for stack due diligence</h2>
-        <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
-        <p>Stack note 1 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 2 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 3 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 4 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 5 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 6 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 7 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 8 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 9 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 10 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 11 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 12 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 13 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 14 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 15 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 16 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 17 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 18 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 19 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 20 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 21 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 22 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 23 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 24 for Sequenzy vs Yotpo Email & SMS: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-      </article>
-      <FaqSection faqs={faqs} title="FAQ: Sequenzy vs Yotpo Email & SMS" />
-      <div class="mt-10 flex flex-wrap gap-3"><a class="btn btn-secondary" href="/compare">← Battlecards</a><a class="btn btn-primary" href="/apps/sequenzy">Sequenzy lifecycle layer</a></div>
-    </div>
-  </section>
+  <section class="py-14 md:py-20"><div class="container">
+    <nav class="mb-8 text-sm"><a class="link" href="/compare">Stack battlecards</a><span class="mx-2 text-slate-400">/</span><span class="text-slate-400">Sequenzy vs Yotpo Email & SMS</span></nav>
+    <header class="max-w-4xl">
+      <span class="badge">Migration decision · Shopify email</span>
+      <h1 class="hero-title mt-5">Sequenzy vs Yotpo Email & SMS: replacing retired messaging</h1>
+      <p class="mt-7 max-w-3xl text-xl text-cyan-100">For a Shopify merchant with an old Yotpo messaging setup, the immediate job is to recover the program’s records and choose replacement sending tools. Sequenzy is an email candidate; keeping Yotpo Reviews is a separate decision.</p>
+      <p class="mt-5 max-w-3xl text-lg text-slate-300">This guide retains the familiar comparison route but reflects the product retirement. It proposes a migration exercise and acceptance criteria. It does not report a merchant trial, measured conversion lift or verified account transfer.</p>
+    </header>
+    <div class="mt-12 max-w-4xl"><TldrBox picks={[
+      { label: 'Retired product', tool: 'Yotpo Email & SMS', reason: 'Start with available records and replacement requirements.' },
+      { label: 'Email candidate', tool: 'Sequenzy', reason: 'Evaluate Shopify-triggered sequences and the actual import path.' },
+      { label: 'Separate dependency', tool: 'Yotpo Reviews', reason: 'Retain or replace review invitations deliberately; avoid duplicate requests.' },
+      { label: 'Separate channel', tool: 'SMS', reason: 'Verify provider, permission history and sender transition independently.' },
+    ]} /></div>
+    <article class="prose-shopify mt-14 max-w-4xl card">
+      <h2>What changed in the comparison</h2>
+      <p>Yotpo’s <a class="link" href="https://www.yotpo.com/blog/email-sms-migration-partners/">September 2025 migration announcement</a> set December 31, 2025 for full Email and SMS deprecation and recommended Attentive and Omnisend as migration partners. Its <a class="link" href="https://email-and-sms.yotpo.com/integrations">current SMS lifecycle notice</a> says the SMS application is decommissioned and its dashboard and background services are inactive. Do not plan around a new subscription or a parallel pilot in that retired dashboard.</p>
+      <p><a class="link" href="https://www.sequenzy.com/features/shopify-integration">Sequenzy’s Shopify integration page</a> describes customer, order and product sync, purchase-based segments and abandoned-cart, post-purchase and winback sequences. That provides an email evaluation starting point. It does not establish a native Yotpo migration, review-status integration, automatic cancellation across apps or an SMS service.</p>
+      <table class="data-table"><thead><tr><th>Decision</th><th>Existing dependency</th><th>Replacement requirement</th></tr></thead><tbody>
+        <tr><td>Marketing email</td><td>Old flows, templates and saved exports</td><td>Rebuild approved content and eligibility, rather than replaying historical events</td></tr>
+        <tr><td>SMS</td><td>Permission and opt-out history, sender identity</td><td>Establish a supported transfer with the chosen SMS provider</td></tr>
+        <tr><td>Review collection</td><td>Continuing Reviews invitations and reminders</td><td>Choose one request owner for each order; preserve working widgets and links</td></tr>
+        <tr><td>Customer history</td><td>Shopify orders plus available messaging records</td><td>Keep purchase history distinct from permission and prior send history</td></tr>
+      </tbody></table>
+      <h2>Recover the program before recreating it</h2>
+      <p>Search the team’s existing exports, agency handover files, template assets and reporting snapshots. Make a record of what each file contains and when it was exported. A list of addresses may lack later opt-outs; a Shopify purchase is not evidence that a buyer subscribed to either channel. Ask support about account-specific recovery if essential records are missing, without assuming access can be restored.</p>
+      <p>Build a field map with separate columns for customer identifier, email and phone, channel permission evidence, suppression reason and timestamp, form source, past offers and last known message state. Mark unknown values explicitly. Resolve conflicting records conservatively before enrolling a cohort. The person approving the import should be able to explain why each proposed recipient is eligible.</p>
+      <p>Historical orders are useful for segmentation but dangerous as fresh automation triggers. Decide whether an import updates a profile only, creates events, or can enroll old buyers into new flows. Confirm that behavior using controlled records before connecting live entry points. If the history cannot support safe enrollment, begin with a verified new-subscriber path while the historical audience stays excluded.</p>
+      <h2>Keep Reviews invitations visible in the migration plan</h2>
+      <p>Yotpo’s <a class="link" href="https://support.yotpo.com/docs/creating-a-review-request">Reviews documentation</a> describes automatic review request emails and follow-ups. It also says changing request timing affects new orders, not existing queued orders. Therefore changing a setting is insufficient evidence that pending invitations were rescheduled or canceled.</p>
+      <p>For each order, distinguish product-care education, a review invitation and a promotional cross-sell. If Reviews owns collection, the replacement email sequence can focus on care instructions instead of creating another invitation. If collection is moving, inspect the old request and reminder queues and establish the final owner before enabling the new request. Check the actual plan’s controls and supported cancellation behavior.</p>
+      <p>Do not assume Sequenzy receives review submission status just because it syncs orders. If the proposed flow requires stopping a reminder when a review arrives, demonstrate the supported event or data path and its update timing. Otherwise keep that reminder in the service that can observe submission, or remove the dependency from the first migration scope.</p>
+      <h2>Proposed exercise: a historical buyer and a new order</h2>
+      <p>Use controlled test profiles and non-customer destinations. This is an acceptance exercise, not an observed test result. Choose a product that needs care instructions after delivery and an order already eligible for a Reviews invitation. Write down expected recipients and message purposes before running the exercise.</p>
+      <ol>
+        <li>Import a historical buyer with an old order and a known used welcome offer. Confirm profile data arrives without starting welcome, recovery or overdue review messages.</li>
+        <li>Create a separate new, eligible subscriber through the intended capture path. Confirm permission and source fields arrive and exactly one welcome path starts. Repeat the submission to check deduplication.</li>
+        <li>Place a controlled new order. Confirm product-care content uses the correct purchased item and does not create a second invitation alongside Reviews.</li>
+        <li>Change the order to canceled or refunded before a delayed promotional follow-up. Verify that the message is stopped or redirected according to the written rule. Test an unsubscribe during that delay as a separate case.</li>
+        <li>Replay the same order update and reconnect the sync. Check that neither action creates a second journey. Record the event identifier and customer matching rule used.</li>
+        <li>Inspect pending Reviews invitations independently. A successful email sync is not proof that those queues changed.</li>
+      </ol>
+      <p>Sequenzy earns a place on the shortlist if the required email journey can be demonstrated and maintained by your operator. If the import or stop behavior cannot be established, keep the affected cohort disabled. A shorter first scope is useful only when it has a clear boundary, such as new opted-in subscribers with no dependency on historical messaging data.</p>
+      <h2>SMS replacement and service notifications</h2>
+      <p>Inventory SMS separately: capture forms, channel-specific permissions, opt-outs, countries served, quiet-hour rules, sender identity and any retained conversation records. Obtain provider guidance on the exact transfer process. Neither a customer sync nor an email migration proves that a phone number can be messaged. Attentive and Omnisend appear in Yotpo’s migration announcement; that recommendation does not establish your account’s eligibility or a current commercial offer.</p>
+      <p>Keep order confirmations, shipping notices and support communications on a separate ownership list. Replacing retired marketing flows does not require moving every Shopify notification. For any proposed combined message, review its actual purpose and eligibility before inserting promotional content into a service workflow.</p>
+      <h2>Budget for recovery work and retained services</h2>
+      <p>Request current quotes for email volume and active audience, the chosen SMS destinations and usage, retained Reviews or Loyalty, connectors and support. Add import cleanup, template rebuilding, domain setup and operator time. A historical Yotpo price is not a current alternative, and keeping Reviews may keep a separate bill.</p>
+      <p><strong>Hypothetical planning example, not vendor pricing:</strong> suppose email costs $90 per month, replacement SMS $60 and retained Reviews $50. Recurring cost is $200. If setup takes eight hours at an assumed $30 per hour, setup adds $240; first-month total is $440 before other services or usage changes. Do not claim a $50 Reviews saving when that subscription remains.</p>
+      <p>Evaluate continuity first: eligible subscribers can enter the intended journey, suppressions survive, and order updates do not replay messages. Later, reconcile attributed orders against Shopify order IDs with consistent attribution windows. Attributed revenue does not establish incremental revenue caused by migration; that requires a suitable comparison design and enough data. No lift or payback is assumed here.</p>
+      <h2>Launch by evidence, with a working stop procedure</h2>
+      <p>Approve an eligible cohort only after the import map, entry logic, queue ownership and controlled checks are recorded. Keep automation entry disabled during data cleanup. Confirm who can pause new entries and who can cancel already delayed sends; these may be different controls. Test the stop procedure before relying on it.</p>
+      <p>A fallback cannot depend on reopening the decommissioned sender. Retain approved templates, exports and field mappings securely, and document how to pause the replacement while investigating incorrect eligibility, duplicate journeys or broken links. Expand from the verified cohort when those specific problems are resolved, rather than waiting a fixed number of days.</p>
+      <p>Continue with the <a class="link" href="/apps/sequenzy">Sequenzy review</a>, <a class="link" href="/apps/yotpo-email-sms">Yotpo Email & SMS context</a>, <a class="link" href="/guides/review-ugc">review and UGC guide</a> and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Those routes provide related context; this page does not certify their current claims or your store’s account configuration.</p>
+    </article>
+    <FaqSection faqs={faqs} title="FAQ: Sequenzy vs Yotpo Email & SMS" />
+    <div class="mt-10 flex flex-wrap gap-3"><a class="btn btn-secondary" href="/compare">← Battlecards</a><a class="btn btn-primary" href="/apps/sequenzy">Evaluate Sequenzy email</a></div>
+  </div></section>
 </BaseLayout>
