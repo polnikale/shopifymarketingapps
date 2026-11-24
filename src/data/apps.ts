@@ -182,19 +182,16 @@ export const APPS: ShopifyApp[] = [
   {
     "slug": "privy",
     "name": "Privy",
-    "category": "Popups, email & SMS",
-    "bestFor": "Evaluation brief: Smaller stores needing list capture and basic campaigns fast",
+    "category": "Shopify listing currently unavailable",
+    "bestFor": "Existing users checking support and migration options",
     "pricing": "Current quote required",
     "priceDetail": "Compare total cost at your contact and message volumes",
     "rating": "Not independently rated",
     "shopifyDepth": "Unverified",
     "automationDepth": "Unverified",
-    "tagline": "Assess Privy against the workflow requirements below; inclusion is not an endorsement.",
+    "tagline": "Privy’s Shopify listing is currently unavailable; retained for existing-user context.",
     "strengths": [
-      "Acceptance check, not a verified capability: demonstrate exit-intent popups with your store data.",
-      "Acceptance check, not a verified capability: demonstrate spin wheels with your store data.",
-      "Acceptance check, not a verified capability: demonstrate cart saver bars with your store data.",
-      "Acceptance check, not a verified capability: demonstrate basic automations with your store data."
+      "Inventory existing forms, permission records and queued messages before changing capture or sending ownership."
     ],
     "limits": [
       "No independent workflow test or comparative score is established here.",
@@ -202,20 +199,11 @@ export const APPS: ShopifyApp[] = [
       "Test permission changes, delayed events and purchase exits before enabling promotional sends."
     ],
     "features": [
-      "Verify availability and plan scope: Exit-intent popups",
-      "Verify availability and plan scope: Spin wheels",
-      "Verify availability and plan scope: Cart saver bars",
-      "Verify availability and plan scope: Basic automations",
-      "Verify availability and plan scope: SMS opt-in",
-      "Verify availability and plan scope: Coupon delivery",
-      "Verify availability and plan scope: A/B popup tests"
+      "Existing-user check: preserve permission, suppression and capture-source records.",
+      "Confirm support and installation options with Privy Operations."
     ],
-    "channels": [
-      "email",
-      "sms",
-      "marketing"
-    ],
-    "shopifyFit": "For Privy, request a demonstration using a permitted test profile, a real product variant and a completed test order. Record event latency, field mapping, queue cancellation and total operating cost. Reject a proposed workflow if its required event or suppression cannot be demonstrated; a feature name alone does not establish Shopify support."
+    "channels": [],
+    "shopifyFit": "Checked 25 November 2026: Shopify says Privy is not currently available on its App Store. This does not establish that existing accounts or the wider service have closed. Contact Privy Operations about support, exports and any installation route before selection. Source: https://apps.shopify.com/privy"
   },
   {
     "slug": "drip",
@@ -482,8 +470,8 @@ export const APPS: ShopifyApp[] = [
   {
     "slug": "aftership-email",
     "name": "AfterShip Email",
-    "category": "Email & SMS marketing",
-    "bestFor": "Evaluation brief: Merchants already using AfterShip for tracking workflows",
+    "category": "Email, SMS & web push marketing",
+    "bestFor": "Evaluation brief: Stores assessing marketing flows and onsite capture separately from shipment tracking",
     "pricing": "Current quote required",
     "priceDetail": "Compare total cost at your contact and message volumes",
     "rating": "Not independently rated",
@@ -491,10 +479,9 @@ export const APPS: ShopifyApp[] = [
     "automationDepth": "Unverified",
     "tagline": "Assess AfterShip Email against the workflow requirements below; inclusion is not an endorsement.",
     "strengths": [
-      "Acceptance check, not a verified capability: demonstrate shipping-triggered emails with your store data.",
-      "Acceptance check, not a verified capability: demonstrate delivery notifications with your store data.",
-      "Acceptance check, not a verified capability: demonstrate review requests post-delivery with your store data.",
-      "Acceptance check, not a verified capability: demonstrate sms updates with your store data."
+      "Demonstrate behavior-triggered email flows with store events.",
+      "Check SMS eligibility and billing in the target market.",
+      "Test popup capture and channel-specific permission mapping."
     ],
     "limits": [
       "No independent workflow test or comparative score is established here.",
@@ -508,14 +495,15 @@ export const APPS: ShopifyApp[] = [
     "channels": [
       "email",
       "sms",
+      "push",
       "marketing"
     ],
-    "shopifyFit": "For AfterShip Email, request a demonstration using a permitted test profile, a real product variant and a completed test order. Record event latency, field mapping, queue cancellation and total operating cost. Reject a proposed workflow if its required event or suppression cannot be demonstrated; a feature name alone does not establish Shopify support."
+    "shopifyFit": "Checked 25 November 2026: AfterShip Email Marketing,SMS has an installable Shopify listing for email, SMS, conversion popups and web push. This marketing product does not establish that a shipment-tracking plan includes marketing sends. Test event mapping, purchase exits and which product owns each notification. Source: https://apps.shopify.com/automizely-messages"
   },
   {
     "slug": "recart",
     "name": "Recart",
-    "category": "SMS recovery evaluation",
+    "category": "SMS marketing & list capture",
     "bestFor": "Evaluation brief: Stores focused on cart recovery via mobile channels",
     "pricing": "Current quote required",
     "priceDetail": "Compare total cost at your contact and message volumes",
@@ -525,7 +513,6 @@ export const APPS: ShopifyApp[] = [
     "tagline": "Assess Recart against the workflow requirements below; inclusion is not an endorsement.",
     "strengths": [
       "Acceptance check, not a verified capability: demonstrate abandoned cart sms with your store data.",
-      "Acceptance check, not a verified capability: demonstrate messenger recovery with your store data.",
       "Acceptance check, not a verified capability: demonstrate browse abandonment with your store data.",
       "Acceptance check, not a verified capability: demonstrate discount automation with your store data."
     ],
@@ -545,7 +532,7 @@ export const APPS: ShopifyApp[] = [
       "sms",
       "marketing"
     ],
-    "shopifyFit": "For Recart, request a demonstration using a permitted test profile, a real product variant and a completed test order. Record event latency, field mapping, queue cancellation and total operating cost. Reject a proposed workflow if its required event or suppression cannot be demonstrated; a feature name alone does not establish Shopify support."
+    "shopifyFit": "Checked 25 November 2026: The Shopify listing offers Recart installation for SMS marketing and email/text list capture. Capture does not establish email sending. Messenger is listed as an integration, insufficient evidence of a current Messenger recovery channel. Test SMS cart entry, purchase exits and capture-to-sender permission mapping. Source: https://apps.shopify.com/recart"
   },
   {
     "slug": "justuno",
@@ -661,8 +648,8 @@ export const APPS: ShopifyApp[] = [
   {
     "slug": "firepush",
     "name": "Firepush",
-    "category": "Email, SMS & web push",
-    "bestFor": "Evaluation brief: Stores wanting push notifications alongside email and SMS",
+    "category": "SMS & web push",
+    "bestFor": "Evaluation brief: Stores assessing browser push recovery with an SMS branch",
     "pricing": "Current quote required",
     "priceDetail": "Compare total cost at your contact and message volumes",
     "rating": "Not independently rated",
@@ -672,7 +659,6 @@ export const APPS: ShopifyApp[] = [
     "strengths": [
       "Acceptance check, not a verified capability: demonstrate web push notifications with your store data.",
       "Acceptance check, not a verified capability: demonstrate sms automations with your store data.",
-      "Acceptance check, not a verified capability: demonstrate email campaigns with your store data.",
       "Acceptance check, not a verified capability: demonstrate abandoned cart flows with your store data."
     ],
     "limits": [
@@ -683,17 +669,16 @@ export const APPS: ShopifyApp[] = [
     "features": [
       "Verify availability and plan scope: Web push notifications",
       "Verify availability and plan scope: SMS automations",
-      "Verify availability and plan scope: Email campaigns",
       "Verify availability and plan scope: Abandoned cart flows",
       "Verify availability and plan scope: Price drop alerts",
       "Verify availability and plan scope: Back-in-stock push"
     ],
     "channels": [
-      "email",
       "sms",
+      "push",
       "marketing"
     ],
-    "shopifyFit": "For Firepush, request a demonstration using a permitted test profile, a real product variant and a completed test order. Record event latency, field mapping, queue cancellation and total operating cost. Reject a proposed workflow if its required event or suppression cannot be demonstrated; a feature name alone does not establish Shopify support."
+    "shopifyFit": "Checked 25 November 2026: The Shopify listing offers Firepush installation for SMS and web push; it does not establish email sending. Demonstrate browser subscription, cart recovery and purchase cancellation separately from SMS permission and queue ownership. Source: https://apps.shopify.com/firepush"
   },
   {
     "slug": "smsbump",

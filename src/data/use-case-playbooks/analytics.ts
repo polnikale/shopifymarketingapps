@@ -123,7 +123,7 @@ export const analytics: UseCasePlaybookContent = {
   ],
   "relatedPlaybooks": [
     "Guide: <a class=\"link\" href=\"/guides/attribution\">marketing attribution</a>.",
-    "All playbooks: holdout applies to each major flow.",
+    "Choose randomized suppression for a flow when decision value, eligible volume, stable exposure rules and feasible follow-up justify it. Otherwise reconcile descriptive reporting and label causal impact as unmeasured.",
     "Governance: <a class=\"link\" href=\"/guides/tool-sprawl\">tool sprawl</a> cost line."
   ],
   "faqs": [
