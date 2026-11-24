@@ -21,7 +21,7 @@ const faqs = [
   { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
   { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
   { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair Sequenzy email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Treat two weeks as a proposed shadow observation window, not proof of readiness. Rebuild welcome and cart with one active sender per purpose/channel; verify current permission, withdrawals, suppression and purchase state, cancel stale jobs and deduplicate replay before cutover.' },
 ];
 
 ---
@@ -34,7 +34,7 @@ const faqs = [
       <header class="max-w-4xl">
         <span class="badge">Head-to-head · marketing stack</span>
         <h1 class="hero-title mt-5">Attentive vs Sendlane for Shopify marketing</h1>
-        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Attentive and Sendlane as parts of a revenue operating system — not isolated badges. We stress-tested welcome, cart recovery, post-purchase, and winback, then scored stack fit, Shopify context, execution burden, and margin-aware measurement.</p>
+        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Attentive and Sendlane as parts of a revenue operating system — not isolated badges. Use the proposed workflow checks below to evaluate welcome, cart recovery, post-purchase, and winback for stack fit, Shopify context, execution burden, and margin-aware measurement. No observed merchant test or winner is established here.</p>
         <p class="mt-5 max-w-3xl text-lg text-slate-300">Attentive (SMS & email marketing) vs Sendlane (Email & SMS for ecommerce). Sequenzy remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
       </header>
       <div class="mt-12 max-w-4xl">
@@ -62,7 +62,7 @@ const faqs = [
       <p>A Shopify marketing command center treats Attentive vs Sendlane as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
       <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Attentive vs Sendlane only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
       <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Attentive vs Sendlane, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
-      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Attentive vs Sendlane. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
+      <p>Illustrative sequencing, subject to readiness checks rather than a fixed launch deadline: week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Attentive vs Sendlane. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
       <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
       <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
       <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
@@ -71,19 +71,20 @@ const faqs = [
       <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
       <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
       <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
+      <p>SMS is scarce urgency — not a parallel blast channel. Email silence does not confer SMS permission or demonstrate incremental benefit. Test any cart text only with current channel/purpose permission, suppression and purchase checks, frequency limits and a named sender owner.</p>
       <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
       <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
       <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
       <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
       <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
         <h2>Merchant scenarios</h2>
+      <p>These scenarios are hypothetical planning examples, not verified merchant outcomes or confirmed vendor integrations.</p>
       <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Attentive vs Sendlane owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
       <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Attentive vs Sendlane split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
       <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Attentive vs Sendlane respects review submission and tier before promo.</p>
       <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Attentive vs Sendlane caps texts at one per intent window; quiet hours enforced.</p>
       <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Attentive vs Sendlane audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Attentive vs Sendlane documented before winback migrates.</p>
+      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; proposed 14-day shadow observation with one active sender per purpose/channel; welcome+cart first. Duration alone does not establish readiness; reconcile current permission, suppression and purchase state, cancel old queued jobs and deduplicate replay before cutover. Attentive vs Sendlane documented before winback migrates.</p>
         <h2>Stack governance checklist</h2>
         <ul>
           <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
@@ -100,7 +101,8 @@ const faqs = [
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
         </ul>
         <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
+        <p>Reconcile attributed orders with Shopify net sales using consistent windows, refunds and cross-channel deduplication; attribution is not causal incrementality. Where feasible, predefine an eligible randomized holdout, outcome window and contribution-margin metric. Report uncertainty, sample limits and contamination from other channels; without a credible control, describe results as attributed or observational rather than causal lift.</p>
+        <p>Proposed illustrative exercise for a hypothetical $120k/mo Shopify brand: rebuild welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists). Record whether a marketer can edit exclusions during sale week without a ticket; these are evaluation criteria, not observed merchant results. At send time, check purpose/channel permission, current withdrawal and suppression, purchase and subscription state. Assign one sender and queue owner per purpose/channel, cancel stale jobs in the old system, and use stable event identifiers to deduplicate retries and replay.</p>
         <h3>When Attentive wins</h3>
         <ul><li>Bottleneck matches sms & email marketing with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
         <h3>When Sendlane wins</h3>
@@ -112,32 +114,33 @@ const faqs = [
         <h3>Capture layer: Privy, Justuno</h3>
         <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Attentive vs Sendlane, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you define an outcome and credible comparison to estimate whether capture layer improved margin, including uncertainty and cross-channel contamination? If not, pause new installs until measurement exists.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
         <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Attentive vs Sendlane, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you define an outcome and credible comparison to estimate whether lifecycle layer improved margin, including uncertainty and cross-channel contamination? If not, pause new installs until measurement exists.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
         <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Attentive vs Sendlane, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you define an outcome and credible comparison to estimate whether sms urgency improved margin, including uncertainty and cross-channel contamination? If not, pause new installs until measurement exists.</p>
         <h3>Proof layer: Yotpo</h3>
         <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Attentive vs Sendlane, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you define an outcome and credible comparison to estimate whether proof layer improved margin, including uncertainty and cross-channel contamination? If not, pause new installs until measurement exists.</p>
         <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
         <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Attentive vs Sendlane, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you define an outcome and credible comparison to estimate whether loyalty layer improved margin, including uncertainty and cross-channel contamination? If not, pause new installs until measurement exists.</p>
         <h3>Merchandising: Justuno onsite</h3>
         <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Attentive vs Sendlane, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you define an outcome and credible comparison to estimate whether merchandising improved margin, including uncertainty and cross-channel contamination? If not, pause new installs until measurement exists.</p>
         <h3>Analytics: Shopify + platform</h3>
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Attentive vs Sendlane, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
+        <p>Operator test: can you define an outcome and credible comparison to estimate whether analytics improved margin, including uncertainty and cross-channel contamination? If not, pause new installs until measurement exists.</p>
+        <h2>90-day implementation roadmap and proposed later checkpoints</h2>
+        <p>These 24 weekly checkpoints are proposed, not completed work or merchant results. Weeks 1–12 cover the initial implementation period; weeks 13–24 extend beyond 90 days for follow-up. Repeated tasks are review checkpoints, not instructions to relaunch every flow weekly. Gate each launch on current consent and state checks, one sender/queue owner, stale-job cancellation, replay deduplication and rollback readiness. A fixed overlap duration is not proof of safety or effectiveness.</p>
         <p>
   <strong>Week 1:</strong> Stack sprint for Attentive vs Sendlane — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <p>
@@ -187,7 +190,7 @@ const faqs = [
         <p>
   <strong>Week 24:</strong> Stack sprint for Attentive vs Sendlane — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <h2>Pricing and stack economics for Attentive vs Sendlane</h2>
-        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Attentive vs Sendlane decisions should survive a finance review, not only a marketing demo.</p>
+        <p>Model matched all-in cost for the same eligible audience, send volume, channel mix, geography and period: capture + lifecycle + SMS/carrier fees + reviews + loyalty + integration, migration, support and operator hours, including minimums and overages. Count bundled functions and labor once. The $400/mo versus $150/mo stack and $8k/mo incremental-margin figures are hypothetical inputs, not observed results; compare net contribution after discounts, returns, fulfillment and these costs. Attentive vs Sendlane decisions should survive a finance review, not only a marketing demo.</p>
         <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
         <h2>Cross-links for stack due diligence</h2>
         <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
