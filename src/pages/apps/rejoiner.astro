@@ -42,11 +42,11 @@ const desc = description(site, 'apps/rejoiner');
       <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
       <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
       <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
+      <p>Record permission separately for each purpose and channel, including source, disclosure version and timestamp. Recheck current withdrawals, suppressions and relevant purchase or subscription state immediately before dispatch; an email signup or email silence does not establish SMS permission. Confirm applicable requirements before launch.</p>
       <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
       <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
       <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
+      <p>Treat an SMS recovery branch as a proposed test, not a proven winner. Email silence is neither permission nor reliable evidence of intent. Require current SMS marketing eligibility, quiet-hour checks and a still-open cart; cancel queued recovery when a purchase or withdrawal arrives.</p>
       <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
       <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
       <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
@@ -58,20 +58,20 @@ const desc = description(site, 'apps/rejoiner');
       <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Rejoiner respects review submission and tier before promo.</p>
       <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Rejoiner caps texts at one per intent window; quiet hours enforced.</p>
       <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Rejoiner audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Rejoiner documented before winback migrates.</p>
+      <p><strong>Scenario F — Migration:</strong> Hypothetical migration from a legacy sender mid-Q1: reconcile current permission and suppression states before routing welcome and cart journeys. Name one active sender and queue owner per journey, cancel old jobs and deduplicate replayed events. Validate the overlap period against actual delayed jobs and retention windows; 14 days is not a safety guarantee. Document Rejoiner routing before winback migrates.</p>
       <h2>Stack checklist</h2>
       <ul>
           <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
           <li>Assign one owner per stack layer with weekly review slot</li>
-          <li>Export consent timestamps and popup source tags</li>
+          <li>Export purpose/channel permission records, disclosure versions, timestamps and source tags; reconcile current withdrawals and suppressions</li>
           <li>Document live flows with triggers, delays, branches, suppressions</li>
           <li>Define sale-week pause rules and VIP exclusion lists</li>
           <li>Map Recharge/Skio/subscription state into lifecycle suppressions</li>
           <li>Align UTM, discount codes, and Shopify orders for attribution</li>
           <li>Sunset unengaged 30–90 days before peak season</li>
           <li>Test gift buyers, wholesale accounts, and employees as exclusions</li>
-          <li>Compare incremental margin — not platform last-click — per flow</li>
-          <li>Publish collision calendar shared by capture, lifecycle, SMS owners</li>
+          <li>Reconcile attributed orders separately from causal margin estimates; use suitable holdouts and report uncertainty per flow</li>
+          <li>Publish a planning calendar and assign sender/queue owners; test dispatch exclusions, stale-job cancellation and replay deduplication</li>
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
       </ul>
       <h2>Strengths and limits</h2>
@@ -80,8 +80,8 @@ const desc = description(site, 'apps/rejoiner');
       <h2>Implementation playbook (30 days)</h2>
       <ol class="mt-5 list-decimal space-y-3 pl-6 text-slate-300">
         <li>Week 1: Inventory overlapping tools; assign owner; map consent sources.</li>
-        <li>Week 2: Launch one revenue moment Rejoiner should own — not five half-built flows.</li>
-        <li>Week 3: Add capture, SMS, or proof handoffs with suppressions documented.</li>
+        <li>Week 2: Test one journey Rejoiner would own, with current permission, purchase-state exits and replay deduplication, before launch.</li>
+        <li>Week 3: Test capture, SMS or proof handoffs; enforce current suppressions and cancel stale queued work with an identified owner.</li>
         <li>Week 4: Compare Shopify orders vs platform attribution; adjust discount discipline.</li>
       </ol>
       <h2>Stack pairing patterns</h2>
@@ -93,33 +93,34 @@ const desc = description(site, 'apps/rejoiner');
         <h2>Seven-layer stack map for Rejoiner</h2>
         <h3>Capture layer: Privy, Justuno</h3>
         <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Rejoiner, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the collision calendar for planning, then enforce exclusions at dispatch. Assign a sending system and queue owner per journey, cancel stale jobs after purchase or withdrawal, and deduplicate replays with stable event and journey keys.</p>
+        <p>Operator test: can you define a test that estimates whether capture layer improves margin? Reconciled attribution describes credit, not causal lift. Use a suitable holdout where feasible, report uncertainty and avoid causal claims when the sample is too small.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
         <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Rejoiner, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the collision calendar for planning, then enforce exclusions at dispatch. Assign a sending system and queue owner per journey, cancel stale jobs after purchase or withdrawal, and deduplicate replays with stable event and journey keys.</p>
+        <p>Operator test: can you define a test that estimates whether lifecycle layer improves margin? Reconciled attribution describes credit, not causal lift. Use a suitable holdout where feasible, report uncertainty and avoid causal claims when the sample is too small.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
         <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Rejoiner, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the collision calendar for planning, then enforce exclusions at dispatch. Assign a sending system and queue owner per journey, cancel stale jobs after purchase or withdrawal, and deduplicate replays with stable event and journey keys.</p>
+        <p>Operator test: can you define a test that estimates whether sms urgency improves margin? Reconciled attribution describes credit, not causal lift. Use a suitable holdout where feasible, report uncertainty and avoid causal claims when the sample is too small.</p>
         <h3>Proof layer: Yotpo</h3>
         <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Rejoiner, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the collision calendar for planning, then enforce exclusions at dispatch. Assign a sending system and queue owner per journey, cancel stale jobs after purchase or withdrawal, and deduplicate replays with stable event and journey keys.</p>
+        <p>Operator test: can you define a test that estimates whether proof layer improves margin? Reconciled attribution describes credit, not causal lift. Use a suitable holdout where feasible, report uncertainty and avoid causal claims when the sample is too small.</p>
         <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
         <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Rejoiner, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the collision calendar for planning, then enforce exclusions at dispatch. Assign a sending system and queue owner per journey, cancel stale jobs after purchase or withdrawal, and deduplicate replays with stable event and journey keys.</p>
+        <p>Operator test: can you define a test that estimates whether loyalty layer improves margin? Reconciled attribution describes credit, not causal lift. Use a suitable holdout where feasible, report uncertainty and avoid causal claims when the sample is too small.</p>
         <h3>Merchandising: Justuno onsite</h3>
         <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Rejoiner, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the collision calendar for planning, then enforce exclusions at dispatch. Assign a sending system and queue owner per journey, cancel stale jobs after purchase or withdrawal, and deduplicate replays with stable event and journey keys.</p>
+        <p>Operator test: can you define a test that estimates whether merchandising improves margin? Reconciled attribution describes credit, not causal lift. Use a suitable holdout where feasible, report uncertainty and avoid causal claims when the sample is too small.</p>
         <h3>Analytics: Shopify + platform</h3>
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Rejoiner, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the collision calendar for planning, then enforce exclusions at dispatch. Assign a sending system and queue owner per journey, cancel stale jobs after purchase or withdrawal, and deduplicate replays with stable event and journey keys.</p>
+        <p>Operator test: can you define a test that estimates whether analytics improves margin? Reconciled attribution describes credit, not causal lift. Use a suitable holdout where feasible, report uncertainty and avoid causal claims when the sample is too small.</p>
         <h2>90-day implementation roadmap</h2>
+        <p>The 24 checkpoints below are a proposed backlog, not completed merchant work or a promise to finish within 90 days. Prioritize a feasible first 90 days; later weeks extend beyond that window. Each repeated sprint lists candidate work rather than a requirement to relaunch every flow weekly. A collision calendar supports planning and does not prove dispatch safety. Require current purpose/channel permission and suppression checks, relevant purchase-state exits, one sender and queue owner, stale-job cancellation and replay deduplication before activating a journey. Treat holdout results as estimates with uncertainty.</p>
         <p>
   <strong>Week 1:</strong> Stack sprint for Rejoiner — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <p>
