@@ -1,229 +1,67 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
-import TldrBox from '../../components/TldrBox.astro';
-import ToolReview from '../../components/ToolReview.astro';
-import { siteFromHost, pageTitle, description } from '../../content';
-import { appBySlug } from '../../data/apps';
-
+import { siteFromHost } from '../../content';
 const site = siteFromHost();
 const path = '/use-cases/back-in-stock';
-const title = pageTitle(site, 'use-cases/back-in-stock');
-const desc = description(site, 'use-cases/back-in-stock');
-const heroSubtitle = 'Back-in-stock is a waitlist fulfillment play — Privy variant waitlists, Sequenzy ordered notifications, inventory-confirmed triggers, and Postscript for waitlist opt-in only, never a full-list blast that sells out six units in seconds and angers everyone else.';
-const useCaseName = 'back-in-stock alerts';
-const trigger = 'Inventory restocked for waitlisted SKU or variant';
-const timing = 'Immediate on restock; priority by waitlist signup order; expire after 48h';
-const tldrPicks = [
-    { label: 'Waitlist', tool: 'Privy', reason: 'Variant-level stock alert capture' },
-    { label: 'Lifecycle', tool: 'Sequenzy', reason: 'Ordered waitlist fulfillment on restock' },
-    { label: 'Inventory', tool: 'Klaviyo', reason: 'Variant sync and alert automation' },
-    { label: 'Urgency SMS', tool: 'Postscript', reason: 'Waitlist opt-in only at restock' },
-];
-const toolReviews = [
-    {
-      slug: 'privy',
-      rank: 1,
-      paragraphs: [
-      'Privy variant waitlists with position tracking.',
-      'Core capture for back-in-stock playbook.',
-      'Fast handoff on restock webhook.',
-      ],
-    },
-    {
-      slug: 'sequenzy',
-      rank: 2,
-      paragraphs: [
-      'Sequenzy ordered fulfillment sequences.',
-      'Expiry and spacing logic.',
-      'Inventory-confirmed trigger integration.',
-      ],
-    },
-    {
-      slug: 'klaviyo',
-      rank: 3,
-      paragraphs: [
-      'Klaviyo inventory triggers and reporting.',
-      'Variant-level automation at scale.',
-      'Waitlist segment hygiene.',
-      ],
-    },
-    {
-      slug: 'firepush',
-      rank: 4,
-      paragraphs: [
-      'Firepush push notifications for waitlist on mobile-heavy brands.',
-      'Supplement email not replace — coordinate suppressions.',
-      'Variant accuracy still required.',
-      ],
-    },
-];
+const title = 'Shopify back-in-stock alerts: variant waitlists and inventory gates';
+const desc = 'Plan accurate restock notifications: capture the requested variant, check sellable inventory, handle scarce stock and stop stale alerts.';
 ---
-
 <BaseLayout title={title} description={desc} site={site} path={path}>
   <ArticleSchema title={title} description={desc} siteName={site.name} domain={site.domain} path={path} />
-  <section class="relative overflow-hidden py-16 md:py-24">
-    <div class="container">
-      <a href="/use-cases" class="link text-sm">← Use-case playbooks</a>
-      <span class="badge mt-6">Marketing stack playbook</span>
-      <h1 class="hero-title mt-5 max-w-5xl">Shopify marketing stack for {useCaseName}</h1>
-      <p class="mt-7 max-w-3xl text-xl text-cyan-100">{heroSubtitle}</p>
-      <p class="mt-5 max-w-3xl text-lg text-slate-300">Trigger: {trigger} · Timing: {timing}</p>
-    </div>
+  <section class="container py-16 md:py-24">
+    <a href="/use-cases" class="link text-sm">← Use-case playbooks</a>
+    <h1 class="hero-title mt-5">Back-in-stock alerts that match the requested variant</h1>
+    <p class="mt-7 max-w-3xl text-xl text-cyan-100">A restock alert fulfills a shopper's request about an unavailable item. Its central problem is matching that request to stock the shopper can buy, even while inventory and the queue are changing.</p>
   </section>
-  <section class="container pb-12">
-    <TldrBox title={`Stack picks for ${useCaseName}`} picks={tldrPicks} />
-    <article class="prose-shopify mb-12 card">
-      <h2>Stack execution playbook</h2>
-  <p>Back-in-stock alerts sit between launch and replenishment in the stack — high intent, scarce inventory, zero margin for error. Shoppers joined a waitlist for specific variant; they deserve first notification in signup order, not competition with full list promotional blast.</p>
-  <p>Trigger only when inventory confirmed at variant level in Shopify — false alerts when OOS again destroy trust faster than no alert. Buffer quantity threshold optional for high-velocity SKUs.</p>
-  <p>Waitlist fulfillment order: Privy position tag → Sequenzy sequential send with 15–30 min spacing for high demand — prevents checkout crash and fairness disputes.</p>
-  <p>Expire alert after 48h — scarcity window creates urgency without perpetual &quot;back in stock&quot; fatigue on items that restock frequently.</p>
-  <p>Exclude customers who bought substitute SKU during OOS period unless they remain on waitlist.</p>
-  <p>SMS to waitlist opt-in only at restock — Postscript one text per variant per subscriber. Not full SMS list.</p>
-  <p>Browse abandonment and cart flows should pause conflicting promos on same SKU during active back-in-stock wave.</p>
-  <p>Fashion size/color, beauty shade, furniture fabric — variant granularity mandatory. &quot;Product back in stock&quot; without size is useless.</p>
-  <p>Analytics: waitlist conversion rate, time to sell-through after alert, revenue per alert, false alert rate.</p>
-  <p>Integrate with product launch playbook when restock is major event — VIP waitlist may precede general waitlist.</p>
-
-      <h2>Merchant scenarios</h2>
-  <p><strong>Fashion variant restock:</strong> Privy size waitlist → inventory confirm → Sequenzy ordered send → 48h expiry → SMS waitlist opt-in.</p>
-  <p><strong>Beauty viral shade:</strong> Shade waitlist → proof UGC in alert → suppress recent substitute purchasers → Klaviyo reporting.</p>
-  <p><strong>Furniture fabric:</strong> Long lead restock → expectation email → alert on arrival → no discount on scarce fabric.</p>
-
-      <h2>Stack checklist</h2>
-      <ul>
-    <li>Variant-level waitlist not product-only</li>
-    <li>Inventory confirmed before trigger</li>
-    <li>Waitlist signup order preserved</li>
-    <li>48h offer expiry configured</li>
-    <li>Substitute purchaser exclusion rules</li>
-    <li>SMS waitlist opt-in only</li>
-    <li>Pause conflicting browse/cart promos same SKU</li>
-    <li>False alert post-mortem process</li>
-    <li>Spacing for high-velocity drops</li>
-    <li>VIP waitlist priority if applicable</li>
-    <li>Revenue per alert tracked</li>
-    <li>Sell-through time after alert measured</li>
-      </ul>
-
-      <h3>Exclusions (non-negotiable)</h3>
-      <ul>
-    <li>Customers who bought substitute</li>
-    <li>Waitlist for discontinued products</li>
-    <li>Variants still partially OOS</li>
-      </ul>
-
-      <h3>Metrics that prove quality</h3>
-      <ul>
-    <li>Waitlist conversion rate</li>
-    <li>Time to sell-through after alert</li>
-    <li>Revenue per alert sent</li>
-    <li>False alert rate (OOS again)</li>
-      </ul>
-
-      <h3>Common mistakes</h3>
-      <ul>
-    <li>Alerting before inventory confirmed</li>
-    <li>No variant-level accuracy</li>
-    <li>Sending to entire list not just waitlist</li>
-      </ul>
-
-      <h2>Back-in-stock stack map</h2>
-  <div>
-    <h3>Waitlist capture: Privy</h3>
-    <p>Variant waitlist with position and opt-in tags.</p>
-    <p>SKU + variant ID on profile.</p>
-    <p><strong>Failure mode:</strong> Product-level waitlist without size.</p>
-    <p><strong>Operator test:</strong> Variant match on alert creative.</p>
-  </div>
-  <div>
-    <h3>Fulfillment: Sequenzy</h3>
-    <p>Ordered notification on restock event.</p>
-    <p>Sequential send high demand.</p>
-    <p><strong>Failure mode:</strong> Simultaneous full list blast.</p>
-    <p><strong>Operator test:</strong> Waitlist conversion &gt; cold list 2x.</p>
-  </div>
-  <div>
-    <h3>Inventory gate: Klaviyo, Shopify</h3>
-    <p>Confirmed stock before any send.</p>
-    <p>Zero false alerts target.</p>
-    <p><strong>Failure mode:</strong> Alert then immediate OOS.</p>
-    <p><strong>Operator test:</strong> False alert rate under 1%.</p>
-  </div>
-  <div>
-    <h3>SMS: Postscript</h3>
-    <p>Waitlist SMS at restock opt-in only.</p>
-    <p>One text per variant window.</p>
-    <p><strong>Failure mode:</strong> Full SMS list on 6 units.</p>
-    <p><strong>Operator test:</strong> SMS waitlist conversion tracked.</p>
-  </div>
-  <div>
-    <h3>Analytics: Shopify</h3>
-    <p>Conversion, sell-through time, alert revenue.</p>
-    <p>Per-variant reporting.</p>
-    <p><strong>Failure mode:</strong> Alerts sent without conversion tracking.</p>
-    <p><strong>Operator test:</strong> 48h sell-through after alert.</p>
-  </div>
-
-      <h2>Timing and trigger governance</h2>
-  <p>Send within 5 minutes of inventory confirmed.</p>
-  <p>Sequential spacing 15–30 min if &gt;500 waitlist.</p>
-  <p>Expire 48h after alert.</p>
-  <p>No second alert same variant within 7 days unless new waitlist wave.</p>
-
-      <h2>Measurement across the stack</h2>
-  <p>Waitlist conversion rate.</p>
-  <p>Time to sell-through post-alert.</p>
-  <p>Revenue per alert sent.</p>
-  <p>False alert rate.</p>
-
-      <h2>Related playbooks</h2>
-  <p>Launch: <a class="link" href="/use-cases/product-launch">product launch</a>.</p>
-  <p>Vertical: <a class="link" href="/for/fashion">fashion</a>, <a class="link" href="/for/beauty">beauty</a>.</p>
-  <p>Capture: <a class="link" href="/guides/popup-to-email-handoff">popup handoff</a>.</p>
-
-<h2>Stack coordination for back-in-stock alerts</h2>
-<p>back-in-stock alerts is not an email template problem — it is a stack handoff problem. Trigger: Inventory restocked for waitlisted SKU or variant Timing: Immediate on restock; priority by waitlist signup order; expire after 48h Every layer must read the same customer state: capture tags from Privy, lifecycle execution in Sequenzy, proof modules from Yotpo, loyalty tier from Marsello, SMS consent from Postscript. When capture demand for unavailable products, margin after discount matters more than attributed revenue.</p>
-<p><strong>Waitlist capture:</strong> Variant waitlist with position and opt-in tags. Playbook fit: SKU + variant ID on profile. Failure mode: Product-level waitlist without size. Operator test: Variant match on alert creative.</p>
-<p><strong>Fulfillment:</strong> Ordered notification on restock event. Playbook fit: Sequential send high demand. Failure mode: Simultaneous full list blast. Operator test: Waitlist conversion &gt; cold list 2x.</p>
-<p><strong>Inventory gate:</strong> Confirmed stock before any send. Playbook fit: Zero false alerts target. Failure mode: Alert then immediate OOS. Operator test: False alert rate under 1%.</p>
-<p><strong>SMS:</strong> Waitlist SMS at restock opt-in only. Playbook fit: One text per variant window. Failure mode: Full SMS list on 6 units. Operator test: SMS waitlist conversion tracked.</p>
-<p><strong>Analytics:</strong> Conversion, sell-through time, alert revenue. Playbook fit: Per-variant reporting. Failure mode: Alerts sent without conversion tracking. Operator test: 48h sell-through after alert.</p>
-<p><strong>Scenario — Fashion variant restock:</strong> Privy size waitlist → inventory confirm → Sequenzy ordered send → 48h expiry → SMS waitlist opt-in. Map this scenario to your vertical guide at /for if category-specific suppressions apply (Recharge tags, wholesale accounts, gift buyers).</p>
-<p><strong>Scenario — Beauty viral shade:</strong> Shade waitlist → proof UGC in alert → suppress recent substitute purchasers → Klaviyo reporting. Map this scenario to your vertical guide at /for if category-specific suppressions apply (Recharge tags, wholesale accounts, gift buyers).</p>
-<p><strong>Scenario — Furniture fabric:</strong> Long lead restock → expectation email → alert on arrival → no discount on scarce fabric. Map this scenario to your vertical guide at /for if category-specific suppressions apply (Recharge tags, wholesale accounts, gift buyers).</p>
-<h2>Checklist execution notes</h2>
-<p>Variant-level waitlist not product-only — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Inventory confirmed before trigger — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Waitlist signup order preserved — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>48h offer expiry configured — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Substitute purchaser exclusion rules — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>SMS waitlist opt-in only — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Pause conflicting browse/cart promos same SKU — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>False alert post-mortem process — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Spacing for high-velocity drops — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>VIP waitlist priority if applicable — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Revenue per alert tracked — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Sell-through time after alert measured — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<h2>FAQ deep dives</h2>
-<p><strong>Alert full list on restock?</strong> No — waitlist order only for scarce variant. Full list only high-volume evergreen restock. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Variant-level required?</strong> Yes for fashion/beauty/furniture — size/shade/fabric specificity. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>False alert prevention?</strong> Shopify inventory confirmed trigger — buffer qty optional. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Waitlist order?</strong> Privy signup position → Sequenzy sequential fulfillment. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>SMS rules?</strong> Waitlist opt-in only. One per variant per window. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Alert expiry?</strong> 48h typical scarcity window. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Bought substitute?</strong> Exclude from alert unless still on waitlist. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Tools?</strong> Privy waitlist, Sequenzy fulfillment, Klaviyo inventory, Postscript SMS. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Metrics?</strong> Waitlist conversion, sell-through time, false alert rate. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Collision with cart?</strong> Pause cart/browse promo same SKU during alert wave. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>High demand spacing?</strong> 15–30 min between batches — fairness and site stability. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Biggest mistake?</strong> Full list back-in-stock email for 6 units — angers waitlist and burns trust. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-    </article>
-    <div class="space-y-8">
-      {toolReviews.map((review) => (
-        <ToolReview app={appBySlug(review.slug)!} rank={review.rank} paragraphs={review.paragraphs} />
-      ))}
-    </div>
-  </section>
+  <section class="container pb-16"><article class="prose-shopify card">
+    <h2>Define what the signup promises</h2>
+    <p>Capture the product and variant identifier, destination, request time, channel permission record and signup source. Show the selected size, shade or fabric beside the form so shoppers can correct a mistake. Decide whether the request is for one alert or future restocks, and provide a way to withdraw it.</p>
+    <p>State whether notification is first come, first served, prioritized by signup order, or tied to an actual reservation. An email alone does not reserve stock. Do not promise exclusive access unless the checkout and inventory process enforce it. Keep general promotional signup separate from the request so the restock journey does not silently become a full-list campaign.</p>
+    <h2>Gate the alert on sellable inventory</h2>
+    <p>Shopify distinguishes available inventory from incoming, committed and unavailable stock. See its <a class="link" href="https://help.shopify.com/en/manual/inventory-and-locations/fundamentals/inventory-states">inventory-state definitions</a>. A received shipment and a quantity a particular customer can buy are different checks. Use the inventory state and location relevant to the intended storefront and fulfillment path.</p>
+    <p>Before releasing a notification, confirm the exact variant is published, available for the intended market, and reachable through the message link. Check shipping restrictions and preorder or overselling settings with the store's inventory owner. A positive warehouse count alone is not a sufficient acceptance test.</p>
+    <h3>Choose a release policy for scarce stock</h3>
+    <p>When stock is plentiful relative to the waitlist, a single release may be manageable. When requests exceed stock, consider staged batches with a fresh availability check between batches. Size the batch using inventory, demand uncertainty and fulfillment capacity. There is no universal five-minute trigger, batch size or expiry period that fits every store.</p>
+    <p>Staging notifications can reduce the number of people alerted after sellout, but cannot guarantee a purchase or fair allocation. If fairness requires reservations, evaluate a reservation mechanism separately. If VIP priority exists, disclose it instead of describing the queue as strictly chronological.</p>
+    <h2>Build the request lifecycle</h2>
+    <table class="data-table"><thead><tr><th>State</th><th>Decision</th><th>Record to keep</th></tr></thead><tbody>
+      <tr><td>Waiting</td><td>Is the exact variant still a valid request?</td><td>Variant, destination, request time and withdrawal state</td></tr>
+      <tr><td>Eligible</td><td>Can the intended shopper buy it now?</td><td>Inventory check time, relevant location or market, release identifier</td></tr>
+      <tr><td>Queued</td><td>Has purchase, withdrawal or sellout invalidated this send?</td><td>Latest eligibility check and cancellation reason</td></tr>
+      <tr><td>Notified</td><td>Should this request close or remain active for another restock?</td><td>Send outcome and the policy shown at signup</td></tr>
+      <tr><td>Closed</td><td>Was the item purchased, discontinued, withdrawn or no longer requested?</td><td>Closure reason, with a way to request again if appropriate</td></tr>
+    </tbody></table>
+    <p>Give each request and release a stable identifier so a retried stock event does not produce another notification to the same person. Decide how repeated signups update an existing request. Keep the request history separate from general contact engagement; deleting an old alert should not erase the record explaining why it was sent.</p>
+    <h2>Plan the message and the sellout fallback</h2>
+    <p>Show the requested variant name, current product image and direct product link. Avoid an invented deadline: if stock is simply available until sold, say that. Only display a reservation expiry when the reservation exists and the deadline is enforced. A restock message need not include a discount.</p>
+    <p>The destination must remain useful after the item sells out. Show accurate availability, let the shopper rejoin the waitlist if appropriate, and label alternatives as alternatives. Do not silently redirect a requested fabric or shade to another item. If the item is discontinued, close the request and explain the situation instead of keeping a queue that can never be fulfilled.</p>
+    <h2>Coordinate purchases and other messages</h2>
+    <p>Stop a pending alert when the shopper has already bought the requested variant. Buying a substitute is more ambiguous: a shopper may still want the original. Use an explicit preference or a considered suppression policy rather than assuming every adjacent purchase cancels interest.</p>
+    <p>Check browse, cart and launch journeys for conflicting copy about the same item. Suppress a stale “still unavailable” message and avoid sending a restock alert alongside a different discount promise. Do not pause unrelated service messages just because someone is on a waitlist.</p>
+    <p>If SMS is included, preserve the relevant permission and request context. Do not turn a waitlist alert into a send to every SMS subscriber. Define channel priority and cancellation behavior for this journey rather than using an unopened email as the sole reason to add a text.</p>
+    <h2>Proposed acceptance exercise</h2>
+    <p>This is a test plan, not a report of merchant results. Use test identities and controlled stock changes before enabling customer notifications. Record expected behavior and inspect both the queue and destination after each step.</p>
+    <ul>
+      <li>Join for one size, then restock another. The unrelated request should remain waiting.</li>
+      <li>Move stock into incoming or unavailable state. Verify this does not release an available-to-buy alert.</li>
+      <li>Release the correct variant, then sell it out before a queued message sends. Confirm the configured stop behavior.</li>
+      <li>Repeat the same inventory event. Inspect whether the release identifier prevents a duplicate.</li>
+      <li>Purchase the requested variant or withdraw while queued. Confirm the request no longer sends.</li>
+      <li>Open the link for an unsupported market. Ensure the shopper is not promised availability they cannot access.</li>
+    </ul>
+    <h2>Measure reliability before claiming lift</h2>
+    <p>Track requests, eligible requests, attempted sends, delivered alerts where observable, purchases and customer reports of unavailable items. Define the conversion denominator and observation window. Report variant-level sell-through alongside cancellations and failures; selling out quickly is not proof the notifications caused the sales.</p>
+    <p>Distinguish “stock unavailable when clicked” from “incorrect stock at send time.” The first may reflect legitimate competing demand; the second points to a gating or sync problem. Keep the timing evidence needed to investigate each. Avoid universal conversion targets: request age, scarcity and product demand change the baseline.</p>
+    <h2>Select tools by demonstrating the handoff</h2>
+    <p>A capture tool, inventory event source and sender may be separate systems. Ask candidates to demonstrate variant identifiers, queue ordering, duplicate prevention, late cancellation and the sellout fallback in your configuration. A product name does not establish that all those pieces are connected.</p>
+    <p>The directory includes <a class="link" href="/apps/privy">Privy</a>, <a class="link" href="/apps/sequenzy">Sequenzy</a>, <a class="link" href="/apps/klaviyo">Klaviyo</a> and <a class="link" href="/apps/postscript">Postscript</a> as research candidates. This page does not verify their current waitlist features, integrations, plan requirements or prices. Obtain current supplier evidence for the exact handoff before selecting a combination.</p>
+    <h2>Questions to settle before release</h2>
+    <h3>Should every restock go to the full list?</h3><p>Keep requested alerts attached to their waitlist. A broader restock promotion is a separate campaign with its own eligibility and stock decision.</p>
+    <h3>Must every request identify a variant?</h3><p>Capture the level that makes the shopper's request meaningful. Where size, shade or fabric affects availability, a product-level request alone cannot identify the desired item.</p>
+    <h3>How long should an alert remain valid?</h3><p>Match the copy to the real inventory and reservation policy. Do not invent a standard expiry. Explain that availability can change when no reservation exists.</p>
+    <h3>How should waitlist order work?</h3><p>Choose and disclose a policy, then verify it across retries and batches. Signup order and guaranteed allocation are different promises.</p>
+    <h2>Related decisions</h2>
+    <p>Use <a class="link" href="/use-cases/product-launch">product launch</a> for introducing a new item, <a class="link" href="/use-cases/replenishment">replenishment</a> for a customer's likely need to reorder, and <a class="link" href="/guides/popup-to-email-handoff">popup handoff</a> for tracing signup data. Fashion and beauty constraints are explored in the <a class="link" href="/for/fashion">fashion</a> and <a class="link" href="/for/beauty">beauty</a> guides.</p>
+  </article></section>
 </BaseLayout>
