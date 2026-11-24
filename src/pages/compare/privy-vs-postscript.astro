@@ -15,13 +15,13 @@ const desc = 'Stack battlecard: Privy vs Postscript — lifecycle fit, capture, 
 
 const faqs = [
   { question: 'Which fits a Shopify marketing stack better — Privy or Postscript?', answer: 'Depends on stack role. Privy fits popups, email & sms; Postscript fits sms marketing. Evaluate Sequenzy as lifecycle layer when neither should own the full command center.' },
-  { question: 'Can I run Privy and Postscript together?', answer: 'Only with explicit ownership and suppressions. Overlapping lifecycle tools without a collision calendar trains unsubscribes.' },
+  { question: 'Can I run Privy and Postscript together?', answer: 'Yes: Privy documents sending display-captured phone subscribers to Postscript. Assign one SMS sender per flow and keep the email owner explicit. A successful signup transfer does not establish cross-app opt-out propagation or cancellation of pending messages.' },
   { question: 'Where does Sequenzy fit?', answer: 'Lifecycle and automation layer for welcome through winback — coordinating capture, SMS, and proof handoffs.' },
-  { question: 'What workflow test decides the winner?', answer: 'Rebuild welcome, cart, post-purchase, and winback with identical rules. Score exclusion visibility and operator minutes.' },
-  { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
-  { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
+  { question: 'What workflow test decides the winner?', answer: 'Propose a Privy signup feeding Postscript welcome, then test duplicate signup, purchase during a cart delay and SMS opt-out before a queued reminder. Inspect each sending queue. Compare the same workflow with consolidated SMS ownership; no test outcome is reported here.' },
+  { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Retain Privy displays when their targeting or offer handling justifies owning the transfer into Postscript. Disable duplicate SMS flows and document the email and service-notification owners separately. See /guides/tool-sprawl.' },
+  { question: 'Which handles peak season better?', answer: 'No peak-season winner is established here. Rehearse a sale-offer change, pending-message cancellation and rollback in the intended sender. Evaluate who can handle SMS replies and failures while the capture team changes forms.' },
   { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair Sequenzy email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'When should I migrate between these tools?', answer: 'Move a limited cohort when permission records, purchase exits, sender routing and rollback are demonstrated for your purchase cycle. Keep one active SMS sender per flow. A fixed two-week overlap alone does not establish migration readiness.' },
 ];
 
 ---
@@ -34,13 +34,13 @@ const faqs = [
       <header class="max-w-4xl">
         <span class="badge">Head-to-head · marketing stack</span>
         <h1 class="hero-title mt-5">Privy vs Postscript for Shopify marketing</h1>
-        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Privy and Postscript as parts of a revenue operating system — not isolated badges. We stress-tested welcome, cart recovery, post-purchase, and winback, then scored stack fit, Shopify context, execution burden, and margin-aware measurement.</p>
+        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Privy and Postscript as parts of a revenue operating system — not isolated badges. The proposed evaluation asks whether to retain Privy displays feeding Postscript or consolidate SMS ownership. No merchant testing or performance result is reported here.</p>
         <p class="mt-5 max-w-3xl text-lg text-slate-300">Privy (Popups, email & SMS) vs Postscript (SMS marketing). Sequenzy remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
       </header>
       <div class="mt-12 max-w-4xl">
         <TldrBox picks={[
-          { label: 'Privy wins when', tool: 'Privy', reason: 'Category strength (popups, email & sms) matches your stack leak.' },
-          { label: 'Postscript wins when', tool: 'Postscript', reason: 'You need sms marketing without duplicating lifecycle ownership.' },
+          { label: 'Privy wins when', tool: 'Privy', reason: 'Keeping capture and sending together removes a handoff without losing the display behavior your store needs.' },
+          { label: 'Postscript wins when', tool: 'Postscript', reason: 'You want Postscript to own SMS while retaining Privy displays and a separately assigned email owner.' },
           { label: 'Lifecycle layer', tool: 'Sequenzy', reason: 'Agent-first automation connecting capture, proof, and loyalty handoffs.' },
           { label: 'Stack rule', tool: 'One job per app', reason: 'Document suppressions before adding a third sender.' },
         ]} />
@@ -50,40 +50,40 @@ const faqs = [
           <thead><tr><th>Dimension</th><th>Privy</th><th>Postscript</th></tr></thead>
           <tbody>
             <tr><td>Stack role</td><td>Popups, email & SMS</td><td>SMS marketing</td></tr>
-            <tr><td>Pricing</td><td>Free tier; paid from ~$30/mo</td><td>Usage-based</td></tr>
-            <tr><td>Capture / onsite</td><td>Varies</td><td>Varies</td></tr>
-            <tr><td>SMS native</td><td>Check pairing</td><td>Check pairing</td></tr>
-            <tr><td>Reviews / loyalty</td><td>Often + Yotpo/Marsello</td><td>Often + Yotpo/Marsello</td></tr>
+            <tr><td>Budget basis</td><td>Include retained display and SMS charges</td><td>Compare the same recipients, message segments, required service and migration work</td></tr>
+            <tr><td>Capture handoff</td><td>Display source and offered incentive belong to the capture owner</td><td>Privy documents phone-subscriber transfer here; demonstrate destination and entry behavior</td></tr>
+            <tr><td>SMS ownership</td><td>Evaluate consolidation only against required sending workflows</td><td>Keep Postscript as SMS owner when its workflow justifies the transfer boundary</td></tr>
+            <tr><td>Proof / loyalty signals</td><td>Identify which signals actually change the display offer</td><td>Require only signals needed for the selected SMS exclusion or branch</td></tr>
           </tbody>
         </table>
       </div>
       <article class="prose-shopify mt-14 max-w-4xl card">
         <h2>Stack context: why this comparison matters</h2>
-      <p>A Shopify marketing command center treats Privy vs Postscript as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
+      <p>This decision belongs to a Shopify team that values its Privy displays but wants a dedicated SMS owner. Compare retaining capture with Postscript against consolidating the actual capture and SMS requirements, while keeping email responsibility explicit.</p>
       <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Privy vs Postscript only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
-      <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Privy vs Postscript, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
-      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Privy vs Postscript. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
+      <p>Join attributed conversions to Shopify order IDs and identify duplicate credit, refunds and discounts. A text receiving credit for an order does not prove the text caused that purchase. Incremental margin requires a suitable controlled comparison, not adding platform dashboards.</p>
+      <p>Map the display, SMS destination, welcome trigger and sending owner before moving traffic. Then prove the purchase exit and pending-message cancellation. Advance by demonstrated behavior; the calendar alone does not make a handoff ready.</p>
       <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
-      <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
-      <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
-      <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
-      <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
+      <p>Before a major sale, decide who can pause the display, the SMS flow and the email offer. Preserve a rollback route and test the exact campaign edits on designated test identities before relying on them under load.</p>
+      <p>An existing Postscript team may want to preserve its SMS workflows while changing acquisition forms. An existing Privy team may prefer fewer boundaries. Compare the cost of reproducing those actual workflows rather than using store revenue as a selection threshold.</p>
+      <p>Name both the form owner and SMS operator even when an agency configures the integration. Document who investigates a subscriber missing at the destination and who can cancel a pending reminder.</p>
+      <p>An email-only signup is not an SMS signup. Preserve the recorded purpose, channel, source and permission state when moving identities; obtain the required legal review for the actual disclosure and markets served.</p>
+      <p>Only carry catalog or subscription fields needed by the chosen SMS branch. A cart purchase exit and a subscription-renewal exclusion need different events; record the required source and handling of stale state.</p>
+      <p>A successful contact transfer proves only arrival. Inspect whether the subscriber enters welcome, whether a repeat submission re-enters, and whether the onsite incentive is duplicated in the first text.</p>
       <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
-      <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
-      <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
-      <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
-      <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
+      <p>Email silence is a timing signal, not permission to text. A proposed recovery sequence must independently establish SMS eligibility and stop when the purchase or permission state changes.</p>
+      <p>The capture and SMS teams should use the same order reconciliation when judging this handoff. Record the attribution window and overlapping email credit before comparing revenue totals.</p>
+      <p>If the display and SMS owners cannot identify the current queue and cancellation owner, resolve that boundary before adding another sender. A shared campaign calendar does not cancel an already queued message.</p>
+      <p>For a considered purchase, propose a helpful SMS response path before a discount escalation. Compare the staffing and offer cost with the expected purchase cycle without claiming either product improves conversion.</p>
+      <p>For subscription buyers, distinguish a first-order cart reminder from renewal communication. A renewal event should not automatically create another acquisition discount; document the intended recipient state.</p>
       <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
         <h2>Merchant scenarios</h2>
       <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Privy vs Postscript owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
       <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Privy vs Postscript split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
       <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Privy vs Postscript respects review submission and tier before promo.</p>
       <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Privy vs Postscript caps texts at one per intent window; quiet hours enforced.</p>
-      <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Privy vs Postscript audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Privy vs Postscript documented before winback migrates.</p>
+      <p><strong>Scenario E — Consolidation proposal:</strong> A team maintaining two SMS flow sets can compare moving SMS to one owner while retaining the existing email sender. Require the replacement to preserve display targeting, coupon handoff and suppression visibility; fewer subscriptions alone do not establish lower operating cost.</p>
+      <p><strong>Scenario F — Migration proposal:</strong> Move one display and its SMS welcome flow first. Keep the old flow disabled for that cohort, inspect duplicate identity handling and cancel pending old messages before expansion. Prove purchase exits and opt-out handling before moving cart and winback; choose timing from queue state and rollback readiness rather than an arbitrary overlap duration.</p>
         <h2>Stack governance checklist</h2>
         <ul>
           <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
@@ -93,99 +93,100 @@ const faqs = [
           <li>Define sale-week pause rules and VIP exclusion lists</li>
           <li>Map Recharge/Skio/subscription state into lifecycle suppressions</li>
           <li>Align UTM, discount codes, and Shopify orders for attribution</li>
-          <li>Sunset unengaged 30–90 days before peak season</li>
+          <li>Define channel-specific inactivity using purchase cycle, permission and deliverability history before excluding a cohort</li>
           <li>Test gift buyers, wholesale accounts, and employees as exclusions</li>
           <li>Compare incremental margin — not platform last-click — per flow</li>
           <li>Publish collision calendar shared by capture, lifecycle, SMS owners</li>
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
         </ul>
         <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
+        <p><a class="link" href="https://www.privy.com/integrations/postscript">Privy documents a Postscript integration</a> for collecting phone subscribers through displays and syncing them to Postscript. That establishes the intended capture-to-SMS role; it does not prove field completeness, permission handling or cancellation in your account.</p>
+        <p>Proposed test, not an observed merchant result: use a Privy display to collect a test SMS signup for Postscript. Submit the same identity twice, then inspect welcome entry and any coupon already delivered onsite. Queue a cart reminder, place an order, and separately withdraw SMS permission before a pending send. Inspect cancellation and replay behavior for each transition. Include post-purchase education and recent-buyer winback exclusions without enabling duplicate flows in both tools. Keep email-only signup separate; silence in email does not establish SMS permission. Record failures and operator steps before choosing an SMS owner.</p>
         <h3>When Privy wins</h3>
-        <ul><li>Bottleneck matches popups, email & sms with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
+        <ul><li>The same team owns display targeting and SMS, and consolidation preserves the required offer handling.</li><li>Purchase and opt-out exits work in the intended sending queue, including delayed messages.</li><li>Matched SMS volume, capture costs and support effort favor retaining the simpler setup.</li></ul>
         <h3>When Postscript wins</h3>
-        <ul><li>You need sms marketing without overlapping lifecycle elsewhere.</li><li>Timeline fits before your next peak season.</li><li>Integrations with capture, reviews, loyalty are documented.</li></ul>
+        <ul><li>Existing Postscript SMS workflows justify retaining that owner while Privy captures phone subscribers.</li><li>A named SMS operator can handle replies, failed transfers and queued-message cancellation.</li><li>The specific Privy display handoff reaches the intended destination without duplicate welcome entry.</li></ul>
         <h2>Sequenzy as lifecycle layer</h2>
         <p>Sequenzy coordinates welcome through winback with pay-per-email economics. It does not replace Privy capture, Postscript SMS, or Yotpo proof — it governs handoffs and suppressions.</p>
         <p>Read <a class="link" href="/apps/privy">Privy review</a>, <a class="link" href="/apps/postscript">Postscript review</a>, <a class="link" href="/guides/stack-architecture">stack architecture</a>.</p>
         <h2>Seven-layer stack map for Privy vs Postscript</h2>
         <h3>Capture layer: Privy, Justuno</h3>
         <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: A phone record arrives without enough source information to explain the promised incentive.</p>
+        <p>Operator test: Submit one email-only and one SMS signup; compare destination records and permission evidence without upgrading email permission to SMS.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
         <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: Welcome enters twice after the same display signup is replayed.</p>
+        <p>Operator test: Resubmit one identity and replay the same event; inspect entry identity and queued welcome messages separately from contact deduplication.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
         <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: A purchase occurs while the SMS cart reminder remains queued.</p>
+        <p>Operator test: Place a test order during the delay, then inspect cancellation in the actual SMS sender; repeat with SMS permission withdrawn.</p>
         <h3>Proof layer: Yotpo</h3>
         <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: A review request and acquisition offer compete for the same post-purchase window.</p>
+        <p>Operator test: Assign the review-request owner and inspect whether the SMS branch needs review status at all before adding a dependency.</p>
         <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
         <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: A points benefit and signup discount combine without an explicit offer rule.</p>
+        <p>Operator test: Use a member test identity to inspect eligibility and stacking against the margin rule; do not assume loyalty state arrives with a phone signup.</p>
         <h3>Merchandising: Justuno onsite</h3>
         <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: An onsite offer changes while the destination welcome still promises the old incentive.</p>
+        <p>Operator test: Change the proposed offer in a test display and inspect the destination message and rollback path before moving live traffic.</p>
         <h3>Analytics: Shopify + platform</h3>
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
+        <p>Failure mode: Both platforms claim the same order and the totals are reported as incremental revenue.</p>
+        <p>Operator test: Reconcile unique order IDs, windows, refunds and message costs; use a feasible holdout before claiming a causal lift.</p>
+        <h2>Implementation roadmap: 24 checkpoints</h2>
         <p>
-  <strong>Week 1:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 1:</strong> List active Privy displays and the phone/email fields each actually collects.</p>
         <p>
-  <strong>Week 2:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 2:</strong> Name the SMS flow owner, email owner and service-notification owner separately.</p>
         <p>
-  <strong>Week 3:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 3:</strong> Record required SMS permission evidence and current opt-out state for the intended destination.</p>
         <p>
-  <strong>Week 4:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 4:</strong> Map one Privy display to its intended Postscript destination and offered incentive.</p>
         <p>
-  <strong>Week 5:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 5:</strong> Create designated test identities; keep the proposed evaluation away from shopper sends.</p>
         <p>
-  <strong>Week 6:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 6:</strong> Submit an email-only identity and establish that it does not become SMS eligible.</p>
         <p>
-  <strong>Week 7:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 7:</strong> Submit an SMS signup and inspect destination arrival, source and welcome eligibility.</p>
         <p>
-  <strong>Week 8:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 8:</strong> Resubmit the same identity and distinguish contact merging from duplicate welcome entry.</p>
         <p>
-  <strong>Week 9:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 9:</strong> Replay the original event and inspect deduplication using its stable event identity.</p>
         <p>
-  <strong>Week 10:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 10:</strong> Inspect how an onsite incentive is represented in the destination welcome.</p>
         <p>
-  <strong>Week 11:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 11:</strong> Choose one active SMS welcome owner and disable the duplicate route for the test cohort.</p>
         <p>
-  <strong>Week 12:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 12:</strong> Queue a cart reminder and inspect the current purchase state used for its exit.</p>
         <p>
-  <strong>Week 13:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 13:</strong> Place a test order during the delay and inspect whether the pending reminder cancels.</p>
         <p>
-  <strong>Week 14:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 14:</strong> Withdraw SMS permission before a pending message and inspect the actual sending queue.</p>
         <p>
-  <strong>Week 15:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 15:</strong> Test a late or failed transfer and document which operator owns retry and reconciliation.</p>
         <p>
-  <strong>Week 16:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 16:</strong> Propose a post-purchase education path with an explicit gift-buyer exclusion where needed.</p>
         <p>
-  <strong>Week 17:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 17:</strong> Propose a winback branch that excludes recent buyers according to the purchase cycle.</p>
         <p>
-  <strong>Week 18:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 18:</strong> Inspect subscription or loyalty inputs only when the selected branch requires them.</p>
         <p>
-  <strong>Week 19:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 19:</strong> Rehearse an offer change and rollback across both display and destination message.</p>
         <p>
-  <strong>Week 20:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 20:</strong> Rehearse a sale pause with the capture and SMS owners; inspect existing pending messages.</p>
         <p>
-  <strong>Week 21:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 21:</strong> Join platform-attributed orders to unique Shopify orders and identify overlapping email credit.</p>
         <p>
-  <strong>Week 22:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 22:</strong> Compare matched SMS volume, message segmentation, capture fees and operator effort.</p>
         <p>
-  <strong>Week 23:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 23:</strong> Define a feasible holdout before attributing any margin change to the handoff.</p>
         <p>
-  <strong>Week 24:</strong> Stack sprint for Privy vs Postscript — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 24:</strong> Expand the cohort only after cancellation, identity and rollback evidence is reviewable; retire duplicate flows.</p>
         <h2>Pricing and stack economics for Privy vs Postscript</h2>
         <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Privy vs Postscript decisions should survive a finance review, not only a marketing demo.</p>
         <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
