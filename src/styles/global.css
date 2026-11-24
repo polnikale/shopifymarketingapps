@@ -19,3 +19,9 @@ html{scroll-behavior:smooth} body{font-family:'Inter',system-ui,-apple-system,Bl
 .data-table{@apply w-full text-sm}.data-table th{@apply px-4 py-3 text-left text-xs font-black uppercase tracking-wide;color:#67e8f9;background:#082f49}.data-table td{@apply border-t px-4 py-4 text-slate-200;border-color:#38bdf822}
 .prose-shopify h2{@apply mt-12 text-3xl md:text-4xl font-black tracking-tight text-white}.prose-shopify h3{@apply mt-8 text-2xl font-black text-cyan-100}.prose-shopify p{@apply mt-5 text-lg text-slate-300}.prose-shopify ul{@apply mt-5 list-disc space-y-3 pl-6 text-slate-300}.prose-shopify strong{@apply text-cyan-100}.link{font-weight:900;color:#67e8f9}.link:hover{color:#a5f3fc}.stat{@apply rounded-3xl border border-cyan-300/20 bg-cyan-300/10 p-5}
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .card { transition: none; }
+  .btn-primary:hover, .card:hover { transform: none; }
+}
