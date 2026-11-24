@@ -39,8 +39,8 @@ const faqs = [
       </header>
       <div class="mt-12 max-w-4xl">
         <TldrBox picks={[
-          { label: 'Privy wins when', tool: 'Privy', reason: 'Category strength (popups, email & sms) matches your stack leak.' },
-          { label: 'Brevo wins when', tool: 'Brevo', reason: 'You need email, sms & transactional without duplicating lifecycle ownership.' },
+          { label: 'Privy wins when', tool: 'Privy', reason: 'Your immediate job is targeted onsite opt-in plus ecommerce campaigns and welcome flows.' },
+          { label: 'Brevo wins when', tool: 'Brevo', reason: 'You need a separately owned transactional sending path as well as marketing; content and suppression rules must stay distinct.' },
           { label: 'Lifecycle layer', tool: 'Sequenzy', reason: 'Agent-first automation connecting capture, proof, and loyalty handoffs.' },
           { label: 'Stack rule', tool: 'One job per app', reason: 'Document suppressions before adding a third sender.' },
         ]} />
@@ -58,6 +58,14 @@ const faqs = [
         </table>
       </div>
       <article class="prose-shopify mt-14 max-w-4xl card">
+        <h2>Choose by message purpose: acquisition or service delivery</h2>
+        <p>For a Shopify operator, the first question is whether the missing job is converting visitors into marketing subscribers or delivering service messages from an application. <a class="link" href="https://www.privy.com/">Privy describes targeted popups, ecommerce campaign editing and welcome-to-winback flows</a>. That makes it a relevant candidate when one marketing owner wants to manage capture and follow-up together. This is a documented scope, not evidence that its opt-in rate or revenue will beat Brevo for your store.</p>
+        <p><a class="link" href="https://help.brevo.com/hc/en-us/articles/360021196220-What-are-the-differences-between-marketing-transactional-and-automation-emails">Brevo distinguishes campaigns, transactional SMTP/API sending and automations</a>; an automation can carry marketing or purely informational content. Its transactional path matters when an application needs service-message delivery. It does not make a discount sequence transactional, and it does not establish that installing a Shopify connector replaces Shopify order notifications. Keep the existing notification owner until that specific routing is deliberately implemented and checked.</p>
+        <h3>A proposed ownership example: one purchase, two different jobs</h3>
+        <p>Suppose a shopper joins through a Privy popup, begins a welcome offer, then buys before the next message. In this hypothetical design, the marketing owner cancels the obsolete welcome discount and cart reminders on the purchase event. Shopify remains responsible for its order confirmation. If a separate application uses Brevo for an informational service notification, its application owner records the order/event identifier, sender, retry policy and delivery failure route; it must not emit a second order confirmation already owned by Shopify. No live test or merchant result is claimed.</p>
+        <p>A marketing opt-out stops the promotional follow-up; it is not a reason to silently substitute a promotional message through a transactional sender. Brevo documents distinct blocklists and, by default, sender-specific transactional unsubscribe behavior in its <a class="link" href="https://help.brevo.com/hc/en-us/articles/209458705-FAQs-What-are-the-different-types-of-blocklisted-contacts">blocklist guide</a>. Map the actual marketing, transactional and bounce/complaint states explicitly rather than copying a single subscribed flag. A failed service delivery needs an accountable support route, not a bypass of a blocklist.</p>
+        <h3>The tradeoff this creates</h3>
+        <p>Keeping popup acquisition and promotional follow-up in Privy reduces the number of marketing handoffs to own; adding Brevo just for another welcome flow creates overlapping queues without solving a new purpose. A separately owned Brevo service-message path can be useful when the application requires SMTP/API delivery, but adds template, credential, retry and incident ownership. If Shopify already delivers the required service notifications, that extra path may be unnecessary. These are architecture tradeoffs inferred from the documented roles, not measured implementation-time or deliverability rankings. Pricing and connector-specific replacement behavior remain outside this verified scope.</p>
         <h2>Stack context: why this comparison matters</h2>
       <p>A Shopify marketing command center treats Privy vs Brevo as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
       <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Privy vs Brevo only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
