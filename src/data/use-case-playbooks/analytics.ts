@@ -1,89 +1,205 @@
 import type { UseCasePlaybookContent } from './types';
 
 export const analytics: UseCasePlaybookContent = {
-  slug: 'analytics',
-  heroSubtitle:
-    'Revenue analytics across a marketing stack means Shopify net sales as source of truth — Klaviyo, Sequenzy, Privy, Postscript, and Marsello each report last-click; holdout cohorts and margin lines prove what actually moved, not what platforms claimed.',
-  tldrPicks: [
-    { label: 'Source of truth', tool: 'Shopify', reason: 'Net sales and contribution margin reconciliation' },
-    { label: 'Flow reporting', tool: 'Klaviyo', reason: 'Cohort and flow-level performance depth' },
-    { label: 'Lifecycle ROI', tool: 'Sequenzy', reason: 'Pay-per-email economics vs incremental margin' },
-    { label: 'Attribution', tool: 'Holdout tests', reason: 'Incrementality over last-click dashboards' },
+  "slug": "analytics",
+  "heroSubtitle": "Reconcile order-level reporting before judging marketing return: align time zones, attribution windows, refunds and costs, then separate attributed sales from a designed estimate of incremental contribution.",
+  "tldrPicks": [
+    {
+      "label": "Source of truth",
+      "tool": "Order ledger",
+      "reason": "Order IDs, returns and reporting periods"
+    },
+    {
+      "label": "Flow reporting",
+      "tool": "Messaging exports",
+      "reason": "Explicit attribution models and overlap"
+    },
+    {
+      "label": "Lifecycle ROI",
+      "tool": "Cost worksheet",
+      "reason": "Matched variable costs and stack expenses"
+    },
+    {
+      "label": "Attribution",
+      "tool": "Experiment design",
+      "reason": "Estimate incremental contribution with uncertainty"
+    }
   ],
-  intro: [
-    'Marketing analytics on a six-layer stack is not summing platform dashboards — Privy, Sequenzy, Klaviyo, Postscript, Yotpo, and Marsello each claim revenue that overlaps. Finance needs one incremental margin number reconciled in Shopify weekly, with holdout cohorts proving flows drive orders that would not happen otherwise.',
-    'Last-click attribution over-credits email when paid social drove the browse session. Stack analytics assigns incrementality tests per major flow: welcome, cart, replenishment, winback — 5–10% holdout monthly where volume allows.',
-    'Contribution margin after discounts, shipping subsidies, and loyalty redemptions is the KPI — not revenue per send. A cart recovery flow with 8% recovery rate and 15% average discount may destroy margin vs 4% recovery at full price.',
-    'Cohort LTV by acquisition source (popup vs quiz vs checkout) informs capture layer decisions — not vanity list growth. Influencer sources with low 90-day LTV should receive fewer replenishment resources regardless of welcome conversion.',
-    'Stack cost as percentage of attributed incremental margin — capture + lifecycle + SMS + reviews + loyalty + operator hours. $400/mo stack delivering $12k incremental margin beats $150/mo stack creating collision cleanup.',
-    'Weekly flow review ritual: top 3 flows by Shopify-attributed orders, bottom 3 by margin, one holdout result, one collision incident. Fifteen minutes with finance-aligned definitions.',
-    'Platform silo reporting hides SMS-cart-popup triple attribution. UTM discipline and exclusive discount codes per layer help untangle — but holdout remains gold standard.',
-    'Seasonal analytics: BFCM revenue per send vs unsubscribe spike vs January deliverability — peak week success is not peak month success if list burns.',
-    'Subscription brands add Recharge MRR impact — email-driven saves vs churn attribution. Replenishment incrementality without subscription churn context misleads.',
-    'Agency dashboards without Shopify reconciliation are theater. In-house analytics layer ownership means weekly order match, not monthly PDF.',
+  "intro": [
+    "Start with an order ledger and a documented reporting period. Store sales records reconcile order totals; product, fulfillment, payment and messaging costs may require other sources. A platform dashboard is not a contribution-margin ledger.",
+    "Record the attribution model and window for each export. Do not assume every platform uses last click. The same order may qualify in several dashboards, so preserve order IDs and label overlapping claims instead of summing them.",
+    "A discount is already reflected in net merchandise revenue. Deduct matched variable costs and shipping subsidy once; account for refunds and returns consistently before comparing flows. High attributed revenue alone does not establish profitability.",
+    "Compare acquisition cohorts at equal observed ages. A mature checkout cohort and a new popup cohort cannot support an LTV ranking without adjustment for observation time, customer mix and repeat-order maturity.",
+    "Include subscription fees, usage charges and operator time in stack cost. Allocate shared costs explicitly; a cheap messaging plan can still require expensive data cleanup. Compare cost with incremental contribution only when that estimate is defensible.",
+    "A weekly review can investigate unmatched order IDs, cost gaps, changed attribution settings and one operational incident. Assign an owner and a correction date rather than ranking flows on incompatible exports.",
+    "UTMs and campaign codes help trace journeys but miss untagged sessions, shared codes and cross-device purchases. They support reconciliation; they do not establish that a message caused a purchase.",
+    "For seasonal reporting, use a return-matured order cohort and review complaints and unsubscribes alongside margin. A peak-week result can change when refunds arrive; label preliminary and finalized periods.",
+    "Subscription analysis separates new subscriptions, renewals, skips and cancellations. A renewal following an email is associated revenue unless a suitable design supports an incremental estimate.",
+    "Randomized flow suppression can estimate a treatment effect when assignment, exposure, sample size and follow-up are adequate. Plan detectable effect and uncertainty before choosing allocation; do not prescribe a universal holdout percentage."
   ],
-  scenarios: [
-    { name: 'Lean DTC', description: 'Shopify weekly reconcile vs Sequenzy + Privy claims. One holdout on cart monthly. Margin line in spreadsheet.' },
-    { name: 'Growth stack', description: 'Klaviyo cohort LTV by source. Holdout on winback quarterly. Stack cost % of incremental margin target under 8%.' },
-    { name: 'Subscription', description: 'Recharge MRR delta vs skip-save email. Replenishment holdout. Churn at touchpoint tracking.' },
+  "scenarios": [
+    {
+      "name": "Lean DTC",
+      "description": "Use one order export, one messaging export and a cost worksheet. Investigate duplicate and missing IDs before adding a second reporting tool."
+    },
+    {
+      "name": "Growth stack",
+      "description": "Maintain common attribution definitions across channels and compare equal-age acquisition cohorts. Choose the next experiment based on decision value and feasible precision."
+    },
+    {
+      "name": "Subscription",
+      "description": "Separate scheduled renewals from new orders and saves. Check subscription IDs and refund timing before interpreting a churn association."
+    }
   ],
-  checklist: [
-    'Shopify net sales weekly reconcile to platform claims',
-    'Margin after discounts on email-driven orders',
-    'Holdout defined for top 3 flows',
-    'UTM/code per layer where possible',
-    'Stack cost line item monthly',
-    'Cohort LTV by capture source at day 90',
-    'BFCM post-peak deliverability review',
-    'Finance sign-off definition documented',
-    'Collision incidents logged with revenue impact',
-    'Full-price ratio tracked weekly',
-    'SMS attributed separately from email',
-    'Loyalty redemption margin impact modeled',
+  "checklist": [
+    "Order ID and reporting timezone documented",
+    "Attribution model and window recorded per source",
+    "Discounts and returns counted once",
+    "Variable cost source and missing values labeled",
+    "Duplicate cross-platform claims identified",
+    "Acquisition cohorts compared at equal ages",
+    "Subscription renewals separated",
+    "Stack fees and operator time included",
+    "Random assignment and exposure checks planned",
+    "Sample size and uncertainty planned before allocation",
+    "Preliminary versus return-matured reports labeled",
+    "Finance owner signs off metric definitions"
   ],
-  stackMapTitle: 'Analytics across stack layers',
-  stackLayers: [
-    { name: 'Commerce truth', tools: 'Shopify', role: 'Orders, margin, returns, subscription revenue.', playbookFit: 'Weekly source of truth reconcile.', failureMode: 'Platform dashboards without order match.', operatorTest: 'Variance under agreed tolerance weekly.' },
-    { name: 'Lifecycle reporting', tools: 'Klaviyo, Sequenzy', role: 'Flow and cohort performance.', playbookFit: 'Input to holdout design not final ROI.', failureMode: 'Last-click accepted blindly.', operatorTest: 'Holdout run quarterly on top flow.' },
-    { name: 'Capture attribution', tools: 'Privy', role: 'Source-level welcome and LTV tracking.', playbookFit: 'Capture ROI = 90-day LTV not opt-in count.', failureMode: 'Celebrating popup conversion without LTV.', operatorTest: 'LTV by source ranking monthly.' },
-    { name: 'Incrementality', tools: 'Holdout cohorts', role: 'Prove orders would not happen anyway.', playbookFit: '5–10% holdout on major flows.', failureMode: 'No holdout ever — folklore ROI.', operatorTest: 'Documented holdout result last quarter.' },
-    { name: 'Finance alignment', tools: 'Spreadsheet/BI', role: 'Stack cost, margin, incremental definition.', playbookFit: 'Shared metric definitions with finance.', failureMode: 'Marketing and finance use different ROI math.', operatorTest: 'Monthly joint review scheduled.' },
+  "stackMapTitle": "Analytics across stack layers",
+  "stackLayers": [
+    {
+      "name": "Commerce truth",
+      "tools": "Commerce and cost exports",
+      "role": "Match orders, refunds and variable costs.",
+      "playbookFit": "A reproducible ledger before flow rankings.",
+      "failureMode": "Missing costs treated as zero.",
+      "operatorTest": "Trace one refunded order through each report."
+    },
+    {
+      "name": "Lifecycle reporting",
+      "tools": "Messaging exports",
+      "role": "Record model, window and claimed order IDs.",
+      "playbookFit": "Inputs to reconciliation.",
+      "failureMode": "Overlapping claims summed.",
+      "operatorTest": "Match a shared order across channels."
+    },
+    {
+      "name": "Capture attribution",
+      "tools": "Acquisition cohort table",
+      "role": "Compare sources at equal observed ages.",
+      "playbookFit": "Separate source mix from elapsed follow-up.",
+      "failureMode": "New cohorts compared with mature cohorts.",
+      "operatorTest": "Recompute a cohort using the same age cutoff."
+    },
+    {
+      "name": "Incrementality",
+      "tools": "Randomized suppression design",
+      "role": "Estimate a treatment effect with uncertainty.",
+      "playbookFit": "Allocation based on feasible precision.",
+      "failureMode": "Small noisy result presented as proof.",
+      "operatorTest": "Audit assignment, exposure and equal follow-up."
+    },
+    {
+      "name": "Finance alignment",
+      "tools": "Finance worksheet",
+      "role": "Agree revenue, cost and return definitions.",
+      "playbookFit": "Repeatable contribution calculation.",
+      "failureMode": "Discount or reward cost deducted twice.",
+      "operatorTest": "Recalculate one order from source documents."
+    }
   ],
-  timingGovernance: [
-    'Weekly: Shopify reconcile and flow top/bottom review.',
-    'Monthly: cohort LTV update and stack cost audit.',
-    'Quarterly: holdout on winback or replenishment.',
-    'Post-BFCM: deliverability and margin retrospective within 14 days.',
+  "timingGovernance": [
+    "Set reconciliation cadence to order volume and financial close requirements.",
+    "Reprocess refunds and late-arriving events before finalizing a cohort.",
+    "Schedule experiments around feasible sample accumulation and stable eligibility.",
+    "After seasonal peaks, revisit the same order cohort once returns have matured."
   ],
-  measurement: [
-    'Incremental margin per flow (holdout-adjusted where possible).',
-    'Revenue per recipient at margin not gross.',
-    'Stack cost as % incremental margin.',
-    'Cohort LTV by email engagement quartile.',
-    'Full-price order ratio trend.',
+  "measurement": [
+    "Contribution per eligible customer: net order revenue less matched variable costs over a common follow-up window.",
+    "Attribution overlap: orders claimed by more than one source, with model and window labels.",
+    "Experimental effect: difference in mean contribution per randomly assigned eligible customer, with uncertainty.",
+    "Stack cost ratio only when incremental contribution is positive and sufficiently supported; otherwise report currency amounts separately.",
+    "Equal-age cohort repeat purchase and full-price order share as descriptive measures."
   ],
-  relatedPlaybooks: [
-    'Guide: <a class="link" href="/guides/attribution">marketing attribution</a>.',
-    'All playbooks: holdout applies to each major flow.',
-    'Governance: <a class="link" href="/guides/tool-sprawl">tool sprawl</a> cost line.',
+  "relatedPlaybooks": [
+    "Guide: <a class=\"link\" href=\"/guides/attribution\">marketing attribution</a>.",
+    "All playbooks: holdout applies to each major flow.",
+    "Governance: <a class=\"link\" href=\"/guides/tool-sprawl\">tool sprawl</a> cost line."
   ],
-  faqs: [
-    { question: 'Why not trust Klaviyo attribution alone?', answer: 'Last-click over-counts when multiple stack layers touched same shopper. Shopify reconcile + holdout required.' },
-    { question: 'What is incremental margin?', answer: 'Orders attributed to flow minus holdout cohort orders, at contribution margin after discounts.' },
-    { question: 'How often reconcile Shopify?', answer: 'Weekly minimum. Daily during BFCM.' },
-    { question: 'Holdout size?', answer: '5–10% of flow-eligible cohort where volume supports statistical read.' },
-    { question: 'Stack cost in ROI?', answer: 'Include all SaaS fees and operator hours — true stack economics.' },
-    { question: 'SMS attribution separate?', answer: 'Yes — separate codes/UTM and holdout SMS branch tests.' },
-    { question: 'Loyalty margin impact?', answer: 'Model redemption cost and points liability on loyalty-attributed orders.' },
-    { question: 'Subscription analytics?', answer: 'MRR delta, churn at touchpoint, skip-save incrementality — not just email revenue.' },
-    { question: 'Best tool for reporting?', answer: 'Shopify truth + Klaviyo depth + spreadsheet discipline. No single platform owns stack ROI.' },
-    { question: 'Agency reporting?', answer: 'Require Shopify order match — not platform export alone.' },
-    { question: 'Full-price ratio why?', answer: 'Discount-heavy email ROI erodes when full-price trend drops — early warning metric.' },
-    { question: 'Biggest analytics mistake?', answer: 'Summing Privy + Klaviyo + Postscript revenue — double/triple counting same orders.' },
+  "faqs": [
+    {
+      "question": "Why not trust Klaviyo attribution alone?",
+      "answer": "Record its model and window, then match order IDs to the commerce ledger. Overlap is possible under several attribution models, not only last click."
+    },
+    {
+      "question": "What is incremental margin?",
+      "answer": "Estimate the difference in contribution per eligible customer between randomized groups over equal follow-up, then scale with uncertainty. Do not subtract raw order counts from unequal cohorts."
+    },
+    {
+      "question": "How often reconcile Shopify?",
+      "answer": "Use a cadence that catches material errors before decisions and financial close. Peak periods may justify more frequent checks."
+    },
+    {
+      "question": "Holdout size?",
+      "answer": "Choose allocation using baseline variability, detectable effect, eligible volume and duration. Check assignment and exposure; no fixed percentage guarantees a useful result."
+    },
+    {
+      "question": "Stack cost in ROI?",
+      "answer": "Include software, usage fees and operator time with an explicit allocation policy for shared costs."
+    },
+    {
+      "question": "SMS attribution separate?",
+      "answer": "Label channel claims separately and identify shared orders. A branch experiment needs coordinated exposure rules across channels."
+    },
+    {
+      "question": "Loyalty margin impact?",
+      "answer": "Separate redeemed reward costs from accounting liability treatment so the same cost is not deducted twice; agree definitions with finance."
+    },
+    {
+      "question": "Subscription analytics?",
+      "answer": "Separate new recurring revenue, scheduled renewals, skips and churn. A message preceding a save does not prove it caused that save."
+    },
+    {
+      "question": "Best tool for reporting?",
+      "answer": "Choose exports that preserve order IDs, windows and cost inputs. Reporting depth and data access need evaluation in the actual account."
+    },
+    {
+      "question": "Agency reporting?",
+      "answer": "Require definitions, order matching, overlap and missing-data notes alongside exports."
+    },
+    {
+      "question": "Full-price ratio why?",
+      "answer": "It describes discount mix, but a change may reflect product mix or seasonality. Review contribution before inferring harm."
+    },
+    {
+      "question": "Biggest analytics mistake?",
+      "answer": "Summing overlapping revenue claims or presenting attributed sales as incremental profit."
+    }
   ],
-  toolReviews: [
-    { slug: 'klaviyo', paragraphs: ['Klaviyo flow and cohort reporting depth.', 'Input to analysis not sole truth.', 'Predictive CLV for segmentation ROI.'] },
-    { slug: 'sequenzy', paragraphs: ['Sequenzy pay-per-email enables margin-per-send math.', 'Compare flow cost vs Shopify incremental orders.', 'Agent velocity does not replace holdout.'] },
-    { slug: 'sendlane', paragraphs: ['Sendlane reporting for brands on that lifecycle layer.', 'Verify Shopify reconcile same as Klaviyo workflow.', 'Holdout discipline still required.'] },
-  ],
+  "toolReviews": [
+    {
+      "slug": "klaviyo",
+      "paragraphs": [
+        "For a Klaviyo evaluation, request order-level export examples and the account attribution settings.",
+        "Check how cohort ages, refunds and late events appear in exported reports.",
+        "Use predictive values only with their definition and limitations; they are not observed incremental contribution."
+      ]
+    },
+    {
+      "slug": "sequenzy",
+      "paragraphs": [
+        "For a Sequenzy evaluation, obtain the actual billing basis and export format before estimating messaging cost.",
+        "Test whether flow identifiers can be joined to the order ledger without duplicate claims.",
+        "Assess operator time and missing-data handling alongside software fees."
+      ]
+    },
+    {
+      "slug": "sendlane",
+      "paragraphs": [
+        "For a Sendlane evaluation, request a sample report with model, window and order identifiers.",
+        "Reconcile a refunded order and a purchase also claimed by another channel.",
+        "Keep account reporting and any randomized incrementality analysis separately labeled."
+      ]
+    }
+  ]
 };

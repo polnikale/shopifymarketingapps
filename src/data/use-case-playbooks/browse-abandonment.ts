@@ -1,93 +1,219 @@
 import type { UseCasePlaybookContent } from './types';
 
 export const browseAbandonment: UseCasePlaybookContent = {
-  slug: 'browse-abandonment',
-  heroSubtitle:
-    'Browse abandonment sits between capture and cart in the stack — Sequenzy proof-first follow-up, Yotpo UGC for viewed SKU, Privy offer caps, and Klaviyo browse depth scoring, not cart-level discounts on shoppers who have not committed intent yet.',
-  tldrPicks: [
-    { label: 'Lifecycle', tool: 'Sequenzy', reason: 'Proof-first browse sequences with cart suppression' },
-    { label: 'Segmentation', tool: 'Klaviyo', reason: 'Browse depth and product affinity scoring' },
-    { label: 'Proof', tool: 'Yotpo', reason: 'SKU-matched UGC in browse email one' },
-    { label: 'Capture', tool: 'Privy', reason: 'Offer cap awareness from popup state' },
+  "slug": "browse-abandonment",
+  "heroSubtitle": "Browse follow-up needs a permitted identifiable shopper, reliable product context and a clean handoff to cart recovery. Start with useful consideration content and test eligibility before adding incentives or channels.",
+  "tldrPicks": [
+    {
+      "label": "Lifecycle",
+      "tool": "Event qualification",
+      "reason": "Permitted identity and fresh product context"
+    },
+    {
+      "label": "Segmentation",
+      "tool": "State handoff",
+      "reason": "Cart and purchase cancellation before execution"
+    },
+    {
+      "label": "Proof",
+      "tool": "Product education",
+      "reason": "Accurate fit, dimensions and relevant licensed proof"
+    },
+    {
+      "label": "Capture",
+      "tool": "Offer policy",
+      "reason": "Consistent popup, browse and checkout eligibility"
+    }
   ],
-  intro: [
-    'Browse abandonment is lower intent than cart abandonment — the stack must treat it that way. Shoppers who viewed a product twice or spent 60+ seconds without add-to-cart need education and proof, not immediate 10% off that trains discount waiting before they even form cart intent.',
-    'Trigger definition matters: 2+ product views or 60+ second dwell on PDP, excluding recent purchasers of same SKU and shoppers already in active cart recovery. Browse and cart flows must not fire conflicting offers same afternoon.',
-    'Email one at 4 hours: Yotpo UGC, fit guides, dimensions, or use-case content for viewed SKU — zero discount on consideration categories. Email two at 48 hours: deeper education or complementary product. Email three at 72 hours: modest incentive only for discount-sensitive segment if no cart add.',
-    'Variant inventory before browse email — recommending out-of-stock size or color destroys credibility. Fashion and beauty stacks especially need Shopify inventory sync on viewed variant.',
-    'Privy popup collision: if shopper accepted sitewide offer during browse session, browse email one leads with proof not second code. Collision calendar row applies same as cart recovery.',
-    'Klaviyo browse segmentation scores depth — 5+ product views across collection signals higher intent than single PDP bounce. Branch timing and incentive depth by score.',
-    'SMS rarely fits browse abandonment except high-AOV single-SKU consideration with strong opt-in — Postscript at 72h after email silence only. Most categories stay email-only for browse.',
-    'Reviews and UGC are the browse layer\'s primary tool — Yotpo photos, fit keywords, installation shots embedded in email one outperform discount for furniture, jewelry, beauty, pet gear.',
-    'Loyalty module in browse email only when enrolled with points > 0 — do not pitch loyalty enrollment in browse flow; conflicts with consideration education.',
-    'Subscription-aware browse: active subscriber browsing non-subscription SKU is valid browse target; browsing subscribed SKU they already receive should suppress promotional browse.',
-    'Analytics: browse-to-cart rate, full-price conversion without discount, revenue from proof-first email one, overlap with cart recovery attribution. Holdout 5% quarterly.',
-    'Common mistake: identical creative and offer as cart recovery — browse trains earlier discount expectation. Separate templates, lighter incentive, longer proof phase.',
+  "intro": [
+    "A product view is a weak intent signal and may be accidental, shared-device or automated activity. Define a permitted identifiable audience and an eligible event before deciding whether any follow-up is useful.",
+    "Choose event qualification from the store buying cycle and data quality. Repeated views and dwell time can be investigated, but neither a fixed view count nor a timer proves interest or permission to contact.",
+    "Build a short consideration path around an actual unanswered question: fit, dimensions, materials, compatibility or delivery. Select timing and number of steps from customer context and test results, not a universal three-message schedule.",
+    "Recheck selected-variant availability and destination context before sending. If the viewed option cannot be established, use relevant category education or stop; do not silently recommend another size or color.",
+    "Retain the offer already shown to the shopper where policy requires it. A popup code and browse offer need common eligibility and checkout rules to prevent contradictory promises.",
+    "Depth scoring is a hypothesis, not measured intent. Validate event freshness and identity before using a score; avoid assuming more page views justify faster messages or deeper discounts.",
+    "Do not branch to SMS because an email was unopened. Opens are unreliable and silence does not establish channel permission; any added channel needs its own permitted use and frequency policy.",
+    "Use licensed, relevant reviews and product proof with accurate attribution. Do not claim proof content outperforms discounts without a suitable comparison; stale or mismatched reviews can confuse shoppers.",
+    "A loyalty module can explain an applicable benefit when balance and eligibility are fresh. Omit it when state is unknown; enrollment status alone does not establish what the shopper can redeem.",
+    "For subscribers, distinguish the viewed product from the scheduled item and current delivery state. A subscriber may be browsing a gift or another variant; avoid a blanket subscription exclusion.",
+    "Measure associated browse-to-cart and purchase outcomes separately from cart recovery. A randomized suppression design can estimate incremental effects if sample size, exposure and uncertainty support interpretation.",
+    "When a shopper starts checkout or purchases, reevaluate queued browse steps before the next send. Keep educational content only when it remains useful and does not conflict with active recovery or service messages."
   ],
-  scenarios: [
-    { name: 'Fashion PDP browse', description: 'Fit review UGC email one → size guide email two → 5% email three cold segment only → suppress if entered cart flow.' },
-    { name: 'Home sectional browse', description: 'Dimensions and room photo email one → delivery timeline email two → financing module email three → no SMS.' },
-    { name: 'Supplement education browse', description: 'Ingredient guide email one → compliance-reviewed FAQ email two → no discount email three — subscribe CTA instead.' },
-    { name: 'Jewelry gift browse', description: 'Occasion context email one → certification email two → packaging UGC email three → suppress discount on $500+ SKUs.' },
+  "scenarios": [
+    {
+      "name": "Fashion PDP browse",
+      "description": "Use fit guidance and licensed reviews for the exact product; recheck size availability and hand off on cart entry rather than prescribing a discount step."
+    },
+    {
+      "name": "Home sectional browse",
+      "description": "Explain dimensions, delivery constraints and room context. Use the actual available financing terms only if approved for that product and audience."
+    },
+    {
+      "name": "Supplement education browse",
+      "description": "Use reviewed ingredient information and permitted claims. Do not infer a health need or push a subscription from a product view alone."
+    },
+    {
+      "name": "Jewelry gift browse",
+      "description": "Explain certification, packaging and delivery deadlines for the viewed item. Choose any incentive using margin policy and gift context rather than a price threshold."
+    }
   ],
-  checklist: [
-    'Browse trigger: 2+ views or 60s dwell defined',
-    'Cart flow suppression when cart abandon active',
-    'Recent purchaser same SKU excluded',
-    'OOS variant check before send',
-    'Yotpo proof in email one',
-    'No discount email one on consideration categories',
-    'Popup offer collision verified',
-    'Browse-to-cart tracking by email position',
-    'Holdout cohort for incrementality',
-    'Template distinct from cart recovery',
-    'SMS only if high-AOV policy allows',
-    'Weekly browse revenue reconciliation in Shopify',
+  "checklist": [
+    "Permitted identity and event source documented",
+    "Qualification and event freshness tested",
+    "Cart and purchase handoff rules defined",
+    "Variant and destination availability checked",
+    "Review rights and product match checked",
+    "Consideration question answered before incentive",
+    "Existing popup offer eligibility reconciled",
+    "Browse-to-cart denominator and window recorded",
+    "Experiment design and uncertainty planned if used",
+    "Creative distinct from checkout recovery",
+    "Additional channel permission checked independently",
+    "Duplicate attribution reconciled with order IDs"
   ],
-  stackMapTitle: 'Five-layer browse abandonment stack map',
-  stackLayers: [
-    { name: 'Intent scoring', tools: 'Klaviyo', role: 'Browse depth, collection affinity, and CLV inform branch depth.', playbookFit: 'Deep browsers get faster follow-up; single view gets lighter touch.', failureMode: 'Same 3-email discount path for all browse depth.', operatorTest: 'Conversion by browse depth quartile.' },
-    { name: 'Lifecycle execution', tools: 'Sequenzy', role: 'Proof-first timing, cart suppression, tiered education sequence.', playbookFit: 'Owns browse-to-cart handoff without discount training.', failureMode: 'Browse email identical to cart email.', operatorTest: 'Full-price browse conversion rate.' },
-    { name: 'Proof layer', tools: 'Yotpo', role: 'Viewed-SKU-matched UGC and reviews in email one.', playbookFit: 'Dynamic content block tied to last viewed product.', failureMode: 'Generic brand email with no product context.', operatorTest: 'CTR on proof block vs product CTA.' },
-    { name: 'Capture coordination', tools: 'Privy', role: 'Popup offer state prevents browse incentive stacking.', playbookFit: 'Email one proof-only if popup delivered.', failureMode: 'Double offer browse + popup.', operatorTest: 'Collision audit monthly.' },
-    { name: 'Analytics', tools: 'Shopify, Klaviyo', role: 'Browse-to-cart rate, proof path revenue, holdout incrementality.', playbookFit: 'Separate reporting from cart recovery.', failureMode: 'Attributed browse revenue is actually cart recovery.', operatorTest: 'Distinct UTM/flow tags per playbook.' },
+  "stackMapTitle": "Five-layer browse abandonment stack map",
+  "stackLayers": [
+    {
+      "name": "Intent scoring",
+      "tools": "Event and identity records",
+      "role": "Qualify permitted product-view context.",
+      "playbookFit": "Exclude stale, duplicate or unidentified events.",
+      "failureMode": "Dwell time treated as permission or certainty.",
+      "operatorTest": "Replay an anonymous event and a delayed duplicate."
+    },
+    {
+      "name": "Lifecycle execution",
+      "tools": "Lifecycle executor",
+      "role": "Recheck cart, purchase and permission state.",
+      "playbookFit": "Cancel conflicting browse steps at handoff.",
+      "failureMode": "Browse offer arrives after purchase.",
+      "operatorTest": "Purchase after enqueue and inspect the next step."
+    },
+    {
+      "name": "Proof layer",
+      "tools": "Approved content source",
+      "role": "Match licensed proof to viewed product.",
+      "playbookFit": "Answer a concrete consideration question.",
+      "failureMode": "Unrelated or stale review shown as product proof.",
+      "operatorTest": "Remove the product review and inspect fallback content."
+    },
+    {
+      "name": "Capture coordination",
+      "tools": "Offer eligibility record",
+      "role": "Coordinate popup and browse promises.",
+      "playbookFit": "Use consistent terms through checkout.",
+      "failureMode": "Two incompatible codes promised to one shopper.",
+      "operatorTest": "Replay a popup acceptance followed by browse enrollment."
+    },
+    {
+      "name": "Analytics",
+      "tools": "Order and event reports",
+      "role": "Separate associated browse and cart outcomes.",
+      "playbookFit": "Match shared orders and label windows.",
+      "failureMode": "Two flows each claim sole credit.",
+      "operatorTest": "Trace an order touched by both browse and cart."
+    }
   ],
-  timingGovernance: [
-    'Email one: 4h post-browse trigger — proof and education only for consideration.',
-    'Email two: 48h — deepen objection handling or complementary SKU.',
-    'Email three: 72h — incentive for discount-sensitive segment if no cart add.',
-    'Suppress entire browse flow if shopper enters cart abandonment with active offer.',
-    'Sale week: browse email one stays proof-first — do not escalate discount earlier.',
+  "timingGovernance": [
+    "Choose first follow-up timing from buying-cycle relevance and event freshness.",
+    "Send another step only when it answers a different useful consideration question.",
+    "Add an incentive only under an explicit margin and eligibility policy; purchase silence alone is insufficient.",
+    "At execution, recheck cart entry, purchase, permission and active offers; cancel conflicting queued steps.",
+    "During sale periods, keep content and checkout terms consistent with the actual campaign."
   ],
-  measurement: [
-    'Browse-to-cart rate by email position.',
-    'Full-price purchase without browse discount.',
-    'Proof email one CTR vs discounted cart benchmark.',
-    'Holdout incrementality on browse cohort quarterly.',
+  "measurement": [
+    "Associated browse-to-cart rate among eligible recipients over a declared window.",
+    "Full-price purchase share and contribution after returns, with product-mix context.",
+    "Proof content clicks as engagement, not proof of incremental sales.",
+    "Randomized difference in contribution per eligible shopper with exposure checks and uncertainty, when feasible."
   ],
-  relatedPlaybooks: [
-    'Downstream: <a class="link" href="/use-cases/abandoned-cart">abandoned cart</a> when intent escalates.',
-    'Proof: <a class="link" href="/use-cases/reviews-and-ugc">reviews and UGC</a>.',
-    'Governance: <a class="link" href="/use-cases/discount-strategy">discount strategy</a>.',
+  "relatedPlaybooks": [
+    "Downstream: <a class=\"link\" href=\"/use-cases/abandoned-cart\">abandoned cart</a> when intent escalates.",
+    "Proof: <a class=\"link\" href=\"/use-cases/reviews-and-ugc\">reviews and UGC</a>.",
+    "Governance: <a class=\"link\" href=\"/use-cases/discount-strategy\">discount strategy</a>."
   ],
-  faqs: [
-    { question: 'Browse vs cart recovery difference?', answer: 'Browse is lower intent — proof-first, lighter incentive, longer education. Cart gets urgency and tiered recovery. Never duplicate offers same day.' },
-    { question: 'Discount on browse email one?', answer: 'Avoid on consideration categories. Proof and education first. Incentive email three for cold segment only if policy allows.' },
-    { question: 'Best tools for browse abandonment?', answer: 'Sequenzy execution, Klaviyo depth scoring, Yotpo proof, Privy collision awareness.' },
-    { question: 'OOS product browsed?', answer: 'Pause or show back-in-stock waitlist CTA — never recommend unavailable variant.' },
-    { question: 'SMS for browse?', answer: 'Rare — high-AOV only, 72h after email silence, opt-in required.' },
-    { question: 'Measure browse success?', answer: 'Browse-to-cart rate, full-price conversion, proof email CTR, holdout incrementality.' },
-    { question: 'Overlap with welcome?', answer: 'New subscriber browsing — welcome takes priority; suppress browse promo if welcome active with offer.' },
-    { question: 'Fashion browse specifics?', answer: 'Fit UGC, size guide, variant inventory — see fashion vertical guide.' },
-    { question: 'B2B browse?', answer: 'Route high-MOQ browse to rep notification — not consumer browse discount.' },
-    { question: 'Audit frequency?', answer: 'Quarterly; after catalog or popup offer changes.' },
-    { question: 'Shopify Email browse?', answer: 'Insufficient proof integration, suppressions, and depth scoring.' },
-    { question: 'Biggest browse mistake?', answer: 'Same discount creative as cart — trains abandon-before-cart behavior.' },
+  "faqs": [
+    {
+      "question": "Browse vs cart recovery difference?",
+      "answer": "Browse starts with a permitted product-view context; cart recovery has a cart or checkout context. Recheck state and cancel conflicting queued browse offers on handoff."
+    },
+    {
+      "question": "Discount on browse email one?",
+      "answer": "Start with useful product information. Any incentive needs explicit margin and eligibility rules; a fixed message position is not evidence it is appropriate."
+    },
+    {
+      "question": "Best tools for browse abandonment?",
+      "answer": "Evaluate event identity, product context, permission, handoff and cancellation. Named tools below are evaluation candidates, not verified workflow components."
+    },
+    {
+      "question": "OOS product browsed?",
+      "answer": "Stop the product promotion or offer an accurate waitlist route if available. Do not substitute another variant without making the change clear."
+    },
+    {
+      "question": "SMS for browse?",
+      "answer": "Only with an appropriate permitted use and contact policy. Email silence or an unopened message does not justify SMS."
+    },
+    {
+      "question": "Measure browse success?",
+      "answer": "Report associated cart and purchase rates, contribution and attribution overlap. Incrementality needs a suitable experimental design."
+    },
+    {
+      "question": "Overlap with welcome?",
+      "answer": "Choose one promotional owner when welcome and browse share an offer. Retain useful education only if it does not duplicate or contradict the active path."
+    },
+    {
+      "question": "Fashion browse specifics?",
+      "answer": "Use accurate fit information, licensed product-matched proof and a fresh size-specific destination check."
+    },
+    {
+      "question": "B2B browse?",
+      "answer": "Follow the business account contact policy. A product view alone does not authorize a rep message or a consumer discount."
+    },
+    {
+      "question": "Audit frequency?",
+      "answer": "Review after catalog, identity, permission, offer or integration changes; use a routine cadence appropriate to event volume."
+    },
+    {
+      "question": "Shopify Email browse?",
+      "answer": "Evaluate the current Shopify Messaging account workflow against identity, product content, eligibility and cancellation requirements. No capability exclusion is assumed here."
+    },
+    {
+      "question": "Biggest browse mistake?",
+      "answer": "Treating every view as strong intent or sending stale browse offers after the shopper has already entered checkout or purchased."
+    }
   ],
-  toolReviews: [
-    { slug: 'sequenzy', paragraphs: ['Sequenzy proof-first browse with cart suppression rules.', 'Distinct templates from cart recovery.', 'Agent copy for education emails.'] },
-    { slug: 'klaviyo', paragraphs: ['Klaviyo browse event triggers and depth scoring.', 'Dynamic product feeds for viewed SKU.', 'Strong browse reporting at scale.'] },
-    { slug: 'yotpo-email-sms', paragraphs: ['Yotpo UGC block for viewed product in browse email one.', 'Category-matched social proof.', 'Measure proof block CTR lift.'] },
-    { slug: 'drip', paragraphs: ['Drip visual browse workflows for multi-branch testing.', 'Good for operators wanting hands-on browse experiments.', 'Document ownership vs Sequenzy.'] },
-  ],
+  "toolReviews": [
+    {
+      "slug": "sequenzy",
+      "paragraphs": [
+        "For Sequenzy, assess how permitted browse events and product identifiers enter the proposed workflow.",
+        "Test cart entry and purchase after enqueue, including a delayed state update.",
+        "Review generated education copy against actual product facts before activation."
+      ]
+    },
+    {
+      "slug": "klaviyo",
+      "paragraphs": [
+        "For Klaviyo, assess event freshness, identity and selected-variant context in the account.",
+        "Test missing product data and an unavailable option before enabling dynamic content.",
+        "Check how browse and cart reports label shared order claims."
+      ]
+    },
+    {
+      "slug": "yotpo-email-sms",
+      "paragraphs": [
+        "This historical Yotpo Email & SMS identifier is retained for compatibility; it is not an active-channel recommendation.",
+        "A separate review-content source needs evidence of current availability, rights and product matching.",
+        "Test missing-review fallback and attribution rather than assuming a legacy email integration."
+      ]
+    },
+    {
+      "slug": "drip",
+      "paragraphs": [
+        "For Drip, evaluate the required branch inputs and cancellation behavior in a proposed workflow.",
+        "Replay a duplicate view, cart entry and purchase to inspect state transitions.",
+        "Document the operator responsible for event failures and conflicting offers."
+      ]
+    }
+  ]
 };

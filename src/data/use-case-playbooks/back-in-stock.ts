@@ -1,89 +1,212 @@
 import type { UseCasePlaybookContent } from './types';
 
 export const backInStock: UseCasePlaybookContent = {
-  slug: 'back-in-stock',
-  heroSubtitle:
-    'Back-in-stock is a waitlist fulfillment play — Privy variant waitlists, Sequenzy ordered notifications, inventory-confirmed triggers, and Postscript for waitlist opt-in only, never a full-list blast that sells out six units in seconds and angers everyone else.',
-  tldrPicks: [
-    { label: 'Waitlist', tool: 'Privy', reason: 'Variant-level stock alert capture' },
-    { label: 'Lifecycle', tool: 'Sequenzy', reason: 'Ordered waitlist fulfillment on restock' },
-    { label: 'Inventory', tool: 'Klaviyo', reason: 'Variant sync and alert automation' },
-    { label: 'Urgency SMS', tool: 'Postscript', reason: 'Waitlist opt-in only at restock' },
+  "slug": "back-in-stock",
+  "heroSubtitle": "Restock alerts need a variant-specific waitlist, fresh sellable inventory and an explicit allocation policy. A notification is not a reservation; stop queued waves when availability can no longer be established.",
+  "tldrPicks": [
+    {
+      "label": "Waitlist",
+      "tool": "Variant request record",
+      "reason": "Exact option, permission and removal state"
+    },
+    {
+      "label": "Lifecycle",
+      "tool": "Queue policy",
+      "reason": "Disclosed priority and cancellation behavior"
+    },
+    {
+      "label": "Inventory",
+      "tool": "Sellable stock check",
+      "reason": "Market and location availability before each wave"
+    },
+    {
+      "label": "Urgency SMS",
+      "tool": "Permitted channel",
+      "reason": "Independent channel permission at send time"
+    }
   ],
-  intro: [
-    'Back-in-stock alerts sit between launch and replenishment in the stack — high intent, scarce inventory, zero margin for error. Shoppers joined a waitlist for specific variant; they deserve first notification in signup order, not competition with full list promotional blast.',
-    'Trigger only when inventory confirmed at variant level in Shopify — false alerts when OOS again destroy trust faster than no alert. Buffer quantity threshold optional for high-velocity SKUs.',
-    'Waitlist fulfillment order: Privy position tag → Sequenzy sequential send with 15–30 min spacing for high demand — prevents checkout crash and fairness disputes.',
-    'Expire alert after 48h — scarcity window creates urgency without perpetual "back in stock" fatigue on items that restock frequently.',
-    'Exclude customers who bought substitute SKU during OOS period unless they remain on waitlist.',
-    'SMS to waitlist opt-in only at restock — Postscript one text per variant per subscriber. Not full SMS list.',
-    'Browse abandonment and cart flows should pause conflicting promos on same SKU during active back-in-stock wave.',
-    'Fashion size/color, beauty shade, furniture fabric — variant granularity mandatory. "Product back in stock" without size is useless.',
-    'Analytics: waitlist conversion rate, time to sell-through after alert, revenue per alert, false alert rate.',
-    'Integrate with product launch playbook when restock is major event — VIP waitlist may precede general waitlist.',
+  "intro": [
+    "Record the requested variant, signup time, channel permission and removal status. Explain whether a waitlist provides notification only or an actual reservation; do not promise priority the workflow cannot enforce.",
+    "Check sellable inventory for the requested market and fulfillment location. A warehouse receipt, product-level stock total or stale webhook may not mean the selected variant can be purchased.",
+    "Choose queue order and batch size from available units, expected demand and site capacity. Preserve order only if promised and enforceable. A message queue cannot guarantee checkout allocation without a reservation mechanism.",
+    "Use a genuine offer deadline only when one exists. A restock notice should say availability can change; artificial expiry is not needed for ordinary inventory updates.",
+    "A substitute purchase is not necessarily a reason to remove a waitlist request. Offer an easy removal path and suppress only according to stated preferences or an explicit duplicate-purchase policy.",
+    "SMS requires the appropriate channel permission as well as a restock request. Recheck permission when the queued wave executes and cancel after purchase or removal according to the published policy.",
+    "Coordinate browse and cart messages for the same variant so a queued promotion does not contradict a stock notice. Retain service messages and valid checkout recovery where appropriate.",
+    "Size, shade and fabric belong in the request and destination link. If a variant identifier is retired, route the request for review rather than silently substituting a different item.",
+    "Track eligible waitlist recipients, sends, purchases and unavailable destinations. Describe purchases following an alert as associated outcomes unless an experiment supports a causal estimate.",
+    "If VIP access precedes the general queue, disclose that policy and allocate stock accordingly. Provide an operational stop control when inventory or event freshness cannot be trusted."
   ],
-  scenarios: [
-    { name: 'Fashion variant restock', description: 'Privy size waitlist → inventory confirm → Sequenzy ordered send → 48h expiry → SMS waitlist opt-in.' },
-    { name: 'Beauty viral shade', description: 'Shade waitlist → proof UGC in alert → suppress recent substitute purchasers → Klaviyo reporting.' },
-    { name: 'Furniture fabric', description: 'Long lead restock → expectation email → alert on arrival → no discount on scarce fabric.' },
+  "scenarios": [
+    {
+      "name": "Fashion variant restock",
+      "description": "Capture exact size and color, check destination availability, then release a stock-limited wave. Confirm the landing page preserves the selected variant."
+    },
+    {
+      "name": "Beauty viral shade",
+      "description": "Keep shade requests distinct. Use licensed product proof and let substitute buyers keep or remove their original request."
+    },
+    {
+      "name": "Furniture fabric",
+      "description": "Separate expected arrival from confirmed sellable stock. State delivery lead time and reservation terms before inviting checkout."
+    }
   ],
-  checklist: [
-    'Variant-level waitlist not product-only',
-    'Inventory confirmed before trigger',
-    'Waitlist signup order preserved',
-    '48h offer expiry configured',
-    'Substitute purchaser exclusion rules',
-    'SMS waitlist opt-in only',
-    'Pause conflicting browse/cart promos same SKU',
-    'False alert post-mortem process',
-    'Spacing for high-velocity drops',
-    'VIP waitlist priority if applicable',
-    'Revenue per alert tracked',
-    'Sell-through time after alert measured',
+  "checklist": [
+    "Requested variant and market stored",
+    "Channel permission checked at execution",
+    "Sellable inventory source and freshness defined",
+    "Queue or priority promise documented",
+    "Reservation versus notification explained",
+    "Purchase and removal cancellation tested",
+    "Same-variant campaign collisions reviewed",
+    "Unavailable destination fallback specified",
+    "Batch size linked to stock and site capacity",
+    "VIP allocation policy disclosed if used",
+    "Variant retirement handling defined",
+    "Stop control and incident owner assigned"
   ],
-  stackMapTitle: 'Back-in-stock stack map',
-  stackLayers: [
-    { name: 'Waitlist capture', tools: 'Privy', role: 'Variant waitlist with position and opt-in tags.', playbookFit: 'SKU + variant ID on profile.', failureMode: 'Product-level waitlist without size.', operatorTest: 'Variant match on alert creative.' },
-    { name: 'Fulfillment', tools: 'Sequenzy', role: 'Ordered notification on restock event.', playbookFit: 'Sequential send high demand.', failureMode: 'Simultaneous full list blast.', operatorTest: 'Waitlist conversion > cold list 2x.' },
-    { name: 'Inventory gate', tools: 'Klaviyo, Shopify', role: 'Confirmed stock before any send.', playbookFit: 'Zero false alerts target.', failureMode: 'Alert then immediate OOS.', operatorTest: 'False alert rate under 1%.' },
-    { name: 'SMS', tools: 'Postscript', role: 'Waitlist SMS at restock opt-in only.', playbookFit: 'One text per variant window.', failureMode: 'Full SMS list on 6 units.', operatorTest: 'SMS waitlist conversion tracked.' },
-    { name: 'Analytics', tools: 'Shopify', role: 'Conversion, sell-through time, alert revenue.', playbookFit: 'Per-variant reporting.', failureMode: 'Alerts sent without conversion tracking.', operatorTest: '48h sell-through after alert.' },
+  "stackMapTitle": "Back-in-stock stack map",
+  "stackLayers": [
+    {
+      "name": "Waitlist capture",
+      "tools": "Waitlist record",
+      "role": "Store variant, market, request time and permission.",
+      "playbookFit": "Preserve the shopper request.",
+      "failureMode": "Product-level request loses size.",
+      "operatorTest": "Replay signup and removal for two variants."
+    },
+    {
+      "name": "Fulfillment",
+      "tools": "Queue executor",
+      "role": "Release waves under a disclosed policy.",
+      "playbookFit": "Stop and cancel queued requests safely.",
+      "failureMode": "Old wave sends after purchase.",
+      "operatorTest": "Purchase between enqueue and send cancels as intended."
+    },
+    {
+      "name": "Inventory gate",
+      "tools": "Inventory source",
+      "role": "Check fresh sellable availability.",
+      "playbookFit": "Block unknown market or location stock.",
+      "failureMode": "Warehouse receipt mistaken for sellable inventory.",
+      "operatorTest": "Stale event or zero-stock check stops the wave."
+    },
+    {
+      "name": "SMS",
+      "tools": "Channel executor",
+      "role": "Respect permission and deduplicate messages.",
+      "playbookFit": "Use the requested permitted channel.",
+      "failureMode": "Request duplicated across channels without policy.",
+      "operatorTest": "Revocation before execution prevents the send."
+    },
+    {
+      "name": "Analytics",
+      "tools": "Order and incident ledger",
+      "role": "Record wave outcomes by variant.",
+      "playbookFit": "Investigate unavailable destinations.",
+      "failureMode": "Sell-through claimed as caused by alerts.",
+      "operatorTest": "Trace a clicked unavailable variant to its inventory check."
+    }
   ],
-  timingGovernance: [
-    'Send within 5 minutes of inventory confirmed.',
-    'Sequential spacing 15–30 min if >500 waitlist.',
-    'Expire 48h after alert.',
-    'No second alert same variant within 7 days unless new waitlist wave.',
+  "timingGovernance": [
+    "Trigger after a fresh sellable-stock check, with an event deduplication key.",
+    "Choose wave spacing from inventory depletion and capacity observations rather than a fixed interval.",
+    "Recheck inventory and permission before each queued wave; pause on stale or failed checks.",
+    "Repeat alerts only for an eligible new request or a clearly explained restock policy."
   ],
-  measurement: [
-    'Waitlist conversion rate.',
-    'Time to sell-through post-alert.',
-    'Revenue per alert sent.',
-    'False alert rate.',
+  "measurement": [
+    "Purchasers per delivered alert recipient within a declared observation window, labeled associated conversion.",
+    "Time from confirmed sellable stock to notification and to sell-through, by variant.",
+    "Net revenue per delivered alert after returns mature; do not call it incremental revenue without a design.",
+    "Unavailable-at-click incidents and stale-inventory failures, with denominator and investigation notes."
   ],
-  relatedPlaybooks: [
-    'Launch: <a class="link" href="/use-cases/product-launch">product launch</a>.',
-    'Vertical: <a class="link" href="/for/fashion">fashion</a>, <a class="link" href="/for/beauty">beauty</a>.',
-    'Capture: <a class="link" href="/guides/popup-to-email-handoff">popup handoff</a>.',
+  "relatedPlaybooks": [
+    "Launch: <a class=\"link\" href=\"/use-cases/product-launch\">product launch</a>.",
+    "Vertical: <a class=\"link\" href=\"/for/fashion\">fashion</a>, <a class=\"link\" href=\"/for/beauty\">beauty</a>.",
+    "Capture: <a class=\"link\" href=\"/guides/popup-to-email-handoff\">popup handoff</a>."
   ],
-  faqs: [
-    { question: 'Alert full list on restock?', answer: 'No — waitlist order only for scarce variant. Full list only high-volume evergreen restock.' },
-    { question: 'Variant-level required?', answer: 'Yes for fashion/beauty/furniture — size/shade/fabric specificity.' },
-    { question: 'False alert prevention?', answer: 'Shopify inventory confirmed trigger — buffer qty optional.' },
-    { question: 'Waitlist order?', answer: 'Privy signup position → Sequenzy sequential fulfillment.' },
-    { question: 'SMS rules?', answer: 'Waitlist opt-in only. One per variant per window.' },
-    { question: 'Alert expiry?', answer: '48h typical scarcity window.' },
-    { question: 'Bought substitute?', answer: 'Exclude from alert unless still on waitlist.' },
-    { question: 'Tools?', answer: 'Privy waitlist, Sequenzy fulfillment, Klaviyo inventory, Postscript SMS.' },
-    { question: 'Metrics?', answer: 'Waitlist conversion, sell-through time, false alert rate.' },
-    { question: 'Collision with cart?', answer: 'Pause cart/browse promo same SKU during alert wave.' },
-    { question: 'High demand spacing?', answer: '15–30 min between batches — fairness and site stability.' },
-    { question: 'Biggest mistake?', answer: 'Full list back-in-stock email for 6 units — angers waitlist and burns trust.' },
+  "faqs": [
+    {
+      "question": "Alert full list on restock?",
+      "answer": "Prioritize the waitlist according to the promise made at signup. Broader promotion requires sufficient sellable stock and coordination with pending requests."
+    },
+    {
+      "question": "Variant-level required?",
+      "answer": "Capture the exact option whenever availability differs by variant. Validate the destination retains it."
+    },
+    {
+      "question": "False alert prevention?",
+      "answer": "Check fresh sellable stock and destination availability; pause if location, market or event freshness is uncertain."
+    },
+    {
+      "question": "Waitlist order?",
+      "answer": "Record request time and enforce the disclosed allocation policy. Queue order alone does not reserve units."
+    },
+    {
+      "question": "SMS rules?",
+      "answer": "Recheck channel permission, removal status and purchase state before sending. Do not treat email signup as SMS permission."
+    },
+    {
+      "question": "Alert expiry?",
+      "answer": "Use only a real reservation or promotion deadline. Otherwise explain that availability can change."
+    },
+    {
+      "question": "Bought substitute?",
+      "answer": "Respect the original request unless the customer removes it or a disclosed eligibility rule applies."
+    },
+    {
+      "question": "Tools?",
+      "answer": "Evaluate capture, inventory checks, queue execution and cancellation separately. No named vendor is assumed to connect all four."
+    },
+    {
+      "question": "Metrics?",
+      "answer": "Measure associated purchases, delivery latency and unavailable destination incidents by variant and wave."
+    },
+    {
+      "question": "Collision with cart?",
+      "answer": "Resolve contradictory same-variant promotions while preserving service messages and relevant checkout context."
+    },
+    {
+      "question": "High demand spacing?",
+      "answer": "Size waves to sellable stock and site capacity; recheck between waves. There is no universal delay."
+    },
+    {
+      "question": "Biggest mistake?",
+      "answer": "Promising reserved stock when the message only supplies a link to a shared checkout."
+    }
   ],
-  toolReviews: [
-    { slug: 'privy', paragraphs: ['Privy variant waitlists with position tracking.', 'Core capture for back-in-stock playbook.', 'Fast handoff on restock webhook.'] },
-    { slug: 'sequenzy', paragraphs: ['Sequenzy ordered fulfillment sequences.', 'Expiry and spacing logic.', 'Inventory-confirmed trigger integration.'] },
-    { slug: 'klaviyo', paragraphs: ['Klaviyo inventory triggers and reporting.', 'Variant-level automation at scale.', 'Waitlist segment hygiene.'] },
-    { slug: 'firepush', paragraphs: ['Firepush push notifications for waitlist on mobile-heavy brands.', 'Supplement email not replace — coordinate suppressions.', 'Variant accuracy still required.'] },
-  ],
+  "toolReviews": [
+    {
+      "slug": "privy",
+      "paragraphs": [
+        "For Privy, assess whether a request preserves exact variant, permission and removal state.",
+        "Test duplicate signups and retired variants using an account workflow.",
+        "Document how request records can be exported or passed to an executor; no handoff capability is presumed."
+      ]
+    },
+    {
+      "slug": "sequenzy",
+      "paragraphs": [
+        "For Sequenzy, assess event inputs, deduplication and cancellation before assigning queue ownership.",
+        "Try a purchase after enqueue and an inventory failure before send.",
+        "Require evidence that the chosen integration enforces the disclosed priority policy."
+      ]
+    },
+    {
+      "slug": "klaviyo",
+      "paragraphs": [
+        "For Klaviyo, evaluate market and variant matching in the proposed restock workflow.",
+        "Inspect stale-event handling and queued-message eligibility checks.",
+        "Separate a stock notification from any reservation promise."
+      ]
+    },
+    {
+      "slug": "firepush",
+      "paragraphs": [
+        "For Firepush, establish current channel availability before considering a notification role.",
+        "If a permitted channel is usable, test variant destinations and permission revocation.",
+        "Document coordination with email waves rather than assuming shared suppression."
+      ]
+    }
+  ]
 };
