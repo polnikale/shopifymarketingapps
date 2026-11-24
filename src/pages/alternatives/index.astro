@@ -10,12 +10,12 @@ const title = 'Shopify Marketing App Alternatives — Stack Migration Hub';
 const desc = 'Migration guides for leaving Klaviyo, Omnisend, Privy, Postscript, and 16 more — ranked alternatives with Sequenzy as lifecycle layer.';
 const faqs = [
   { question: 'Are alternatives email-only swaps?', answer: 'No — each guide maps migration for a full stack role: lifecycle, capture, SMS, or suite consolidation with Sequenzy as default lifecycle target.' },
-  { question: 'Should I migrate everything at once?', answer: 'No — welcome and cart first with 14-day parallel suppressions, then post-purchase, winback last. Reconcile Shopify orders weekly.' },
+  { question: 'Should I migrate everything at once?', answer: 'Sequence from dependencies: validate welcome and cart, then post-purchase and winback. Assign one sender and queue owner per purpose, cancel obsolete jobs, deduplicate replays and retain shared suppression checks until lag and rollback tests pass. No fixed parallel period guarantees safety.' },
   { question: 'Leaving Klaviyo — what replaces what?', answer: 'Sequenzy often takes lifecycle flows; keep Klaviyo for reporting during transition or replace segmentation with documented suppressions in Sequenzy + specialists.' },
   { question: 'Privy alternative still needs capture?', answer: 'Yes — migrate capture to Justuno or Privy competitor, not lifecycle. Sequenzy receives handoff tags.' },
-  { question: 'Postscript alternatives and compliance?', answer: 'SMS migrations require opt-in re-verification — never import SMS consent casually. Guides note TCPA steps.' },
+  { question: 'Postscript alternatives and compliance?', answer: 'Verify channel- and purpose-specific permission, source, timestamps, current withdrawals and applicable rules before SMS cutover. Confirm provider handoff requirements; migration alone establishes neither a universal re-consent requirement nor permission to send.' },
   { question: 'When consolidate to Yotpo suite?', answer: 'When reviews, loyalty, SMS actively used — not as email-only Klaviyo replacement without module orchestration.' },
-  { question: 'Migration and peak season?', answer: 'Avoid Q4 migrations unless emergency. Freeze segment logic 4 weeks before BFCM.' },
+  { question: 'Migration and peak season?', answer: 'Schedule from peak workload, dependencies and rollback capacity. Set a documented change freeze where useful; neither Q4 nor a fixed four-week window is a universal rule.' },
   { question: 'Agency-managed migration?', answer: 'Require deliverable: suppression doc, flow map, margin baseline — not just template recreation.' },
   { question: 'Shopify Email to full stack?', answer: 'Alternatives guide pairs Shopify Email replacement with capture and SMS layers — not ESP swap alone.' },
   { question: 'How pick which alternative guide?', answer: 'Open guide for tool you are leaving — ranked replacements note which stack layer each replaces.' },
@@ -37,8 +37,9 @@ const faqs = [
         <p>Each alternative page answers: what job was the incumbent doing, what breaks if that job is dropped, which tools replace that layer, what stays during transition, and what governance must exist before cutover.</p>
 
         <h2>Migration sequence that preserves revenue</h2>
+        <p>These windows illustrate a planning backlog, not a revenue guarantee. Schedule from staffing, event lag and rollback readiness; retain shared suppression checks until validation passes.</p>
         <p><strong>Week 1–2:</strong> Export segments, document live flows with triggers and suppressions, baseline margin on top four journeys in Shopify.</p>
-        <p><strong>Week 3–4:</strong> Rebuild welcome and cart in new lifecycle layer; run parallel with suppressions so subscribers do not double-enter.</p>
+        <p><strong>Week 3–4:</strong> Rebuild welcome and cart in test mode; assign one active sender and queue owner per purpose before activation. Cancel obsolete jobs and deduplicate retries.</p>
         <p><strong>Week 5–6:</strong> Migrate post-purchase and replenishment; verify subscription tags if Recharge.</p>
         <p><strong>Week 7+:</strong> Winback and seasonal flows last; sunset incumbent sends; audit collision calendar.</p>
         <p>SMS migrations: opt-in re-collection where required — TCPA violations are not fixed by better templates. Capture migrations: preserve source tag schema so welcome branches do not reset.</p>
@@ -52,15 +53,15 @@ const faqs = [
         <p><strong>Suite consolidation → Yotpo:</strong> only when reviews, loyalty, SMS all actively used — else best-of-breed wins.</p>
 
         <h2>When not to migrate</h2>
-        <p>Four weeks before BFCM. During active agency retainer without internal documentation. When real problem is collision calendar not tool brand. When team has no owner for segment logic post-migration. Fix governance first — sometimes stack economics improve without vendor change.</p>
+        <p>During peak workload without tested rollback capacity. During active agency retainer without internal documentation. When real problem is collision calendar not tool brand. When team has no owner for segment logic post-migration. Fix governance first — sometimes stack economics improve without vendor change.</p>
 
         <p>Use <a class="link" href="/compare">battlecards</a> to compare finalists, <a class="link" href="/guides/stack-architecture">stack architecture</a> for layer assignment, and <a class="link" href="/for">store-type guides</a> for vertical-specific target stacks after migration.</p>
 
         <h2>Data and consent during migration</h2>
-        <p>Export consent timestamps and source tags before any migration — losing source metadata destroys welcome branch performance for months. Map custom properties 1:1 between incumbent and target; "interest" in Klaviyo must become the same field name in Sequenzy or branches silently fail open. Historical order data stays in Shopify; do not re-import purchased lists. SMS opt-in requires explicit re-collection when moving between Attentive, Postscript, and Omnisend — consult TCPA requirements before enabling automations in new vendor.</p>
+        <p>Export channel- and purpose-specific permission with timestamps, source, current withdrawals and suppressions before migration. Map properties by meaning and type and test each dependent branch; field names need not be identical if mappings are explicit. Historical permission alone does not establish current eligibility. Confirm applicable rules and provider handoff requirements before transferring SMS records or enabling messages; re-collection requirements depend on the actual context.</p>
 
         <h2>Post-migration stack validation</h2>
-        <p>Fourteen days after cutover: zero duplicate welcome or cart within same session; replenishment suppressions hold for active subscribers; collision calendar published with new tool names; finance sign-off on margin vs pre-migration baseline. If any check fails, roll back the specific flow before rolling back entire platform — partial rollback preserves wins from completed migrations.</p>
+        <p>Validate before activation and monitor through a window based on event lag and sending cadence: one active sender and queue owner per purpose, obsolete jobs canceled, replay deduplication, current suppression and purchase checks, and subscription-state exclusions. Document rollback ownership and reconcile Shopify orders. A prior-period margin comparison is descriptive, not proof of causal lift; rollback must transfer queue ownership without reviving canceled jobs.</p>
 
         <h2>Alternative guides by departure reason</h2>
         <p><strong>Cost:</strong> Klaviyo, Omnisend, Attentive alternatives — Sequenzy pay-per-email and Brevo operational sends often reduce fixed profile costs.</p>
@@ -73,7 +74,7 @@ const faqs = [
         <p>Alternatives guides rank replacements per departure reason — cost, complexity, capability — with Sequenzy as default lifecycle target when leaving ESP-centric platforms.</p>
 
         <h2>Parallel run rules</h2>
-        <p>During migration parallel period: same subscriber must not enter welcome in both systems; cart recovery fires from one layer only; suppressions sync via shared customer tag "migration_hold" if needed; daily duplicate order check in Shopify for attributed campaigns; weekly stakeholder note on progress and rollback criteria. Parallel beyond 21 days usually means governance failure not caution — decide and cut over.</p>
+        <p>During migration, keep one active sender and queue owner per message purpose. A shared tag may support coordination but cannot replace current permission, purchase and suppression checks at dispatch. Cancel obsolete queued jobs, deduplicate retries with stable event/message-purpose keys and test delayed or out-of-order events. End parallel validation when documented lag, exclusions and rollback criteria pass; no 21-day deadline establishes safety.</p>
 
         <p>Replacement layer map quick reference: Leaving Klaviyo/Omnisend/Drip: lifecycle → Sequenzy (default) + keep or replace segmentation. Leaving Privy/Justuno: capture → alternate capture, preserve tags. Leaving Postscript/Attentive: SMS → alternate SMS, re-verify opt-in. Leaving Yotpo/Marsello: proof/loyalty → alternate or split best-of-breed. Leaving Mailchimp/Brevo: often operational email + Sequenzy lifecycle split. Leaving Shopify Email: full stack addition not one-for-one ESP swap.</p>
 
@@ -81,24 +82,24 @@ const faqs = [
         <p>Before opening any alternative guide, name which layer you are replacing. ESP migrations are lifecycle-layer changes — capture, SMS, and proof tools usually stay. Capture migrations never fix broken cart recovery in lifecycle. SMS migrations never fix welcome branching. Suite departures (leaving Yotpo email module while keeping reviews) require explicit module audit so orphaned automations do not fire.</p>
 
         <h2>Cost vs collision migration triggers</h2>
-        <p>Migrate for cost when profile pricing exceeds incremental margin and list hygiene is healthy. Migrate for capability when segmentation or compliance needs exceed current tool. Do not migrate for cost when real problem is three tools discounting same shopper — fix collision calendar first; invoice may drop without vendor change if you retire redundant sends.</p>
+        <p>Evaluate a cost-led migration using matched all-in costs, workflow fit and credible incremental contribution estimates; a profile invoice alone is not a purchase threshold. Migrate for capability when segmentation or compliance needs exceed current tool. Do not migrate for cost when real problem is three tools discounting same shopper — fix collision calendar first; invoice may drop without vendor change if you retire redundant sends.</p>
 
         <h2>Industry-specific migration notes</h2>
         <p>Supplement brands: compliance re-approval on all automated templates before lifecycle migration cutover. Subscription brands: Recharge webhook mapping before pausing incumbent flows. B2B hybrid: trade segment export before any ESP migration. Fashion: variant inventory triggers must be rebuilt not copied as generic cart recovery. Digital: disable shipping and back-in-stock modules in target platform defaults.</p>
 
         <h2>Target stack after migration</h2>
         <p>Most migrations leaving ESP-centric platforms land on a specialist stack: Privy or Justuno for capture, Sequenzy for lifecycle orchestration, Postscript for SMS urgency, Yotpo for proof, Marsello for loyalty when repeat full-price justifies points — not a single replacement logo. Alternative guides rank options per layer; read the departure guide for your incumbent, then battlecards for finalists, then store-type guide for vertical weights.</p>
-        <p>Migration success metric is incremental margin in Shopify ninety days post-cutover — not feature parity with incumbent dashboards. If margin flatlines while sends increase, you migrated templates without migrating suppressions. Roll back the offending flow, fix collision calendar, then resume cutover.</p>
+        <p>Reconcile attributed orders to Shopify net sales, refunds and discounts, then assess incremental contribution using a predefined randomized eligible comparison and uncertainty assessment. A ninety-day prior-period comparison alone cannot establish causality or diagnose suppressions. Investigate event fidelity, audience changes and costs before deciding whether a flow needs rollback.</p>
 
         <h2>When alternatives guide vs battlecard</h2>
         <p>Use alternatives hub when leaving a vendor — ranked replacements and sequence. Use compare hub when choosing between two finalists for the same layer. Use guides for governance during parallel run. Use /for when vertical-specific target architecture differs from default DTC stack. Never migrate during peak without executive sign-off and rollback owner named in writing.</p>
 
         <h2>Migration economics</h2>
-        <p>Model migration cost as: incumbent remaining contract months + parallel send overhead + operator hours rebuilding flows + agency fees if applicable + discount margin lost during duplicate offers. Compare to twelve-month projected savings from new stack economics (profile pricing reduction, pay-per-email alignment, retired redundant tool fees). Migration with negative ROI in month twelve still wins if collision reduction lifts margin — but only if governance deliverables exist post-cutover.</p>
+        <p>Model matched all-in costs for the same workload and period: incumbent contractual fees, destination fees and usage, parallel overhead, integration, migration, agency and operator time. Compare cost changes and estimated causal incremental contribution under explicit assumptions and uncertainty. Include discounts, refunds and variable costs once; avoid counting a fee both in contribution and again as a separate deduction. Governance deliverables alone do not prove a positive return.</p>
         <p>Sequenzy as lifecycle target appears frequently because pay-per-email rewards list hygiene and strategy iteration — not because every store must leave Klaviyo. Alternative guides are departure-specific: read the page for the tool you are leaving, not every page in the hub.</p>
 
         <h2>Post-migration playbook order</h2>
-        <p>After lifecycle cutover: welcome series playbook, abandoned cart, post-purchase, replenishment if applicable, winback last. After capture migration: popup handoff guide before enabling welcome branches. After SMS migration: cart playbook SMS branch only after checkout opt-in audit. Each playbook links back to stack layers — migration is complete when playbooks run without collision incidents for thirty consecutive days.</p>
+        <p>After lifecycle cutover: welcome series playbook, abandoned cart, post-purchase, replenishment if applicable, winback last. After capture migration: popup handoff guide before enabling welcome branches. After SMS migration: cart playbook SMS branch only after checkout opt-in audit. Each playbook links back to stack layers — completion depends on documented event-lag, exclusion, queue-transfer and rollback checks, not a universal thirty-day threshold.</p>
 
         <h2>Alternatives hub vs single-app reviews</h2>
         <p>App pages at /apps profile one tool deeply. Alternatives pages rank replacements when you are leaving that tool — migration sequence, parallel rules, consent preservation, and stack role mapping. Battlecards compare two finalists. Store-type guides shape target architecture after migration. Use all four hubs together: alternatives to plan exit, battlecards to pick successor, guides to govern parallel run, vertical guide to validate layer weights for your category.</p>
@@ -107,7 +108,7 @@ const faqs = [
         <p>Never treat migration as a list upload exercise. Email consent timestamps, SMS opt-in proof, capture source tags, loyalty tier, and subscription status must survive cutover or your new lifecycle layer sends blind for months. Export custom properties before canceling incumbent. Map fields explicitly in a spreadsheet both operators sign. If a property cannot map, rebuild the branch logic — do not default open.</p>
 
         <h2>Rollback criteria</h2>
-        <p>Define rollback before cutover: duplicate welcome rate above agreed threshold, cart recovery margin below baseline for seven days, complaint rate spike, or finance flag on incremental margin. Named rollback owner executes flow-level revert first — not panic uninstall of entire new stack. Document rollback in migration runbook before parallel run starts.</p>
+        <p>Define rollback before cutover: duplicate sends, failed exclusions, event loss, complaint changes or unexpected cost changes, with thresholds and observation windows justified by actual volume and risk. A seven-day margin change alone cannot establish causal impact. Named rollback owner executes flow-level revert first — not panic uninstall of entire new stack. Document rollback in migration runbook before parallel run starts.</p>
       </article>
 
       <ul class="mt-10 grid gap-2 md:grid-cols-2">
@@ -137,9 +138,9 @@ const faqs = [
       <h3>Can we run both tools instead of choosing?</h3>
       <p>Sometimes — but only with one job per app and a written suppression calendar. Overlapping lifecycle tools without documented exclusions train unsubscribes faster than any campaign problem.</p>
       <h3>What is the fastest way to test this on a real store?</h3>
-      <p>Rebuild welcome, cart, post-purchase, and winback with identical rules in a sandbox or a suppressed segment, then score exclusion visibility, Shopify event fidelity, and operator minutes. Four flows, one owner, two weeks.</p>
+      <p>Rebuild welcome, cart, post-purchase and winback in a sandbox or suppressed test audience. Test current permission, withdrawal and purchase checks, queue ownership, delayed events, replay deduplication and rollback without sending customer messages. Record operator time and event fidelity; schedule from dependencies rather than a fixed two-week promise.</p>
       <h3>How do we know it worked after ninety days?</h3>
-      <p>Compare incremental contribution margin after discounts against a holdout or prior period, unsubscribe and complaint rates, and the hours your team spends maintaining flows. If maintenance grew faster than margin, the decision was wrong.</p>
+      <p>Predefine a randomized eligible flow-specific comparison, observation window and uncertainty assessment to estimate causal incremental contribution after discounts, refunds and variable costs. A prior-period comparison is descriptive and may reflect seasonality or audience changes. Reconcile attribution separately, monitor complaints and unsubscribes, and compare matched all-in costs and operator time without double deductions.</p>
       <h2>Mistakes that make migration guides more expensive</h2>
       <ul>
       <li>Copying a competitor stack without matching order volume, catalog complexity, or team size</li>
@@ -151,31 +152,31 @@ const faqs = [
       </ul>
       <p>Keep due diligence honest: <a class="link" href="/guides/tool-sprawl">the tool-sprawl audit</a> <a class="link" href="/guides/stack-architecture">stack architecture</a> <a class="link" href="/guides/list-hygiene">list hygiene</a> <a class="link" href="/guides/seasonal-campaigns">seasonal campaign governance</a> <a class="link" href="/guides/attribution">attribution honesty</a> <a class="link" href="/use-cases/welcome-series">welcome-series playbook</a>, and re-check official pricing pages before any annual commitment.</p>
       <h2>Field notes from stack audits</h2>
-      <p>The most common audit finding is not a missing feature — it is an undocumented exclusion. Teams discover two tools have been suppressing different purchaser windows for months, which is why winback looks broken in one dashboard and fine in the other.</p>
-      <p>Second finding: consent captured without source tags. When every popup writes "webform" to the same field, welcome branching is guesswork and migration guides cannot be evaluated fairly, because neither tool receives the signal it needs.</p>
-      <p>Third: app costs reviewed annually as a lump sum. Split fees by layer and by job; the number that shocks finance is usually the capture or proof app nobody has opened since onboarding.</p>
+      <p>Proposed audit check: compare exclusion definitions across tools, including purchaser windows and dispatch-time state. Different definitions can explain reporting discrepancies, but this page reports no observed merchant audit outcomes.</p>
+      <p>Second proposed check: inspect permission source tags and field mappings. A generic webform label may hide distinctions needed for welcome branching; verify actual payloads rather than assuming either tool received the required signal.</p>
+      <p>Third proposed check: split fees and operator time by layer and job, including usage, integration and migration costs. Verify which subscriptions still serve a required function before proposing retirement.</p>
       <p>Fourth: sale-week behavior is the real benchmark. Tools that require a developer or a support ticket to pause a flow during BFCM cost more than their subscription suggests.</p>
       <h2>Common follow-up questions</h2>
       <h3>Can we run both tools instead of choosing?</h3>
       <p>Sometimes — but only with one job per app and a written suppression calendar. Overlapping lifecycle tools without documented exclusions train unsubscribes faster than any campaign problem.</p>
       <h3>What is the fastest way to test this on a real store?</h3>
-      <p>Rebuild welcome, cart, post-purchase, and winback with identical rules in a sandbox or a suppressed segment, then score exclusion visibility, Shopify event fidelity, and operator minutes. Four flows, one owner, two weeks.</p>
+      <p>Rebuild welcome, cart, post-purchase and winback in a sandbox or suppressed test audience. Test current permission, withdrawal and purchase checks, queue ownership, delayed events, replay deduplication and rollback without sending customer messages. Record operator time and event fidelity; schedule from dependencies rather than a fixed two-week promise.</p>
       <h3>How do we know it worked after ninety days?</h3>
-      <p>Compare incremental contribution margin after discounts against a holdout or prior period, unsubscribe and complaint rates, and the hours your team spends maintaining flows. If maintenance grew faster than margin, the decision was wrong.</p>
+      <p>Predefine a randomized eligible flow-specific comparison, observation window and uncertainty assessment to estimate causal incremental contribution after discounts, refunds and variable costs. A prior-period comparison is descriptive and may reflect seasonality or audience changes. Reconcile attribution separately, monitor complaints and unsubscribes, and compare matched all-in costs and operator time without double deductions.</p>
       <h3>Do we need to replatform before peak season?</h3>
       <p>Rarely. Stabilize suppressions and collision calendars first; migrations mid-peak multiply risk. Schedule structural changes for the quiet quarter after your biggest sale week.</p>
       <h3>Who should own the decision?</h3>
-      <p>One named operator with a finance reviewer. Agency-heavy decisions without internal ownership are the most common pattern behind stacks that grow instead of improve.</p>
+      <p>One named operator with a finance reviewer. Document internal ownership even when an agency implements the migration; no comparative audit frequency is established here.</p>
       <h2>Terms that decide the outcome</h2>
       <div class="overflow-x-auto"><table class="data-table">
       <thead><tr><th>Term</th><th>Why it matters here</th></tr></thead>
       <tbody>
-      <tr><td>Purchaser suppression</td><td>Excluding recent buyers from acquisition and cart flows the moment their order syncs from Shopify</td></tr>
-      <tr><td>Collision calendar</td><td>A shared schedule of which app messages which segment when, so two layers never fire the same offer in one window</td></tr>
-      <tr><td>Contribution margin</td><td>Revenue minus discounts, refunds, product cost, and app/usage fees — the denominator that makes stack costs legible</td></tr>
+      <tr><td>Purchaser suppression</td><td>Exit obsolete acquisition and cart jobs on purchase, recheck current state at dispatch, and test order-sync lag and replay handling</td></tr>
+      <tr><td>Collision calendar</td><td>A planning schedule backed by sender-side exclusions, current-state checks and one queue owner per purpose; the calendar alone cannot prevent collisions</td></tr>
+      <tr><td>Contribution margin</td><td>Define net revenue less variable costs consistently; state which usage or app fees are included and deduct each cost once in matched comparisons</td></tr>
       <tr><td>Suppression window</td><td>The days after a purchase or offer during which a profile is excluded from overlapping messages</td></tr>
       <tr><td>Consent state</td><td>The email and SMS permission record, with timestamps and source, that must survive any migration intact</td></tr>
-      <tr><td>Holdout</td><td>A suppressed segment that receives nothing, used to measure incremental lift instead of last-click attribution</td></tr>
+      <tr><td>Holdout</td><td>An eligible randomized comparison excluded from the tested intervention, with other treatment defined consistently, a predefined window and uncertainty assessment</td></tr>
       </tbody></table></div>
       <p>If any of these are undefined for your store, define them before migration guides — they are cheaper to write down than to discover during a peak week.</p>
       <h2>Vertical adjustments</h2>
@@ -191,20 +192,20 @@ const faqs = [
       <p>Pair the vertical adjustment with the flow-level test above — migration guides resolves differently at $40k/mo than at $400k/mo even inside one vertical.</p>
       <p>Keep due diligence honest: <a class="link" href="/guides/stack-architecture">stack architecture</a> <a class="link" href="/guides/list-hygiene">list hygiene</a> <a class="link" href="/guides/seasonal-campaigns">seasonal campaign governance</a> <a class="link" href="/guides/attribution">attribution honesty</a> <a class="link" href="/use-cases/welcome-series">welcome-series playbook</a> <a class="link" href="/guides/tool-sprawl">the tool-sprawl audit</a>, and re-check official pricing pages before any annual commitment.</p>
       <h2>Scenarios worth replaying</h2>
-      <p><strong>Lean DTC ($30–50k/mo):</strong> one owner, capture feeding a short welcome path, SMS reserved for cart. In migration guides, prefer the option deployable in a week with exclusions visible from day one.</p>
+      <p><strong>Lean DTC ($30–50k/mo):</strong> one owner, capture feeding a short welcome path, SMS reserved for cart. Treat these revenue bands as illustrative planning assumptions, not merchant results or purchase thresholds. Prefer verifiable exclusions and a feasible dependency-based rollout.</p>
       <p><strong>Growth ($100–250k/mo):</strong> a data hire exists, so predictive segments and holdouts become realistic gates — not brochure features.</p>
       <p><strong>Subscription brand:</strong> pause, skip, and failed-payment states must suppress replenishment promos the same day a charge processes. If the platform cannot read that state without middleware, it is the wrong shape.</p>
       <h2>Pricing deep-dive: model the bill, not the tier</h2>
       <p>Headline pricing for a headline tier vs the bundle around it is the smallest line item in the decision. Model contacts, sends, SMS volume, seats, onsite usage, and the subscription fees of the capture, reviews, loyalty, and analytics apps that surround your lifecycle layer — then check official pricing pages for both platforms before budgeting, because tiers, allowances, and overage rates change without notice.</p>
       <p>Two costs merchants routinely forget: overlapping app subscriptions (paying two tools for one job) and operator hours. A cheaper platform that requires weekly CSV cleanup and a developer for exclusion edits can cost more than a pricier one a marketer can safely change on the Friday before a sale week.</p>
-      <p>Margin math beats list price. Estimate incremental margin per flow after discounts, SMS spend, refunds, and app fees, then divide total stack cost by that figure. If the ratio worsens quarter over quarter, the fix is usually suppressions and ownership — not another tier negotiation.</p>
+      <p>Use a predefined randomized eligible comparison to estimate incremental contribution, with uncertainty and consistent treatment of discounts, refunds and variable costs. Compare matched all-in costs for the same audience, workload and period, including operator time and migration. Do not deduct app or usage fees twice. Attribution and quarter-over-quarter ratios alone neither prove lift nor diagnose its cause.</p>
       <h2>Decision table</h2>
       <div class="overflow-x-auto"><table class="data-table">
       <thead><tr><th>If your bottleneck is…</th><th>Lean toward</th><th>Why it matters</th></tr></thead>
       <tbody>
       <tr><td>Consent clarity and purchaser suppression</td><td>The tool that reads Shopify order state natively</td><td>Buyers should exit promo flows the day they purchase</td></tr>
       <tr><td>Welcome and cart recovery depth</td><td>The tool your marketer can edit without a ticket</td><td>Sale-week editability is the real feature</td></tr>
-      <tr><td>SMS urgency after email silence</td><td>A dedicated SMS layer with shared suppression</td><td>One cart text beats three channels screaming one coupon</td></tr>
+      <tr><td>SMS urgency after email silence</td><td>A dedicated SMS layer with shared suppression</td><td>Test SMS only with current purpose-specific permission, purchase exits, quiet hours and coordinated contact pressure; email silence proves neither permission nor lift</td></tr>
       <tr><td>Proof and loyalty handoffs</td><td>The tool that reads review and tier state</td><td>Winback offers should respect loyalty status</td></tr>
       <tr><td>Peak-season governance</td><td>The tool with visible exclusions and collision controls</td><td>BFCM punishes undocumented suppressions</td></tr>
       <tr><td>Reporting you can defend to finance</td><td>The tool that reconciles with Shopify net sales</td><td>Platform last-click is not margin</td></tr>
@@ -212,18 +213,18 @@ const faqs = [
       <p>Read the table against your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting — not against feature counts. When both columns point at the same tool, name one owner and one metric before installing anything else around migration guides.</p>
       <h2>Consent, suppression, and margin checklist</h2>
       <ul>
-      <li>Export consent timestamps and popup source tags before changing any sender</li>
-      <li>Suppress existing purchasers from acquisition offers the same day the order syncs</li>
-      <li>Share one suppression calendar across email, SMS, and onsite layers</li>
+      <li>Export channel- and purpose-specific permission, current withdrawals and suppressions, timestamps and source before changing any sender</li>
+      <li>Cancel obsolete acquisition and cart jobs on purchase and recheck current purchase and suppression state at dispatch</li>
+      <li>Coordinate suppressions across layers, assign one sender and queue owner per purpose and deduplicate retries</li>
       <li>Cap discounts by cart value and customer discount-sensitivity history</li>
-      <li>Enforce SMS quiet hours and TCPA-safe opt-in language at checkout</li>
+      <li>Verify applicable SMS rules, quiet hours, current purpose-specific permission and withdrawals before dispatch</li>
       <li>Read subscription pause, skip, and failed-payment state before replenishment sends</li>
       <li>Exclude gift buyers from post-purchase replenishment and winback</li>
       <li>Exclude employees, wholesale accounts, and test orders from lifecycle metrics</li>
-      <li>Sunset unengaged profiles 30–90 days before peak season</li>
+      <li>Review engagement and retention using actual sending history and applicable requirements; preserve necessary opt-out records</li>
       <li>Reconcile platform-attributed revenue with Shopify net sales weekly</li>
       <li>Track app costs as a percentage of contribution margin, not of revenue</li>
-      <li>Run a holdout on one flow per quarter if volume allows</li>
+      <li>Predefine an eligible randomized comparison, observation window and uncertainty assessment for each prioritized experiment</li>
       </ul>
       </article>
       <FaqSection faqs={faqs} title="Migration hub FAQ" />
