@@ -17,11 +17,11 @@ const tools = [
 const faqs = [
   { question: 'Why move away from Shopify Email?', answer: 'Stores usually need deeper behavior-based automation, SMS, transactional separation, richer reporting, or more advanced segmentation. If the need is only occasional campaigns, Shopify Email may still be the simplest fit.' },
   { question: 'Is Shopify Email free?', answer: 'Shopify Email availability and allowances depend on current Shopify plans and policies. Verify the official Shopify pricing and product information before comparing total cost.' },
-  { question: 'What should I migrate?', answer: 'Export consent, customer and product segments, campaign templates, automation logic, suppression rules, coupon behavior, and reporting definitions. Rebuild one real journey before moving everything.' },
-  { question: 'Can Shopify Email and your current lifecycle layer run together in one Shopify stack?', answer: 'Only with one job per app and a written suppression calendar shared across email, SMS, and onsite. Without documented exclusions, the same shopper receives two offers in one afternoon and unsubscribes follow.' },
-  { question: 'Which tool is safer for consent and purchaser suppression?', answer: 'The one that reads Shopify order and consent state natively and shows exclusions to a marketer. Test with a real order: the buyer should exit acquisition and cart flows the same day the purchase syncs.' },
+  { question: 'What should I migrate?', answer: 'Export consent, customer and product segments, campaign templates, automation logic, suppression rules, coupon behavior, and reporting definitions. Rebuild one journey with customer sends disabled before moving everything; preserve permission evidence and current suppressions, reconcile old queues and assign one sender owner.' },
+  { question: 'Can Shopify Email and your current lifecycle layer run together in one Shopify stack?', answer: 'Use explicit job and sender ownership, current purpose/channel permission and suppression checks at dispatch, and purchase exits. A calendar supports planning but cannot enforce exclusions. Pause overlapping triggers, reconcile queued jobs and deduplicate replayed events before enabling replacements.' },
+  { question: 'Which tool is safer for consent and purchaser suppression?', answer: 'Evaluate supported event mappings and measured propagation delays with customer sends disabled. Test current channel permission, withdrawals, delayed purchases and queued-job cancellation. Native integration alone does not prove safety; purchasers must exit incompatible acquisition and cart offers before dispatch.' },
   { question: 'Which is better for a small team without a data hire?', answer: 'Whichever reaches welcome, cart, post-purchase, and winback with fewer operator hours. Deployment speed and sale-week editability matter more than feature depth until someone owns data hygiene full time.' },
-  { question: 'How should we decide before peak season?', answer: 'Run the four-flow test with identical rules, reconcile results against Shopify net margin — not platform last-click — and never migrate the week before your biggest sale week.' },
+  { question: 'How should we decide before peak season?', answer: 'Test equivalent eligible rules with customer sends disabled; validate purchase exits, suppressions, sender ownership, queues and rollback. Choose timing from readiness and monitoring capacity. Reconcile net sales and matched all-in costs; use a suitable randomized holdout with uncertainty to estimate causal incrementality.' },
 ];
 
 ---
@@ -55,6 +55,7 @@ const faqs = [
   </section>
     <section class="prose-shopify mt-14 max-w-4xl">
       <h2>When Shopify Email stops being enough</h2>
+  <p>This comparison is a planning framework. Current Shopify product naming, allowances, native automation coverage and each vendor capability or price remain unverified publication holds; confirm the specific unsupported workflow before assuming a migration is needed. Tests below are proposals, not observed merchant results.</p>
   <p>Native simplicity is valuable when the team sends campaigns to broad audiences and keeps automation modest. It becomes limiting when a message depends on product interest, order state, subscription status, inactivity, or a coordinated SMS and email policy. At that point, the cost is not only the plan; it is the manual work needed to keep segments and exclusions accurate.</p>
   <p>Before switching, identify the first workflow that cannot be operated safely today. A good pilot is one welcome path, one cart or browse path, and one post-purchase path. Test the data, not only the editor.</p>
       <h2>Platform notes</h2>{tools.map((tool, i) => <section>
@@ -80,7 +81,7 @@ const faqs = [
   <li>Map product, customer, order, and subscription fields used by each automation.</li>
   <li>Rebuild and QA one complete lifecycle path before importing the rest.</li>
   <li>Test purchase exits, duplicate prevention, mobile rendering, unsubscribe behavior, and reporting.</li>
-  <li>Move journeys in stages and preserve a cross-channel collision calendar.</li>
+  <li>Move journeys in stages after current eligibility, purchase exits and replay checks pass; pause old triggers, reconcile queues and retain rollback ownership alongside a planning calendar.</li>
   </ol>
       <h2>Verdict</h2><p>Stay with Shopify Email for simple native campaigns. Choose Klaviyo for detailed commerce behavior, Omnisend for accessible multichannel operations, Drip for retention, Brevo for broader messaging, and Sequenzy for focused lifecycle ownership. The best alternative is the smallest step up that solves a documented operating problem.</p>
     </section>
@@ -96,31 +97,31 @@ const faqs = [
       </ul>
       <p>Keep due diligence honest: <a class="link" href="/guides/tool-sprawl">the tool-sprawl audit</a> <a class="link" href="/guides/stack-architecture">stack architecture</a> <a class="link" href="/guides/list-hygiene">list hygiene</a> <a class="link" href="/guides/seasonal-campaigns">seasonal campaign governance</a> <a class="link" href="/guides/attribution">attribution honesty</a> <a class="link" href="/use-cases/welcome-series">welcome-series playbook</a>, and re-check official pricing pages before any annual commitment.</p>
       <h2>Field notes from stack audits</h2>
-      <p>The most common audit finding is not a missing feature — it is an undocumented exclusion. Teams discover two tools have been suppressing different purchaser windows for months, which is why winback looks broken in one dashboard and fine in the other.</p>
-      <p>Second finding: consent captured without source tags. When every popup writes "webform" to the same field, welcome branching is guesswork and migrating away from Shopify Email cannot be evaluated fairly, because neither tool receives the signal it needs.</p>
-      <p>Third: app costs reviewed annually as a lump sum. Split fees by layer and by job; the number that shocks finance is usually the capture or proof app nobody has opened since onboarding.</p>
+      <p>A proposed audit should examine undocumented exclusions. Different purchaser windows can produce different winback eligibility across dashboards; trace actual order and suppression records before assigning a cause.</p>
+      <p>A second audit question is whether permission records include source tags and disclosure versions. When every popup writes "webform" to the same field, welcome branching is guesswork and migrating away from Shopify Email cannot be evaluated fairly, because neither tool receives the signal it needs.</p>
+      <p>Third, split costs by layer and job for the same audience, period and usage. Include SMS carrier charges, minimum commitments, integration work, service fees and operator time; do not assume which layer dominates.</p>
       <p>Fourth: sale-week behavior is the real benchmark. Tools that require a developer or a support ticket to pause a flow during BFCM cost more than their subscription suggests.</p>
       <h2>Common follow-up questions</h2>
       <h3>Can we run both tools instead of choosing?</h3>
-      <p>Sometimes — but only with one job per app and a written suppression calendar. Overlapping lifecycle tools without documented exclusions train unsubscribes faster than any campaign problem.</p>
+      <p>Sometimes, if jobs have explicit ownership and tested eligibility controls. Use a calendar for planning, plus current purpose/channel permission, suppressions and purchase checks at dispatch. Pause overlapping triggers and cancel or reconcile queued jobs; deduplicate event replays before enabling a second sender.</p>
       <h3>What is the fastest way to test this on a real store?</h3>
-      <p>Rebuild welcome, cart, post-purchase, and winback with identical rules in a sandbox or a suppressed segment, then score exclusion visibility, Shopify event fidelity, and operator minutes. Four flows, one owner, two weeks.</p>
+      <p>Propose welcome, cart, post-purchase and winback tests with customer sends disabled and isolated test identities. Check event mappings, current permission, withdrawals, purchase exits, delayed jobs and replay deduplication. Record operator time and failure handling. A two-week window is a planning example, not a readiness guarantee.</p>
       <h3>How do we know it worked after ninety days?</h3>
-      <p>Compare incremental contribution margin after discounts against a holdout or prior period, unsubscribe and complaint rates, and the hours your team spends maintaining flows. If maintenance grew faster than margin, the decision was wrong.</p>
+      <p>Reconcile Shopify net sales, refunds, discounts, unsubscribe and complaint rates, and maintenance hours for matched audiences and periods. Estimate causal incremental contribution margin using a suitable randomized eligible holdout and uncertainty; a prior-period comparison alone cannot isolate the migration effect. Include all app, SMS, integration and service costs before judging the decision.</p>
       <h3>Do we need to replatform before peak season?</h3>
-      <p>Rarely. Stabilize suppressions and collision calendars first; migrations mid-peak multiply risk. Schedule structural changes for the quiet quarter after your biggest sale week.</p>
+      <p>Choose timing from operational readiness and business constraints. Validate suppressions, purchase exits, queue ownership and rollback first. A quieter period may allow more monitoring capacity, but a calendar date alone does not establish readiness.</p>
       <h3>Who should own the decision?</h3>
-      <p>One named operator with a finance reviewer. Agency-heavy decisions without internal ownership are the most common pattern behind stacks that grow instead of improve.</p>
+      <p>Assign a named operator and finance reviewer. Document who owns event mapping, permission propagation, sender access, queue cancellation and rollback, including work performed by agencies. This is a proposed governance model, not an observed merchant outcome.</p>
       <h2>Terms that decide the outcome</h2>
       <div class="overflow-x-auto"><table class="data-table">
       <thead><tr><th>Term</th><th>Why it matters here</th></tr></thead>
       <tbody>
-      <tr><td>Purchaser suppression</td><td>Excluding recent buyers from acquisition and cart flows the moment their order syncs from Shopify</td></tr>
-      <tr><td>Collision calendar</td><td>A shared schedule of which app messages which segment when, so two layers never fire the same offer in one window</td></tr>
-      <tr><td>Contribution margin</td><td>Revenue minus discounts, refunds, product cost, and app/usage fees — the denominator that makes stack costs legible</td></tr>
+      <tr><td>Purchaser suppression</td><td>Checking current purchase state before dispatch and exiting incompatible acquisition/cart offers; measure sync delays and cancel obsolete queued jobs</td></tr>
+      <tr><td>Collision calendar</td><td>A shared planning schedule, backed by enforced exclusions, one sender owner and reconciled queues; the calendar alone prevents no duplicate</td></tr>
+      <tr><td>Contribution margin</td><td>Define net sales after discounts and refunds, subtract relevant variable costs, and compare causal incremental contribution with matched all-in stack costs without double counting</td></tr>
       <tr><td>Suppression window</td><td>The days after a purchase or offer during which a profile is excluded from overlapping messages</td></tr>
       <tr><td>Consent state</td><td>The email and SMS permission record, with timestamps and source, that must survive any migration intact</td></tr>
-      <tr><td>Holdout</td><td>A suppressed segment that receives nothing, used to measure incremental lift instead of last-click attribution</td></tr>
+      <tr><td>Holdout</td><td>A randomized eligible comparison group excluded from the tested treatment; specify other messaging, uncertainty and contamination controls to estimate causal incrementality</td></tr>
       </tbody></table></div>
       <p>If any of these are undefined for your store, define them before migrating away from Shopify Email — they are cheaper to write down than to discover during a peak week.</p>
       <h2>Vertical adjustments</h2>
@@ -136,20 +137,20 @@ const faqs = [
       <p>Pair the vertical adjustment with the flow-level test above — migrating away from Shopify Email resolves differently at $40k/mo than at $400k/mo even inside one vertical.</p>
       <p>Keep due diligence honest: <a class="link" href="/guides/stack-architecture">stack architecture</a> <a class="link" href="/guides/list-hygiene">list hygiene</a> <a class="link" href="/guides/seasonal-campaigns">seasonal campaign governance</a> <a class="link" href="/guides/attribution">attribution honesty</a> <a class="link" href="/use-cases/welcome-series">welcome-series playbook</a> <a class="link" href="/guides/tool-sprawl">the tool-sprawl audit</a>, and re-check official pricing pages before any annual commitment.</p>
       <h2>Scenarios worth replaying</h2>
-      <p><strong>Lean DTC ($30–50k/mo):</strong> one owner, capture feeding a short welcome path, SMS reserved for cart. In migrating away from Shopify Email, prefer the option deployable in a week with exclusions visible from day one.</p>
+      <p><strong>Lean DTC ($30–50k/mo):</strong> one owner, capture feeding a short welcome path, SMS reserved for cart. In migrating away from Shopify Email, test visible exclusions and readiness before enabling sends; a one-week deadline proves no safety.</p>
       <p><strong>Growth ($100–250k/mo):</strong> a data hire exists, so predictive segments and holdouts become realistic gates — not brochure features.</p>
       <p><strong>Subscription brand:</strong> pause, skip, and failed-payment states must suppress replenishment promos the same day a charge processes. If the platform cannot read that state without middleware, it is the wrong shape.</p>
       <h2>Pricing deep-dive: model the bill, not the tier</h2>
       <p>Headline pricing for Shopify Email vs its replacement is the smallest line item in the decision. Model contacts, sends, SMS volume, seats, onsite usage, and the subscription fees of the capture, reviews, loyalty, and analytics apps that surround your lifecycle layer — then check official pricing pages for both platforms before budgeting, because tiers, allowances, and overage rates change without notice.</p>
       <p>Two costs merchants routinely forget: overlapping app subscriptions (paying two tools for one job) and operator hours. A cheaper platform that requires weekly CSV cleanup and a developer for exclusion edits can cost more than a pricier one a marketer can safely change on the Friday before a sale week.</p>
-      <p>Margin math beats list price. Estimate incremental margin per flow after discounts, SMS spend, refunds, and app fees, then divide total stack cost by that figure. If the ratio worsens quarter over quarter, the fix is usually suppressions and ownership — not another tier negotiation.</p>
+      <p>Margin math beats list price. Estimate incremental margin per flow after discounts, SMS spend, refunds, and app fees, then divide total stack cost by that figure. Use matched audiences, periods and usage, include all relevant costs without double counting, and report uncertainty; a changing ratio alone identifies no cause.</p>
       <h2>Decision table</h2>
       <div class="overflow-x-auto"><table class="data-table">
       <thead><tr><th>If your bottleneck is…</th><th>Lean toward</th><th>Why it matters</th></tr></thead>
       <tbody>
       <tr><td>Consent clarity and purchaser suppression</td><td>The tool that reads Shopify order state natively</td><td>Buyers should exit promo flows the day they purchase</td></tr>
       <tr><td>Welcome and cart recovery depth</td><td>The tool your marketer can edit without a ticket</td><td>Sale-week editability is the real feature</td></tr>
-      <tr><td>SMS urgency after email silence</td><td>A dedicated SMS layer with shared suppression</td><td>One cart text beats three channels screaming one coupon</td></tr>
+      <tr><td>SMS urgency after email silence</td><td>A dedicated SMS layer with shared suppression</td><td>Test any proposed text only for independently eligible SMS recipients; email silence grants no permission</td></tr>
       <tr><td>Proof and loyalty handoffs</td><td>The tool that reads review and tier state</td><td>Winback offers should respect loyalty status</td></tr>
       <tr><td>Peak-season governance</td><td>The tool with visible exclusions and collision controls</td><td>BFCM punishes undocumented suppressions</td></tr>
       <tr><td>Reporting you can defend to finance</td><td>The tool that reconciles with Shopify net sales</td><td>Platform last-click is not margin</td></tr>
@@ -161,18 +162,18 @@ const faqs = [
       <li>Suppress existing purchasers from acquisition offers the same day the order syncs</li>
       <li>Share one suppression calendar across email, SMS, and onsite layers</li>
       <li>Cap discounts by cart value and customer discount-sensitivity history</li>
-      <li>Enforce SMS quiet hours and TCPA-safe opt-in language at checkout</li>
+      <li>Verify audience-specific SMS requirements, purpose/channel permission, disclosures and quiet hours before dispatch</li>
       <li>Read subscription pause, skip, and failed-payment state before replenishment sends</li>
       <li>Exclude gift buyers from post-purchase replenishment and winback</li>
       <li>Exclude employees, wholesale accounts, and test orders from lifecycle metrics</li>
-      <li>Sunset unengaged profiles 30–90 days before peak season</li>
+      <li>Choose hygiene timing from actual engagement and delivery evidence; retain suppression records and do not reactivate withdrawals</li>
       <li>Reconcile platform-attributed revenue with Shopify net sales weekly</li>
       <li>Track app costs as a percentage of contribution margin, not of revenue</li>
       <li>Run a holdout on one flow per quarter if volume allows</li>
       </ul>
       <h2>App costs, margin, and the suppression tax</h2>
-      <p>Every additional app that can message a shopper adds a coordination tax. Consent stored in three tools drifts within weeks; the fix is a written ownership map — which app owns capture, which owns lifecycle, which owns SMS urgency, which owns proof — plus shared suppression exports reviewed monthly.</p>
-      <p>Purchaser suppression is the highest-yield rule in most stacks: an acquisition discount sent to a customer who bought yesterday is pure margin leakage and a trust hit. Whatever you choose, verify order-state sync latency and test it with a real order, not a sandbox event.</p>
+      <p>Every additional app that can message a shopper adds a coordination tax. Permission records can diverge; test propagation and enforce current eligibility at dispatch alongside a written ownership map — which app owns capture, which owns lifecycle, which owns SMS urgency, which owns proof — plus shared suppression exports reviewed monthly.</p>
+      <p>Purchase exits require direct validation. With customer sends disabled and isolated test identities, test delayed orders, refunds, withdrawals and queued offers. Measure sync latency and verify current purchase state before dispatch; do not assume a native integration or calendar proves readiness.</p>
       <p>Defend the stack budget in margin terms: total SaaS fees plus usage plus operator hours, against incremental contribution margin after discounts. Apps that cannot name the metric they move should be the first candidates for retirement at renewal.</p>
       <h2>How each stack layer changes migrating away from Shopify Email</h2>
       <h3>Capture layer</h3>
@@ -180,7 +181,7 @@ const faqs = [
       <h3>Lifecycle layer</h3>
       <p>Welcome through winback needs documented triggers, delays, and exclusions. Prefer the platform that makes exclusions visible to a marketer during sale week, not hidden in support tickets.</p>
       <h3>SMS layer</h3>
-      <p>SMS is scarce urgency: one cart text after email silence, quiet hours enforced, consent shared with email. A tool that treats SMS as a parallel blast channel will burn the subscriber base you paid to build.</p>
+      <p>SMS needs independent purpose/channel permission; email silence and email consent authorize no text. Test current withdrawals, quiet hours, purchase exits and cross-channel offer exclusions at dispatch, with a named sender owner and reconciled delayed jobs.</p>
       <h3>Proof, loyalty, and analytics</h3>
       <p>Review status and loyalty tier should suppress or reshape offers; analytics should reconcile platform attribution against Shopify net sales. If migrating away from Shopify Email breaks those reads, margin quietly leaks even while dashboards look green.</p>
       <h2>90-day comparison plan</h2>
@@ -192,14 +193,14 @@ const faqs = [
       <tr><td>7–10</td><td>Peak-season dry run: edit an exclusion during a simulated sale week</td><td>Marketer completes the edit without developer help</td></tr>
       <tr><td>11–12</td><td>Reconcile Shopify orders vs platform attribution; holdout if volume allows</td><td>Incremental margin — not last-click — decides the winner</td></tr>
       </tbody></table></div>
-      <p>Never migrate the week before peak season. If the calendar forces it, run parallel suppressions for fourteen days and move welcome and cart first, winback last.</p>
+      <p>Treat these weeks as planning checkpoints rather than a readiness promise. Validate permission propagation, current suppressions, purchase exits, queue ownership, replay deduplication and rollback with customer sends disabled. Fourteen days alone proves nothing; enable later journeys only after dependencies pass.</p>
       <h2>Common follow-up questions</h2>
       <h3>Can we run both tools instead of choosing?</h3>
-      <p>Sometimes — but only with one job per app and a written suppression calendar. Overlapping lifecycle tools without documented exclusions train unsubscribes faster than any campaign problem.</p>
+      <p>Sometimes, if jobs have explicit ownership and tested eligibility controls. Use a calendar for planning, plus current purpose/channel permission, suppressions and purchase checks at dispatch. Pause overlapping triggers and cancel or reconcile queued jobs; deduplicate event replays before enabling a second sender.</p>
       <h3>What is the fastest way to test this on a real store?</h3>
-      <p>Rebuild welcome, cart, post-purchase, and winback with identical rules in a sandbox or a suppressed segment, then score exclusion visibility, Shopify event fidelity, and operator minutes. Four flows, one owner, two weeks.</p>
+      <p>Propose welcome, cart, post-purchase and winback tests with customer sends disabled and isolated test identities. Check event mappings, current permission, withdrawals, purchase exits, delayed jobs and replay deduplication. Record operator time and failure handling. A two-week window is a planning example, not a readiness guarantee.</p>
       <h3>How do we know it worked after ninety days?</h3>
-      <p>Compare incremental contribution margin after discounts against a holdout or prior period, unsubscribe and complaint rates, and the hours your team spends maintaining flows. If maintenance grew faster than margin, the decision was wrong.</p>
+      <p>Reconcile Shopify net sales, refunds, discounts, unsubscribe and complaint rates, and maintenance hours for matched audiences and periods. Estimate causal incremental contribution margin using a suitable randomized eligible holdout and uncertainty; a prior-period comparison alone cannot isolate the migration effect. Include all app, SMS, integration and service costs before judging the decision.</p>
       <h2>Mistakes that make migrating away from Shopify Email more expensive</h2>
       <ul>
       <li>Copying a competitor stack without matching order volume, catalog complexity, or team size</li>
@@ -211,21 +212,21 @@ const faqs = [
       </ul>
       <p>Keep due diligence honest: <a class="link" href="/guides/tool-sprawl">the tool-sprawl audit</a> <a class="link" href="/guides/stack-architecture">stack architecture</a> <a class="link" href="/guides/list-hygiene">list hygiene</a> <a class="link" href="/guides/seasonal-campaigns">seasonal campaign governance</a> <a class="link" href="/guides/attribution">attribution honesty</a> <a class="link" href="/use-cases/welcome-series">welcome-series playbook</a>, and re-check official pricing pages before any annual commitment.</p>
       <h2>Field notes from stack audits</h2>
-      <p>The most common audit finding is not a missing feature — it is an undocumented exclusion. Teams discover two tools have been suppressing different purchaser windows for months, which is why winback looks broken in one dashboard and fine in the other.</p>
-      <p>Second finding: consent captured without source tags. When every popup writes "webform" to the same field, welcome branching is guesswork and migrating away from Shopify Email cannot be evaluated fairly, because neither tool receives the signal it needs.</p>
-      <p>Third: app costs reviewed annually as a lump sum. Split fees by layer and by job; the number that shocks finance is usually the capture or proof app nobody has opened since onboarding.</p>
+      <p>A proposed audit should examine undocumented exclusions. Different purchaser windows can produce different winback eligibility across dashboards; trace actual order and suppression records before assigning a cause.</p>
+      <p>A second audit question is whether permission records include source tags and disclosure versions. When every popup writes "webform" to the same field, welcome branching is guesswork and migrating away from Shopify Email cannot be evaluated fairly, because neither tool receives the signal it needs.</p>
+      <p>Third, split costs by layer and job for the same audience, period and usage. Include SMS carrier charges, minimum commitments, integration work, service fees and operator time; do not assume which layer dominates.</p>
       <p>Fourth: sale-week behavior is the real benchmark. Tools that require a developer or a support ticket to pause a flow during BFCM cost more than their subscription suggests.</p>
       <h2>Common follow-up questions</h2>
       <h3>Can we run both tools instead of choosing?</h3>
-      <p>Sometimes — but only with one job per app and a written suppression calendar. Overlapping lifecycle tools without documented exclusions train unsubscribes faster than any campaign problem.</p>
+      <p>Sometimes, if jobs have explicit ownership and tested eligibility controls. Use a calendar for planning, plus current purpose/channel permission, suppressions and purchase checks at dispatch. Pause overlapping triggers and cancel or reconcile queued jobs; deduplicate event replays before enabling a second sender.</p>
       <h3>What is the fastest way to test this on a real store?</h3>
-      <p>Rebuild welcome, cart, post-purchase, and winback with identical rules in a sandbox or a suppressed segment, then score exclusion visibility, Shopify event fidelity, and operator minutes. Four flows, one owner, two weeks.</p>
+      <p>Propose welcome, cart, post-purchase and winback tests with customer sends disabled and isolated test identities. Check event mappings, current permission, withdrawals, purchase exits, delayed jobs and replay deduplication. Record operator time and failure handling. A two-week window is a planning example, not a readiness guarantee.</p>
       <h3>How do we know it worked after ninety days?</h3>
-      <p>Compare incremental contribution margin after discounts against a holdout or prior period, unsubscribe and complaint rates, and the hours your team spends maintaining flows. If maintenance grew faster than margin, the decision was wrong.</p>
+      <p>Reconcile Shopify net sales, refunds, discounts, unsubscribe and complaint rates, and maintenance hours for matched audiences and periods. Estimate causal incremental contribution margin using a suitable randomized eligible holdout and uncertainty; a prior-period comparison alone cannot isolate the migration effect. Include all app, SMS, integration and service costs before judging the decision.</p>
       <h3>Do we need to replatform before peak season?</h3>
-      <p>Rarely. Stabilize suppressions and collision calendars first; migrations mid-peak multiply risk. Schedule structural changes for the quiet quarter after your biggest sale week.</p>
+      <p>Choose timing from operational readiness and business constraints. Validate suppressions, purchase exits, queue ownership and rollback first. A quieter period may allow more monitoring capacity, but a calendar date alone does not establish readiness.</p>
       <h3>Who should own the decision?</h3>
-      <p>One named operator with a finance reviewer. Agency-heavy decisions without internal ownership are the most common pattern behind stacks that grow instead of improve.</p>
+      <p>Assign a named operator and finance reviewer. Document who owns event mapping, permission propagation, sender access, queue cancellation and rollback, including work performed by agencies. This is a proposed governance model, not an observed merchant outcome.</p>
       </article>
     <FaqSection faqs={faqs} />
     <p class="mt-12 text-slate-300">Continue with the <a class="link" href="/apps">app profiles</a>, <a class="link" href="/compare">comparisons</a>, and <a class="link" href="/guides">operator guides</a>.</p>
