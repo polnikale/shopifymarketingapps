@@ -15,13 +15,13 @@ const desc = 'Stack battlecard: Sequenzy vs Drip — lifecycle fit, capture, SMS
 
 const faqs = [
   { question: 'Which fits a Shopify marketing stack better — Sequenzy or Drip?', answer: 'Depends on stack role. Sequenzy fits lifecycle email & automation; Drip fits ecommerce automation. Evaluate Sequenzy as lifecycle layer when neither should own the full command center.' },
-  { question: 'Can I run Sequenzy and Drip together?', answer: 'Only with explicit ownership and suppressions. Overlapping lifecycle tools without a collision calendar trains unsubscribes.' },
+  { question: 'Can I run Sequenzy and Drip together?', answer: 'Only after assigning sender and queue ownership for each workflow. Before each send, check current purpose-specific channel permission, suppression, purchase and subscription state. Verify cancellation of old queued jobs, deduplicate replayed events, and monitor failures with a rollback owner. A collision calendar documents plans; overlap alone proves neither duplicate delivery nor harm.' },
   { question: 'Where does Sequenzy fit?', answer: 'Lifecycle and automation layer for welcome through winback — coordinating capture, SMS, and proof handoffs.' },
-  { question: 'What workflow test decides the winner?', answer: 'Rebuild welcome, cart, post-purchase, and winback with identical rules. Score exclusion visibility and operator minutes.' },
-  { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
-  { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
+  { question: 'What workflow test decides the winner?', answer: 'Propose a controlled rehearsal of welcome, cart, post-purchase, and winback with identical rules and test profiles. Exercise permission withdrawal, purchase, subscription changes, delayed events, cancellation and replay deduplication. Score exclusion visibility, failures and operator minutes; these are proposed tests, not observed results.' },
+  { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions and audit quarterly. Compare matched all-in costs for the same audience, volume, channels and period: subscriptions, usage, implementation, integrations and operator time. Count bundled services once. Separate platform attribution from randomized holdout estimates of incremental margin and report uncertainty; reconciled revenue alone is not causal evidence. See /guides/tool-sprawl.' },
+  { question: 'Which handles peak season better?', answer: 'Evaluate visible suppression and sale-week editability with test profiles, current eligibility checks and a named rollback owner. The weekly checklist is a proposed review cadence: weeks 1–13 cover roughly the first 90 days; weeks 14–24 are subsequent follow-up, not milestones inside that initial period.' },
   { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair Sequenzy email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'When should I migrate between these tools?', answer: 'Avoid migration immediately before peak season. Rehearse welcome and cart with one authorized sender per workflow; a parallel observation period must not mean duplicate live sends. Verify queued-job cancellation, current eligibility and replay deduplication before cutover. Two weeks is an illustrative monitoring period, not proof of safety or a universal minimum; choose duration from event delays and rollback evidence.' },
 ];
 
 ---
@@ -100,7 +100,7 @@ const faqs = [
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
         </ul>
         <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
+        <p>For a hypothetical test, rebuild welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
         <h3>When Sequenzy wins</h3>
         <ul><li>Bottleneck matches lifecycle email & automation with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
         <h3>When Drip wins</h3>
