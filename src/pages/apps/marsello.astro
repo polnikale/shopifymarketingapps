@@ -36,41 +36,42 @@ const desc = description(site, 'apps/marsello');
       <h2>What Marsello does in a Shopify marketing stack</h2>
       <p>A Shopify marketing command center treats Marsello as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
       <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Marsello only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
-      <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Marsello, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
+      <p>Margin-aware measurement starts with reconciled Shopify orders, refunds, discounts and contribution margin. Platform attribution describes credited orders under a particular window; it does not establish causal lift. Propose a randomized eligible-customer holdout where feasible, with the same observation window, and disclose uncertainty rather than calling all attributed revenue incremental.</p>
       <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Marsello. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
       <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
       <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
       <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
       <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
+      <p>Consent is specific to purpose and channel. A loyalty enrolment or purchase does not by itself establish permission for email or SMS marketing. Record the disclosure, source, timestamp and withdrawal history; check current channel permission, suppression and purchase state immediately before dispatch. A synchronized historical opt-in cannot override a later withdrawal.</p>
+      <p>Catalog complexity changes stack requirements. Propose tests for variant inventory, subscription status and loyalty tier before relying on them in triggers; current plan, integration and event coverage remain verification holds. Assign the sending service and queue owner, cancel stale scheduled work after purchase or withdrawal, and deduplicate replayed events by stable event and message keys.</p>
       <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
       <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
-      <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
+      <p>SMS is a proposed urgency channel, subject to current SMS marketing permission and applicable quiet hours. Email silence grants no SMS permission and proves no incremental benefit. Test a capped eligible recovery branch against a comparable holdout, with purchase, withdrawal and suppression checks before any scheduled message leaves its queue.</p>
+      <p>Reconcile platform attribution with Shopify net sales on a documented cadence, using consistent timezone, order IDs, refunds and windows. Reconciliation detects accounting differences; causal incrementality requires an appropriate experiment or a clearly qualified estimate.</p>
       <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
       <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
-      <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
+      <p>Subscription brands should test current skip, cancellation and charge state before replenishment messaging. Verify actual Recharge/Skio event coverage and latency rather than assuming same-day suppression; the sender must recheck authoritative purchase state and cancel stale queued work.</p>
       <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
       <h2>Merchant scenarios</h2>
+      <p>These are hypothetical planning examples, not observed merchant outcomes, tested integrations or verified current vendor capabilities. Revenue figures describe illustrative store sizes. Promotional and mixed examples below remain private publication holds.</p>
       <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Marsello owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
       <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Marsello split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
       <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Marsello respects review submission and tier before promo.</p>
       <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Marsello caps texts at one per intent window; quiet hours enforced.</p>
       <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Marsello audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Marsello documented before winback migrates.</p>
+      <p><strong>Scenario F — Migration:</strong> Hypothetically move welcome and cart first, then document Marsello before winback. A 14-day parallel-suppression proposal is not proof of safety: designate one active sender per flow, reconcile withdrawal and purchase state, cancel old delayed jobs and deduplicate replays before cutover. Extend validation or roll back when those checks fail.</p>
       <h2>Stack checklist</h2>
       <ul>
           <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
           <li>Assign one owner per stack layer with weekly review slot</li>
-          <li>Export consent timestamps and popup source tags</li>
+          <li>Export purpose- and channel-specific permission evidence, disclosure versions, timestamps, source tags and withdrawal history</li>
           <li>Document live flows with triggers, delays, branches, suppressions</li>
           <li>Define sale-week pause rules and VIP exclusion lists</li>
           <li>Map Recharge/Skio/subscription state into lifecycle suppressions</li>
           <li>Align UTM, discount codes, and Shopify orders for attribution</li>
           <li>Sunset unengaged 30–90 days before peak season</li>
           <li>Test gift buyers, wholesale accounts, and employees as exclusions</li>
-          <li>Compare incremental margin — not platform last-click — per flow</li>
+          <li>Compare reconciled contribution margin and experimental incremental lift separately from platform attribution per flow</li>
           <li>Publish collision calendar shared by capture, lifecycle, SMS owners</li>
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
       </ul>
@@ -78,6 +79,7 @@ const desc = description(site, 'apps/marsello');
       <p><strong>Strengths:</strong> {app.strengths.join('; ')}.</p>
       <p><strong>Limits:</strong> {app.limits.join('; ')}.</p>
       <h2>Implementation playbook (30 days)</h2>
+      <p>This is a proposed sequence, conditional on data and operational checks, not a completed implementation or promised launch date.</p>
       <ol class="mt-5 list-decimal space-y-3 pl-6 text-slate-300">
         <li>Week 1: Inventory overlapping tools; assign owner; map consent sources.</li>
         <li>Week 2: Launch one revenue moment Marsello should own — not five half-built flows.</li>
@@ -120,6 +122,7 @@ const desc = description(site, 'apps/marsello');
         <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
         <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
         <h2>90-day implementation roadmap</h2>
+        <p>The 24 weekly checkpoints below are a proposed backlog extending beyond 90 days, not a completed schedule or a promise to execute every task each week. Prioritize dependencies, permission evidence, queue cancellation and replay tests before launch; defer work when checks fail.</p>
         <p>
   <strong>Week 1:</strong> Stack sprint for Marsello — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <p>
@@ -170,6 +173,7 @@ const desc = description(site, 'apps/marsello');
   <strong>Week 24:</strong> Stack sprint for Marsello — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <h2>Pricing and stack economics for Marsello</h2>
         <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Marsello decisions should survive a finance review, not only a marketing demo.</p>
+        <p>Model matched all-in cost over the same period and eligible cohort: capture, lifecycle, SMS usage and carrier charges, reviews, loyalty, integration, migration and operator time. Count each shared subscription or labour cost once. The hypothetical $400/mo versus $150/mo comparison and $8k/mo margin figure are illustrations, not merchant results or verified prices. Evaluate incremental contribution after discounts, refunds and variable fulfilment costs, then deduct stack costs only if they have not already been deducted.</p>
         <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
         <h2>Cross-links for stack due diligence</h2>
         <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
