@@ -42,17 +42,18 @@ const desc = description(site, 'apps/sequenzy');
       <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
       <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
       <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
+      <p>Map permission separately for each purpose and channel; an email signup, order or popup interaction does not itself authorize an SMS campaign. Retain the source, wording, timestamp and withdrawal history, and recheck current permission, suppression and purchase state at dispatch. Confirm applicable requirements before publication or sending.</p>
       <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
       <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
       <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
-      <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
+      <p>Treat an SMS cart reminder as a proposed branch for a currently eligible recipient, not an automatic response to email silence. An unopened email proves neither permission nor intent. Check purchase state, withdrawal, suppression, quiet hours and frequency limits before dispatch; test whether the branch helps rather than assuming it beats email.</p>
+      <p>Reconcile platform attribution with Shopify orders, returns and discounts over the same period. Deduplicate orders across tools rather than adding competing revenue claims. Reconciliation describes credited sales; causal lift requires a suitable randomized holdout or a qualified comparison with uncertainty and limitations.</p>
       <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
       <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
       <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
       <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
       <h2>Merchant scenarios</h2>
+      <p>These are hypothetical planning scenarios, not observed merchant outcomes or verified integration claims. Named tools require current capability checks before implementation.</p>
       <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Sequenzy owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
       <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Sequenzy split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
       <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Sequenzy respects review submission and tier before promo.</p>
@@ -63,14 +64,14 @@ const desc = description(site, 'apps/sequenzy');
       <ul>
           <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
           <li>Assign one owner per stack layer with weekly review slot</li>
-          <li>Export consent timestamps and popup source tags</li>
-          <li>Document live flows with triggers, delays, branches, suppressions</li>
+          <li>Export purpose/channel permission records, source wording and timestamps alongside withdrawals and suppression history; source tags alone are not permission</li>
+          <li>Document live flows with triggers, delays, branches and suppressions; assign each sender and queue an owner, cancel stale scheduled jobs at cutover and deduplicate replayed events</li>
           <li>Define sale-week pause rules and VIP exclusion lists</li>
           <li>Map Recharge/Skio/subscription state into lifecycle suppressions</li>
           <li>Align UTM, discount codes, and Shopify orders for attribution</li>
           <li>Sunset unengaged 30–90 days before peak season</li>
           <li>Test gift buyers, wholesale accounts, and employees as exclusions</li>
-          <li>Compare incremental margin — not platform last-click — per flow</li>
+          <li>Estimate incremental contribution with a suitable control and uncertainty; compare matched all-in costs over the same period without counting discounts or shared costs twice</li>
           <li>Publish collision calendar shared by capture, lifecycle, SMS owners</li>
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
       </ul>
@@ -93,33 +94,34 @@ const desc = description(site, 'apps/sequenzy');
         <h2>Seven-layer stack map for Sequenzy</h2>
         <h3>Capture layer: Privy, Justuno</h3>
         <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Sequenzy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for planning, then enforce shared eligibility checks at dispatch, one accountable sender per flow, stale-job cancellation and event replay deduplication; a calendar alone cannot prevent collisions.</p>
+        <p>Operator test: define a decision metric for capture layer and a suitable comparison before adding tools. Reconciled revenue alone does not prove incremental margin; report uncertainty, returns and matched platform, message, integration and operator costs without double counting.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
         <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Sequenzy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for planning, then enforce shared eligibility checks at dispatch, one accountable sender per flow, stale-job cancellation and event replay deduplication; a calendar alone cannot prevent collisions.</p>
+        <p>Operator test: define a decision metric for lifecycle layer and a suitable comparison before adding tools. Reconciled revenue alone does not prove incremental margin; report uncertainty, returns and matched platform, message, integration and operator costs without double counting.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
         <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Sequenzy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for planning, then enforce shared eligibility checks at dispatch, one accountable sender per flow, stale-job cancellation and event replay deduplication; a calendar alone cannot prevent collisions.</p>
+        <p>Operator test: define a decision metric for sms urgency and a suitable comparison before adding tools. Reconciled revenue alone does not prove incremental margin; report uncertainty, returns and matched platform, message, integration and operator costs without double counting.</p>
         <h3>Proof layer: Yotpo</h3>
         <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Sequenzy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for planning, then enforce shared eligibility checks at dispatch, one accountable sender per flow, stale-job cancellation and event replay deduplication; a calendar alone cannot prevent collisions.</p>
+        <p>Operator test: define a decision metric for proof layer and a suitable comparison before adding tools. Reconciled revenue alone does not prove incremental margin; report uncertainty, returns and matched platform, message, integration and operator costs without double counting.</p>
         <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
         <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Sequenzy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for planning, then enforce shared eligibility checks at dispatch, one accountable sender per flow, stale-job cancellation and event replay deduplication; a calendar alone cannot prevent collisions.</p>
+        <p>Operator test: define a decision metric for loyalty layer and a suitable comparison before adding tools. Reconciled revenue alone does not prove incremental margin; report uncertainty, returns and matched platform, message, integration and operator costs without double counting.</p>
         <h3>Merchandising: Justuno onsite</h3>
         <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Sequenzy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for planning, then enforce shared eligibility checks at dispatch, one accountable sender per flow, stale-job cancellation and event replay deduplication; a calendar alone cannot prevent collisions.</p>
+        <p>Operator test: define a decision metric for merchandising and a suitable comparison before adding tools. Reconciled revenue alone does not prove incremental margin; report uncertainty, returns and matched platform, message, integration and operator costs without double counting.</p>
         <h3>Analytics: Shopify + platform</h3>
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Sequenzy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
+        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for planning, then enforce shared eligibility checks at dispatch, one accountable sender per flow, stale-job cancellation and event replay deduplication; a calendar alone cannot prevent collisions.</p>
+        <p>Operator test: define a decision metric for analytics and a suitable comparison before adding tools. Reconciled revenue alone does not prove incremental margin; report uncertainty, returns and matched platform, message, integration and operator costs without double counting.</p>
+        <h2>90-day implementation roadmap and later backlog</h2>
+        <p>The 24 weekly checkpoints below form a proposed backlog extending beyond 90 days. Sequence work by readiness rather than launching every listed activity each week. A fixed overlap period is not proof of migration safety: validate permission and suppression synchronization, purchase updates, stale-job cancellation, event replay deduplication and a single sending owner before cutover.</p>
         <p>
   <strong>Week 1:</strong> Stack sprint for Sequenzy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <p>
