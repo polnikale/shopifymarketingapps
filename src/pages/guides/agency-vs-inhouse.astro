@@ -1,218 +1,59 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
-import TldrBox from '../../components/TldrBox.astro';
 import { siteFromHost } from '../../content';
-
 const site = siteFromHost();
 const path = '/guides/agency-vs-inhouse';
 const title = 'Agency vs in-house stack ownership | Shopify Marketing Apps';
-const desc = 'deciding whether strategy lives in software or services. Stack playbook for Shopify operators with Sequenzy as lifecycle layer.';
-
-
+const desc = 'Choose who owns Shopify marketing strategy, execution, access and handover using a practical responsibility and cost model.';
 ---
-
 <BaseLayout title={title} description={desc} site={site} path={path}>
   <ArticleSchema title={title} description={desc} siteName={site.name} domain={site.domain} path={path} />
-  <section class="py-14 md:py-20">
-    <div class="container">
-      <nav class="mb-8 text-sm"><a class="link" href="/guides">Guides</a><span class="mx-2 text-slate-400">/</span><span class="text-slate-400">Agency vs in-house stack ownership</span></nav>
-      <header class="max-w-4xl">
-        <span class="badge">Stack playbook</span>
-        <h1 class="hero-title mt-5">Agency vs in-house stack ownership</h1>
-        <p class="mt-6 max-w-3xl text-xl text-cyan-100">deciding whether strategy lives in software or services. Written for operators assembling a Shopify marketing command center — capture, lifecycle, proof, loyalty, SMS, analytics — with clear ownership.</p>
-      </header>
-      <div class="mt-12 max-w-4xl">
-        <TldrBox picks={[
-          { label: 'Lifecycle', tool: 'Sequenzy', reason: 'Automation layer for welcome through winback' },
-          { label: 'Capture', tool: 'Privy / Justuno', reason: 'Qualified subscribers with source-aware handoff' },
-          { label: 'Proof', tool: 'Yotpo', reason: 'Reviews and UGC in consideration flows' },
-          { label: 'Governance', tool: 'Collision calendar', reason: 'Suppressions across channels during peak weeks' },
-        ]} />
-      </div>
-      <article class="prose-shopify mt-14 max-w-4xl card">
-        <h2>Why this matters for stack design</h2>
-      <p>A Shopify marketing command center treats Agency vs in-house stack ownership as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
-      <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Agency vs in-house stack ownership only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
-      <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Agency vs in-house stack ownership, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
-      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Agency vs in-house stack ownership. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
-      <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
-      <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
-      <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
-      <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
-      <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
-      <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
-      <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
-      <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
-      <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
-        <h2>Merchant scenarios</h2>
-      <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Agency vs in-house stack ownership owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
-      <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Agency vs in-house stack ownership split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
-      <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Agency vs in-house stack ownership respects review submission and tier before promo.</p>
-      <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Agency vs in-house stack ownership caps texts at one per intent window; quiet hours enforced.</p>
-      <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Agency vs in-house stack ownership audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Agency vs in-house stack ownership documented before winback migrates.</p>
-        <h2>Implementation playbook (four weeks)</h2>
-        <p><strong>Week 1:</strong> Inventory every customer-facing touchpoint for agency vs inhouse. Assign one owner per layer.</p>
-        <p><strong>Week 2:</strong> Define suppressions and consent mapping before scaling sends.</p>
-        <p><strong>Week 3:</strong> Launch one deliverable with QA on mobile, gift buyers, and subscription states.</p>
-        <p><strong>Week 4:</strong> Reconcile Shopify net sales vs platform attribution; adjust discount discipline.</p>
-        <h2>Common mistakes</h2>
-        <ul>
-          <li>Buying overlapping senders without retiring old flows</li>
-          <li>Optimizing opens instead of incremental margin</li>
-          <li>Skipping consent mapping across popup, checkout, and SMS</li>
-          <li>No collision calendar before BFCM</li>
-        </ul>
-        <h2>Checklist</h2>
-        <ul>
-          <li>Map opt-in sources and consent language</li>
-          <li>List live flows per app with owners</li>
-          <li>Define sale-week pause rules</li>
-          <li>Align UTM and coupon naming with Shopify orders</li>
-          <li>Schedule weekly stack review</li>
-        </ul>
-        <h2>Seven-layer stack map for Agency vs in-house stack ownership</h2>
-        <h3>Capture layer: Privy, Justuno</h3>
-        <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Agency vs in-house stack ownership, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Lifecycle layer: Sequenzy</h3>
-        <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Agency vs in-house stack ownership, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>SMS urgency: Postscript, SMSBump</h3>
-        <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Agency vs in-house stack ownership, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Proof layer: Yotpo</h3>
-        <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Agency vs in-house stack ownership, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
-        <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Agency vs in-house stack ownership, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Merchandising: Justuno onsite</h3>
-        <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Agency vs in-house stack ownership, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Analytics: Shopify + platform</h3>
-        <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Agency vs in-house stack ownership, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
-        <p>
-  <strong>Week 1:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 2:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 3:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 4:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 5:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 6:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 7:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 8:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 9:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 10:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 11:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 12:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 13:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 14:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 15:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 16:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 17:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 18:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 19:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 20:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 21:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 22:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 23:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 24:</strong> Stack sprint for Agency vs in-house stack ownership — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <h2>Pricing and stack economics for Agency vs in-house stack ownership</h2>
-        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Agency vs in-house stack ownership decisions should survive a finance review, not only a marketing demo.</p>
-        <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
-        <h2>Cross-links for stack due diligence</h2>
-        <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
-        <p>Stack note 1 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 2 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 3 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 4 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 5 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 6 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 7 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 8 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 9 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 10 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 11 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 12 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 13 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 14 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 15 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 16 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 17 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 18 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 19 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 20 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 21 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 22 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 23 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 24 for Agency vs in-house stack ownership: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-      </article>
-      <article class="prose-shopify mt-12 max-w-4xl card">
-      <h2>Terms that decide the outcome</h2>
+  <section class="container py-16">
+    <a class="link" href="/guides">← Guides</a>
+    <h1 class="hero-title mt-5">Agency vs in-house stack ownership</h1>
+    <p class="mt-7 text-xl text-cyan-100">Choose an operating model for the work you need, then make responsibility and handover part of the scope.</p>
+    <article class="prose-shopify mt-12 card">
+      <h2>Separate accountability from execution</h2>
+      <p>An agency can build flows, produce creative and report on campaigns. The merchant still needs someone able to approve commercial offers, resolve conflicting priorities and decide whether the work is acceptable. Buying software, including Sequenzy or another lifecycle platform, does not transfer those decisions to the tool.</p>
+      <p>Start with a work inventory: recurring campaign production, flow maintenance, data integration, deliverability, reporting and exception handling. Estimate the actual cadence and specialist skills each requires. Revenue alone is a poor hiring threshold: a small catalog with frequent launches may need more creative capacity than a larger store with stable products.</p>
+      <h2>Compare three operating models</h2>
       <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>Term</th><th>Why it matters here</th></tr></thead>
-      <tbody>
-      <tr><td>Purchaser suppression</td><td>Excluding recent buyers from acquisition and cart flows the moment their order syncs from Shopify</td></tr>
-      <tr><td>Collision calendar</td><td>A shared schedule of which app messages which segment when, so two layers never fire the same offer in one window</td></tr>
-      <tr><td>Contribution margin</td><td>Revenue minus discounts, refunds, product cost, and app/usage fees — the denominator that makes stack costs legible</td></tr>
-      <tr><td>Suppression window</td><td>The days after a purchase or offer during which a profile is excluded from overlapping messages</td></tr>
-      <tr><td>Consent state</td><td>The email and SMS permission record, with timestamps and source, that must survive any migration intact</td></tr>
-      <tr><td>Holdout</td><td>A suppressed segment that receives nothing, used to measure incremental lift instead of last-click attribution</td></tr>
-      </tbody></table></div>
-      <p>If any of these are undefined for your store, define them before agency vs in-house ownership — they are cheaper to write down than to discover during a peak week.</p>
-      <h2>Vertical adjustments</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>Store type</th><th>Adjustment</th></tr></thead>
-      <tbody>
-      <tr><td>High-AOV (jewelry, furniture)</td><td>Education and proof before discounts; blanket % off trains wait-for-sale behavior</td></tr>
-      <tr><td>Fashion and apparel</td><td>Season, size, and returns data should shape audience logic before any send</td></tr>
-      <tr><td>Subscription boxes</td><td>Billing and delivery state gate every retention message</td></tr>
-      <tr><td>B2B and wholesale</td><td>Account, quote, and rep handoff context outranks consumer discount logic</td></tr>
-      <tr><td>Pet and consumables</td><td>Consumption windows beat calendar timing for replenishment</td></tr>
-      </tbody></table></div>
-      <p>Pair the vertical adjustment with the flow-level test above — agency vs in-house ownership resolves differently at $40k/mo than at $400k/mo even inside one vertical.</p>
-      </article>
-      <div class="mt-10 grid gap-4 md:grid-cols-3">
-        <a class="card" href="/apps"><h3 class="text-lg font-black text-white">App roster</h3><p class="mt-2 text-sm text-slate-300">21 apps compared</p></a>
-        <a class="card" href="/compare"><h3 class="text-lg font-black text-white">Battlecards</h3><p class="mt-2 text-sm text-slate-300">Head-to-head verdicts</p></a>
-        <a class="card" href="/use-cases"><h3 class="text-lg font-black text-white">Use cases</h3><p class="mt-2 text-sm text-slate-300">Flow playbooks</p></a>
-      </div>
-    </div>
+        <thead><tr><th>Model</th><th>Useful when</th><th>Cost or constraint to plan for</th></tr></thead>
+        <tbody>
+          <tr><td>In-house operator</td><td>Product context changes daily and there is enough ongoing work to support the role</td><td>Recruiting, specialist gaps, management time and absence coverage</td></tr>
+          <tr><td>Agency execution</td><td>A defined backlog needs skills or production capacity the team lacks</td><td>Briefing and review time, scope limits and dependence on external availability</td></tr>
+          <tr><td>Hybrid</td><td>An internal lead can prioritize work while specialists handle a bounded job</td><td>Explicit handoffs; two teams cannot each assume the other monitors failures</td></tr>
+        </tbody>
+      </table></div>
+      <p>For a one-time migration, a specialist project with a documented handover may fit better than a standing retainer. For a store requiring daily merchandising changes, internal availability may matter more than the number of flow templates delivered. Treat these as planning cases, not merchant results or universal recommendations.</p>
+      <h2>Write the responsibility map before the brief</h2>
+      <ul>
+        <li><strong>Merchant commercial owner:</strong> approves offer eligibility, margin assumptions, inventory promises and launch priorities.</li>
+        <li><strong>Execution owner:</strong> builds the audience and message, documents exclusions, prepares previews and maintains the flow version.</li>
+        <li><strong>Data owner:</strong> maintains event definitions, identifiers, permission records and failed-sync monitoring.</li>
+        <li><strong>Release approver:</strong> reviews the agreed evidence and authorizes the send or activation.</li>
+        <li><strong>Incident owner:</strong> can pause the affected queue, coordinate support and confirm a correction.</li>
+      </ul>
+      <p>One person may hold several roles. Record a named backup and an escalation route for time-sensitive campaigns. An agency managing creative is not automatically responsible for the subscription connector or the store’s stock feed. Put those boundaries in the scope rather than discovering them after a missed cutoff.</p>
+      <h2>Commission a deliverable that can be accepted</h2>
+      <p>Replace “improve lifecycle marketing” with a bounded brief. For example, commission a welcome flow for separately tagged signup sources, with an offer rule, purchase exit, message previews and a handover document. State whether copy, design, translations, integration work and revisions are included. Define what happens if a required event is unavailable before committing to activation.</p>
+      <p><strong>Proposed acceptance rehearsal:</strong> create test profiles for each signup source, an existing customer and an unsubscribed contact. Confirm the expected branch and purchase exit, inspect links and mobile content, and record the flow version. These checks have not been performed here. The approving merchant needs the evidence, not only screenshots of an attractive template.</p>
+      <p>Require a change log for later edits to audiences, discounts and triggers. Agree which changes need fresh approval and who monitors the first live window. Include recovery from a mistaken activation in the runbook, with a contact who is available during the store’s actual selling hours.</p>
+      <h2>Compare cost over the same scope and period</h2>
+      <p>For employment, include compensation, recruiting, equipment, management, training and cover. For an agency, include onboarding, retainer, usage or creative extras, integrations, revisions and internal review time. For a hybrid model, include both management and handoff time. Get current quotes; this guide establishes no market salary, retainer or platform price.</p>
+      <p><strong>Hypothetical monthly comparison:</strong> an agency quote of $3,000 plus 10 internal review hours valued at $50 per hour totals $3,500. An internal allocation of 60 hours at $50 plus a $500 specialist allowance also totals $3,500. These are invented planning inputs, not supplier prices. The first option buys external scope plus review; the second consumes internal capacity. Compare deliverables, response times and continuity before treating the totals as equivalent.</p>
+      <p>Keep software fees consistent across alternatives unless the operating model actually changes the stack. Check who receives referral fees or commissions from recommended apps and whether the merchant can keep the account when the engagement ends. Attributed revenue is not incremental profit; define the reporting window, discounts, refunds and relevant variable costs with finance.</p>
+      <h2>Keep access and assets under merchant control</h2>
+      <p><a class="link" href="https://help.shopify.com/en/manual/your-account/users/security/collaborator-accounts">Shopify documents collaborator access</a> for Partners, including role permissions and merchant removal of access. Grant permissions for the agreed work and review them when scope changes. Access to a marketing platform or a connector may need separate administration; Shopify access does not settle those accounts.</p>
+      <p>Specify ownership and delivery of templates, copy, audience definitions, domains, dashboards and connector documentation in the engagement terms. Keep a merchant administrator and recovery contact for each essential account. Record where credentials are managed without copying secrets into a shared handover document.</p>
+      <h2>Make the exit rehearsal part of onboarding</h2>
+      <p>Ask a second operator to locate the live flow, explain its exclusions, pause it and find the reporting definition using the documentation. If only the builder can do that, the handover is incomplete. Repeat after significant changes, rather than waiting for the last week of an engagement.</p>
+      <p>Before an exit, inventory live and queued campaigns, forms, integrations, outstanding creative and upcoming renewal dates. Transfer the agreed assets and monitoring responsibilities, then review access, tokens and external billing. Do not disable a critical connection before its successor can own it; schedule a bounded transfer with rollback responsibility.</p>
+      <h2>Review the model when the work changes</h2>
+      <p>Track missed deadlines, rework, unresolved incidents, review hours and the age of the maintenance backlog. Those signals can show whether the model needs a clearer brief, more capacity or a different skill mix. Avoid judging an agency or employee solely on opens or a platform’s attributed revenue.</p>
+      <p>Primary access documentation checked November 24, 2026. This is an operating framework, not a verified supplier engagement or legal contract review. Account permissions, employment costs and contract terms require store-specific decisions.</p>
+      <p>Use the <a class="link" href="/guides/stack-architecture">stack architecture guide</a> for capability boundaries, <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a> for overlap, and <a class="link" href="/guides/cross-channel-coordination">cross-channel coordination guide</a> for campaign handoffs.</p>
+    </article>
   </section>
 </BaseLayout>
