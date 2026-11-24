@@ -19,87 +19,23 @@ const desc = description(site, 'guides');
       <p class="mt-7 max-w-3xl text-xl text-cyan-100">Architecture, governance, and cross-channel playbooks for operators building a revenue stack — not a pile of apps with Shopify badges.</p>
 
       <article class="prose-shopify card mt-12 max-w-4xl">
-        <h2>Guides for operators, not tool tourists</h2>
-        <p>App reviews answer "what does this tool do?" Use-case playbooks answer "how do I run welcome or winback?" Guides answer "how do I keep six tools from emailing the same person three offers on Tuesday?" That is stack governance — the unglamorous work that separates incremental margin from dashboard theater.</p>
-        <p>Merchants at $80k–$500k/mo often have Privy, Klaviyo or Sequenzy, Postscript, Yotpo, and maybe Marsello installed simultaneously. None failed on features. They failed on ownership: no collision calendar, no weekly Shopify reconciliation, no documented suppression between replenishment and winback. Guides fix the coordination layer assumptions the rest of the site builds on.</p>
-
-        <h2>Reading order for new stack owners</h2>
-        <p><strong>1. Stack architecture</strong> — assign capture, lifecycle, SMS, proof, loyalty, analytics layers with named owners.</p>
-        <p><strong>2. Popup to email handoff</strong> — source tags and consent timestamps into lifecycle within five minutes.</p>
-        <p><strong>3. Cross-channel coordination</strong> — collision calendar template, one offer per intent window.</p>
-        <p><strong>4. Attribution</strong> — incremental margin method finance will sign.</p>
-        <p><strong>5. List hygiene</strong> — sunset rules before peak season volume.</p>
-        <p>Before BFCM: seasonal campaign governance. Before hiring agency: agency vs in-house ownership. When invoice list grows: tool sprawl remediation. When launching loyalty: loyalty integration with promotional suppressions.</p>
-
-        <h2>Guide summaries</h2>
-        <p><strong>Stack architecture:</strong> six-layer model, owner matrix, week-one audit checklist.</p>
-        <p><strong>Popup to email handoff:</strong> Privy/Justuno → Sequenzy/Klaviyo tag schema, consent mapping, failure modes.</p>
-        <p><strong>Loyalty integration:</strong> Marsello/Yotpo with lifecycle — enrollment timing, expiry, promo collisions.</p>
-        <p><strong>Reviews and UGC in the stack:</strong> Yotpo modules in browse, cart, post-purchase templates — not widgets only.</p>
-        <p><strong>Marketing attribution:</strong> holdout tests, margin lines, Shopify as source of truth.</p>
-        <p><strong>Tool sprawl remediation:</strong> overlap audit, retire vs integrate decisions.</p>
-        <p><strong>Agency vs in-house:</strong> what must stay internal when outsourcing creative or strategy.</p>
-        <p><strong>Seasonal campaign governance:</strong> BFCM collision rows, VIP early access sequencing, post-peak deliverability.</p>
-        <p><strong>Cross-channel coordination:</strong> email + SMS + push + onsite without duplicate offers.</p>
-        <p><strong>List hygiene:</strong> sunset, re-engagement vs winback discount, Gmail/Yahoo requirements.</p>
-
-        <h2>Pair guides with vertical and playbook pages</h2>
-        <p>After reading stack architecture, open your <a class="link" href="/for">store-type guide</a> for category-specific layer weights. Execute with <a class="link" href="/use-cases">use-case playbooks</a>. Resolve tool choices on <a class="link" href="/compare">battlecards</a>. Migration paths live in <a class="link" href="/alternatives">alternatives hub</a>.</p>
-
-        <h2>Operator checklist before peak season</h2>
-        <p>Six weeks before BFCM: complete list hygiene sunset for unengaged 120+ day profiles. Four weeks before: publish collision calendar with rows for popup, welcome, cart, SMS, loyalty, winback, and promotional campaigns — each row names owner and max offer depth. Two weeks before: freeze segment logic changes; test shipping deadline dynamic content if Q4 gifting matters. One week before: deliverability spot-check domain authentication; pause non-essential A/B tests.</p>
-        <p>Post-peak: deliverability audit, Shopify margin reconciliation, document failed collision rows, schedule winback only after holdout design.</p>
-
-        <h2>Finance-readable attribution</h2>
-        <p>Attribution guide defines incremental margin with holdout cohorts. Email, SMS, popup, loyalty report separately — summing platform dashboards over-counts. Weekly Shopify net sales vs platform claims within agreed tolerance or trigger stack audit.</p>
-
-        <h2>Guide maintenance cadence</h2>
-        <p>Quarterly: tool sprawl audit, list hygiene review, attribution reconciliation with finance. Before peak: seasonal governance and cross-channel coordination refresh. After platform migration: popup handoff and loyalty integration re-read. After hiring agency: agency vs in-house guide — define retained internal ownership of segments and collision calendar regardless of vendor.</p>
-        <p>Guides are living references — when Shopify changes checkout extensibility, SMS regulations shift, or Gmail requirements update, list hygiene and cross-channel guides take precedence over new feature adoption.</p>
-
-        <h2>Who on your team reads which guide</h2>
-        <p>Growth lead: stack architecture, seasonal governance, cross-channel coordination, attribution. Email/lifecycle operator: popup handoff, loyalty integration, review-ugc, list hygiene. Founder at small team: all ten in order. Agency partner: agency vs in-house plus stack architecture — retained internal ownership non-negotiable. Finance: attribution guide monthly review with growth lead.</p>
-
-        <h2>Common guide mistakes</h2>
-        <p>Reading seasonal governance after BFCM starts. Implementing loyalty before collision calendar exists. Trusting agency attribution without Shopify reconcile. Adding SMS before checkout opt-in baseline measured. Skipping popup handoff while rebuilding welcome in new ESP.</p>
-
-        <h2>Documentation deliverables each guide enables</h2>
-        <p>Stack architecture → layer owner matrix. Popup handoff → tag schema doc. Cross-channel coordination → collision calendar template. Attribution → finance metric definitions. List hygiene → sunset policy. Seasonal governance → peak week row template. Tool sprawl → overlap audit checklist.</p>
-
-        <h2>Stack maturity model</h2>
-        <p>Level 0: single ESP, no capture tags, no reconciliation. Level 1: capture + lifecycle with documented welcome branches. Level 2: collision calendar, SMS layer, proof in templates. Level 3: loyalty with promo suppressions, holdout testing, finance-signed attribution. Level 4: vertical-optimized stack per store-type guide with quarterly audits. Most merchants overestimate level — audit honestly before peak season spend increases.</p>
-
-        <h2>Operator roles for guide implementation</h2>
-        <p>Growth lead owns collision calendar and attribution definitions. Lifecycle operator owns flow documentation and suppression rules. Capture owner owns Privy/Justuno tag schema. SMS owner owns Postscript quiet hours and frequency caps. Finance co-owns weekly Shopify reconciliation. Agency partners execute creative but retained internal ownership of segment logic is non-negotiable per agency vs in-house guide.</p>
-
-        <h2>When to read which guide</h2>
-        <p>Pre-launch stack: stack architecture → popup handoff → list hygiene. Pre-BFCM: seasonal governance → cross-channel coordination → list hygiene again. Post-migration ESP: popup handoff → attribution re-baseline. Adding loyalty: loyalty integration before Marsello install. Tool invoice growing: tool sprawl remediation. Hiring agency: agency vs in-house before contract signature.</p>
-
-        <h2>Guides vs use-cases vs vertical pages</h2>
-        <p>Guides are category-agnostic governance. Use-case playbooks execute one lifecycle moment (cart, welcome, winback) with stack layer maps. Store-type pages at /for apply six-layer architecture to fashion, beauty, B2B, etc. Read guides first for rules, vertical page for weights, use-case for execution.</p>
-
-        <h2>Peak season guide reading order</h2>
-        <p>Six weeks before BFCM: list hygiene guide for sunset sprint. Four weeks: seasonal campaign governance to draft collision calendar rows. Three weeks: cross-channel coordination to assign SMS and loyalty caps. Two weeks: attribution guide review with finance for margin thresholds. One week: popup handoff check — pause capture experiments that conflict with VIP early access. Post-peak: deliverability section of list hygiene guide within 14 days.</p>
-
-        <h2>Guide + stack tool pairing</h2>
-        <p>Stack architecture pairs with /apps roster for tool selection. Popup handoff pairs with Privy/Justuno battlecards. Loyalty integration pairs with Marsello/Yotpo reviews before points launch. Review-UGC pairs with email design playbook module specs. Attribution pairs with analytics use-case playbook holdout methods. Tool sprawl pairs with alternatives hub when retiring vendors.</p>
-
-        <h2>Guide deliverables checklist</h2>
-        <p>After reading the ten guides, your team should have: a layer owner matrix (stack architecture), capture tag schema with five-minute handoff SLA (popup handoff), collision calendar template with sale-week rows (cross-channel coordination), finance metric definitions with holdout design (attribution), sunset policy at 90–180 days (list hygiene), loyalty enrollment timing rules (loyalty integration), Yotpo module map in templates (review-ugc), peak-week governance doc (seasonal campaigns), overlap audit with retire decisions (tool sprawl), and retained internal ownership list (agency vs in-house).</p>
-        <p>Guides are prerequisites for playbooks — running winback or BFCM playbooks without collision calendar and list hygiene guides completed first is how merchants burn placement in January. Read guides for rules, /for for vertical weights, /use-cases for moment execution, /compare for tool finalists.</p>
-
-        <h2>Stack governance rituals</h2>
-        <p>Weekly: fifteen-minute collision check — any subscriber receive popup + cart + SMS same day? Monthly: Shopify net sales vs platform attribution reconcile. Quarterly: tool sprawl audit and segment logic review. Pre-peak: list hygiene sprint and seasonal governance refresh. Post-peak: deliverability audit within fourteen days. These rituals are boring and profitable — skip them and every guide becomes shelfware while invoice total climbs.</p>
-
-        <h2>Guide-to-playbook mapping</h2>
-        <p>Popup handoff guide before welcome playbook. Cross-channel coordination before cart + SMS playbooks. Discount strategy before winback and loyalty playbooks. List hygiene before deliverability and BFCM playbooks. Attribution before analytics playbook. Loyalty integration before loyalty playbook. Review-UGC before browse abandonment and reviews playbooks. Stack architecture before any of the above — it assigns owners so guides do not contradict each other in production.</p>
-        <p>Founders at under $50k/mo: read stack architecture, popup handoff, and list hygiene — execute welcome and cart playbooks only until collision incidents stay under one per sale week. Then add remaining guides as revenue band and team capacity grow.</p>
-
-        <h2>Why ten guides instead of one mega-post</h2>
-        <p>Stack problems arrive at different moments — peak season, migration, agency hire, loyalty launch, invoice sprawl. Splitting governance into focused guides lets operators update one document when Gmail requirements change without rereading sixty pages. Each guide cross-links to playbooks and vertical pages so implementation stays concrete. Marketing stack angle throughout: capture, lifecycle, SMS, proof, loyalty, analytics — not email-only advice divorced from popup and SMS collision reality.</p>
-
-        <h2>Documentation output template</h2>
-        <p>After each guide, save one page internally: owner name, last updated date, linked live flows, open risks, next review date. Guides without internal documentation become advice nobody executes — the hub exists to force stack governance into artifacts your team owns, not PDFs an agency keeps.</p>
+        <h2>Choose a guide by the decision in front of you</h2>
+        <p>This library helps the person responsible for coordinating a Shopify marketing stack. Start with the problem you need to resolve, then leave with a document your team can use. You do not need to install every kind of app or read every guide before improving one journey.</p>
+        <h2>Find your starting point</h2>
+        <div class="overflow-x-auto"><table class="data-table">
+          <thead><tr><th>Your situation</th><th>Start here</th><th>Leave with</th></tr></thead>
+          <tbody>
+            <tr><td>Several tools can send to the same customer</td><td><a class="link" href="/guides/stack-architecture">Stack architecture</a>, then <a class="link" href="/guides/cross-channel-coordination">cross-channel coordination</a></td><td>A map of journey owners and explicit rules for overlapping messages</td></tr>
+            <tr><td>Signups arrive without the right welcome message</td><td><a class="link" href="/guides/popup-to-email-handoff">Popup to email handoff</a></td><td>A field map from signup source and permission record to the intended welcome branch</td></tr>
+            <tr><td>A sale changes offers across several journeys</td><td><a class="link" href="/guides/seasonal-campaigns">Seasonal campaign governance</a></td><td>A campaign calendar with eligibility, offer precedence, owners and stop conditions</td></tr>
+            <tr><td>Reports disagree about revenue</td><td><a class="link" href="/guides/attribution">Attribution</a></td><td>Agreed metric definitions and a plan to separate attributed sales from incremental effect</td></tr>
+            <tr><td>The app bill grows but responsibilities remain unclear</td><td><a class="link" href="/guides/tool-sprawl">Tool sprawl remediation</a></td><td>An overlap inventory and a retain, replace or retire decision for each disputed job</td></tr>
+            <tr><td>An agency or new operator will take over</td><td><a class="link" href="/guides/agency-vs-inhouse">Agency vs in-house</a></td><td>A responsibility and access plan, including approval and handback</td></tr>
+          </tbody>
+        </table></div>
+        <h2>Read enough to complete one handoff</h2>
+        <p>For a new stack, begin with architecture to assign responsibilities. Follow the signup path through popup handoff and list hygiene before expanding the audience. For an existing stack, investigate the failing journey first: a missing welcome message needs a capture-to-destination trace, while conflicting sale offers need coordination rules. A new vendor is only one possible remedy.</p>
+        <p>When introducing rewards, read loyalty integration before designing messages around tier or points state. When adding customer reviews to campaigns, use the reviews and UGC guide to plan placement and check the right to reuse each asset. These guides address dependencies; the linked app reviews are separate purchasing research.</p>
       </article>
 
       <div class="mt-12 grid gap-4 md:grid-cols-2">
@@ -115,103 +51,21 @@ const desc = description(site, 'guides');
         <a class="card" href="/guides/list-hygiene"><h3 class="text-xl font-black text-white">List hygiene across the stack</h3><p class="mt-2 text-sm text-slate-300">sunset rules, consent mapping, and deliverability protection</p></a>
       </div>
       <article class="prose-shopify mt-12 max-w-4xl card">
-      <h2>Terms that decide the outcome</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>Term</th><th>Why it matters here</th></tr></thead>
-      <tbody>
-      <tr><td>Purchaser suppression</td><td>Excluding recent buyers from acquisition and cart flows the moment their order syncs from Shopify</td></tr>
-      <tr><td>Collision calendar</td><td>A shared schedule of which app messages which segment when, so two layers never fire the same offer in one window</td></tr>
-      <tr><td>Contribution margin</td><td>Revenue minus discounts, refunds, product cost, and app/usage fees — the denominator that makes stack costs legible</td></tr>
-      <tr><td>Suppression window</td><td>The days after a purchase or offer during which a profile is excluded from overlapping messages</td></tr>
-      <tr><td>Consent state</td><td>The email and SMS permission record, with timestamps and source, that must survive any migration intact</td></tr>
-      <tr><td>Holdout</td><td>A suppressed segment that receives nothing, used to measure incremental lift instead of last-click attribution</td></tr>
-      </tbody></table></div>
-      <p>If any of these are undefined for your store, define them before the operator guide library — they are cheaper to write down than to discover during a peak week.</p>
-      <h2>Vertical adjustments</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>Store type</th><th>Adjustment</th></tr></thead>
-      <tbody>
-      <tr><td>High-AOV (jewelry, furniture)</td><td>Education and proof before discounts; blanket % off trains wait-for-sale behavior</td></tr>
-      <tr><td>Fashion and apparel</td><td>Season, size, and returns data should shape audience logic before any send</td></tr>
-      <tr><td>Subscription boxes</td><td>Billing and delivery state gate every retention message</td></tr>
-      <tr><td>B2B and wholesale</td><td>Account, quote, and rep handoff context outranks consumer discount logic</td></tr>
-      <tr><td>Pet and consumables</td><td>Consumption windows beat calendar timing for replenishment</td></tr>
-      </tbody></table></div>
-      <p>Pair the vertical adjustment with the flow-level test above — the operator guide library resolves differently at $40k/mo than at $400k/mo even inside one vertical.</p>
-      <p>Keep due diligence honest: <a class="link" href="/guides/stack-architecture">stack architecture</a> <a class="link" href="/guides/list-hygiene">list hygiene</a> <a class="link" href="/guides/seasonal-campaigns">seasonal campaign governance</a> <a class="link" href="/guides/attribution">attribution honesty</a> <a class="link" href="/use-cases/welcome-series">welcome-series playbook</a> <a class="link" href="/guides/tool-sprawl">the tool-sprawl audit</a>, and re-check official pricing pages before any annual commitment.</p>
-      <h2>Scenarios worth replaying</h2>
-      <p><strong>Lean DTC ($30–50k/mo):</strong> one owner, capture feeding a short welcome path, SMS reserved for cart. In the operator guide library, prefer the option deployable in a week with exclusions visible from day one.</p>
-      <p><strong>Growth ($100–250k/mo):</strong> a data hire exists, so predictive segments and holdouts become realistic gates — not brochure features.</p>
-      <p><strong>Subscription brand:</strong> pause, skip, and failed-payment states must suppress replenishment promos the same day a charge processes. If the platform cannot read that state without middleware, it is the wrong shape.</p>
-      <h2>What this actually costs at your volume</h2>
-      <p>Pricing pages are a starting quote, not a contract. Build a twelve-month model with your real contact growth, send calendar, SMS volume, and seat count, and include the app fees of every layer that touches the same shopper. Verify current numbers on official pricing pages — this page deliberately does not quote figures that age badly.</p>
-      <p>Include failure costs: duplicate messages from missing suppressions, discount leakage to existing purchasers, and the hours your team spends reconciling platform attribution against Shopify net sales. Those line items routinely exceed the difference between two headline tiers.</p>
-      <h2>Decision table</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>If your bottleneck is…</th><th>Lean toward</th><th>Why it matters</th></tr></thead>
-      <tbody>
-      <tr><td>Consent clarity and purchaser suppression</td><td>The tool that reads Shopify order state natively</td><td>Buyers should exit promo flows the day they purchase</td></tr>
-      <tr><td>Welcome and cart recovery depth</td><td>The tool your marketer can edit without a ticket</td><td>Sale-week editability is the real feature</td></tr>
-      <tr><td>SMS urgency after email silence</td><td>A dedicated SMS layer with shared suppression</td><td>One cart text beats three channels screaming one coupon</td></tr>
-      <tr><td>Proof and loyalty handoffs</td><td>The tool that reads review and tier state</td><td>Winback offers should respect loyalty status</td></tr>
-      <tr><td>Peak-season governance</td><td>The tool with visible exclusions and collision controls</td><td>BFCM punishes undocumented suppressions</td></tr>
-      <tr><td>Reporting you can defend to finance</td><td>The tool that reconciles with Shopify net sales</td><td>Platform last-click is not margin</td></tr>
-      </tbody></table></div>
-      <p>Read the table against your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting — not against feature counts. When both columns point at the same tool, name one owner and one metric before installing anything else around the operator guide library.</p>
-      <h2>Consent, suppression, and margin checklist</h2>
-      <ul>
-      <li>Export consent timestamps and popup source tags before changing any sender</li>
-      <li>Suppress existing purchasers from acquisition offers the same day the order syncs</li>
-      <li>Share one suppression calendar across email, SMS, and onsite layers</li>
-      <li>Cap discounts by cart value and customer discount-sensitivity history</li>
-      <li>Enforce SMS quiet hours and TCPA-safe opt-in language at checkout</li>
-      <li>Read subscription pause, skip, and failed-payment state before replenishment sends</li>
-      <li>Exclude gift buyers from post-purchase replenishment and winback</li>
-      <li>Exclude employees, wholesale accounts, and test orders from lifecycle metrics</li>
-      <li>Sunset unengaged profiles 30–90 days before peak season</li>
-      <li>Reconcile platform-attributed revenue with Shopify net sales weekly</li>
-      <li>Track app costs as a percentage of contribution margin, not of revenue</li>
-      <li>Run a holdout on one flow per quarter if volume allows</li>
-      </ul>
-      <h2>App costs, margin, and the suppression tax</h2>
-      <p>Every additional app that can message a shopper adds a coordination tax. Consent stored in three tools drifts within weeks; the fix is a written ownership map — which app owns capture, which owns lifecycle, which owns SMS urgency, which owns proof — plus shared suppression exports reviewed monthly.</p>
-      <p>Purchaser suppression is the highest-yield rule in most stacks: an acquisition discount sent to a customer who bought yesterday is pure margin leakage and a trust hit. Whatever you choose, verify order-state sync latency and test it with a real order, not a sandbox event.</p>
-      <p>Defend the stack budget in margin terms: total SaaS fees plus usage plus operator hours, against incremental contribution margin after discounts. Apps that cannot name the metric they move should be the first candidates for retirement at renewal.</p>
-      <h2>How each stack layer changes the operator guide library</h2>
-      <h3>Capture layer</h3>
-      <p>Popups and quizzes should tag source and consent at the moment of capture so welcome branching and suppression downstream are possible. If the operator guide library weakens that handoff, you will pay for it in duplicate offers later.</p>
-      <h3>Lifecycle layer</h3>
-      <p>Welcome through winback needs documented triggers, delays, and exclusions. Prefer the platform that makes exclusions visible to a marketer during sale week, not hidden in support tickets.</p>
-      <h3>SMS layer</h3>
-      <p>SMS is scarce urgency: one cart text after email silence, quiet hours enforced, consent shared with email. A tool that treats SMS as a parallel blast channel will burn the subscriber base you paid to build.</p>
-      <h3>Proof, loyalty, and analytics</h3>
-      <p>Review status and loyalty tier should suppress or reshape offers; analytics should reconcile platform attribution against Shopify net sales. If the operator guide library breaks those reads, margin quietly leaks even while dashboards look green.</p>
-      <h2>90-day comparison plan</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>Weeks</th><th>Test</th><th>Gate</th></tr></thead>
-      <tbody>
-      <tr><td>1–2</td><td>Audit live tools, map consent, rebuild welcome and cart in both the incumbent and the challenger</td><td>Identical rules reproduce in both; exclusions visible</td></tr>
-      <tr><td>3–6</td><td>Post-purchase and winback with purchaser and gift-buyer suppressions</td><td>No duplicate touches in one intent window</td></tr>
-      <tr><td>7–10</td><td>Peak-season dry run: edit an exclusion during a simulated sale week</td><td>Marketer completes the edit without developer help</td></tr>
-      <tr><td>11–12</td><td>Reconcile Shopify orders vs platform attribution; holdout if volume allows</td><td>Incremental margin — not last-click — decides the winner</td></tr>
-      </tbody></table></div>
-      <p>Never migrate the week before peak season. If the calendar forces it, run parallel suppressions for fourteen days and move welcome and cart first, winback last.</p>
-      <h2>Common follow-up questions</h2>
-      <h3>Can we run both tools instead of choosing?</h3>
-      <p>Sometimes — but only with one job per app and a written suppression calendar. Overlapping lifecycle tools without documented exclusions train unsubscribes faster than any campaign problem.</p>
-      <h3>What is the fastest way to test this on a real store?</h3>
-      <p>Rebuild welcome, cart, post-purchase, and winback with identical rules in a sandbox or a suppressed segment, then score exclusion visibility, Shopify event fidelity, and operator minutes. Four flows, one owner, two weeks.</p>
-      <h3>How do we know it worked after ninety days?</h3>
-      <p>Compare incremental contribution margin after discounts against a holdout or prior period, unsubscribe and complaint rates, and the hours your team spends maintaining flows. If maintenance grew faster than margin, the decision was wrong.</p>
-      <h2>Mistakes that make the operator guide library more expensive</h2>
-      <ul>
-      <li>Copying a competitor stack without matching order volume, catalog complexity, or team size</li>
-      <li>Buying for a feature matrix instead of the one leak that is actually costing margin</li>
-      <li>Letting two apps own the same journey because neither was explicitly assigned away from it</li>
-      <li>Judging success on platform-reported last-click revenue instead of Shopify net margin</li>
-      <li>Deferring list hygiene until deliverability degrades right before peak season</li>
-      <li>Signing annual contracts before the four-flow test produced a number</li>
-      </ul>
+        <h2>Turn reading into an operating record</h2>
+        <p>For the guide you choose, record the decision, accountable owner, affected tools and journeys, required data, unresolved questions and review trigger. Link to the actual configuration rather than copying settings into an abandoned document. Give the next operator enough context to explain why a rule exists.</p>
+        <h3>Example: a signup offer conflicts with a seasonal promotion</h3>
+        <p>This is a proposed investigation, not a reported merchant result. Capture an example signup, identify its source and offer, and trace the welcome branch. Compare that branch with the seasonal campaign eligibility rules. Decide which offer takes precedence, who can approve the change, and what happens to people already waiting in the flow. Use popup handoff for the data trace and seasonal governance for the temporary offer rules.</p>
+        <p>Before enabling the change, test with controlled profiles excluded from live campaigns. Check the intended message, the suppressed message, purchase during a delay, and an opt-out. Save the observed outcome and any limitations. The hub supplies the route to the relevant guide; it does not certify that a particular app can enforce the rule.</p>
+        <h2>Use the right part of the site</h2>
+        <ul>
+          <li><a class="link" href="/use-cases">Use-case playbooks</a> focus on a particular customer moment, such as welcome, cart recovery or post-purchase.</li>
+          <li><a class="link" href="/for">Store-type guides</a> bring catalog, fulfillment and customer constraints into the plan.</li>
+          <li><a class="link" href="/apps">App directory</a> and <a class="link" href="/compare">comparisons</a> help evaluate candidate tools after requirements are clear.</li>
+          <li><a class="link" href="/alternatives">Alternatives</a> help frame replacement options when the existing tool cannot meet a documented need.</li>
+        </ul>
+        <h2>Keep the decision current</h2>
+        <p>Revisit the relevant operating record when a tool, integration, offer, responsible person or customer-data field changes. Before a major campaign, check that the documented exclusions still match the live configuration. Afterward, record what failed and assign the repair rather than treating a calendar review as evidence that delivery worked.</p>
+        <p>These are editorial planning guides, not results from merchant trials. Product capabilities, pricing, permissions and account-specific integration behavior require current primary documentation and validation in the intended account before a purchasing or rollout decision.</p>
       </article>
     </div>
   </section>

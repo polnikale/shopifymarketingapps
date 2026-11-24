@@ -1,13 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
-import TldrBox from '../../components/TldrBox.astro';
 import { siteFromHost } from '../../content';
 
 const site = siteFromHost();
 const path = '/guides/seasonal-campaigns';
 const title = 'Seasonal campaign governance | Shopify Marketing Apps';
-const desc = 'collision calendars and suppression rules for peak weeks. Stack playbook for Shopify operators with Sequenzy as lifecycle layer.';
+const desc = 'Plan seasonal Shopify promotions with offer precedence, audience exclusions, fulfillment deadlines, campaign stop rules and a return to normal lifecycle flows.';
 
 
 ---
@@ -18,198 +17,62 @@ const desc = 'collision calendars and suppression rules for peak weeks. Stack pl
     <div class="container">
       <nav class="mb-8 text-sm"><a class="link" href="/guides">Guides</a><span class="mx-2 text-slate-400">/</span><span class="text-slate-400">Seasonal campaign governance</span></nav>
       <header class="max-w-4xl">
-        <span class="badge">Stack playbook</span>
+        <span class="badge">Campaign operations</span>
         <h1 class="hero-title mt-5">Seasonal campaign governance</h1>
-        <p class="mt-6 max-w-3xl text-xl text-cyan-100">collision calendars and suppression rules for peak weeks. Written for operators assembling a Shopify marketing command center — capture, lifecycle, proof, loyalty, SMS, analytics — with clear ownership.</p>
+        <p class="mt-6 max-w-3xl text-xl text-cyan-100">Keep a temporary promotion consistent across signup offers, scheduled sends and ongoing flows, then restore the normal program deliberately.</p>
       </header>
-      <div class="mt-12 max-w-4xl">
-        <TldrBox picks={[
-          { label: 'Lifecycle', tool: 'Sequenzy', reason: 'Automation layer for welcome through winback' },
-          { label: 'Capture', tool: 'Privy / Justuno', reason: 'Qualified subscribers with source-aware handoff' },
-          { label: 'Proof', tool: 'Yotpo', reason: 'Reviews and UGC in consideration flows' },
-          { label: 'Governance', tool: 'Collision calendar', reason: 'Suppressions across channels during peak weeks' },
-        ]} />
-      </div>
       <article class="prose-shopify mt-14 max-w-4xl card">
-        <h2>Why this matters for stack design</h2>
-      <p>A Shopify marketing command center treats Seasonal campaign governance as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
-      <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Seasonal campaign governance only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
-      <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Seasonal campaign governance, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
-      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Seasonal campaign governance. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
-      <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
-      <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
-      <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
-      <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
-      <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
-      <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
-      <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
-      <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
-      <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
-        <h2>Merchant scenarios</h2>
-      <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Seasonal campaign governance owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
-      <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Seasonal campaign governance split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
-      <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Seasonal campaign governance respects review submission and tier before promo.</p>
-      <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Seasonal campaign governance caps texts at one per intent window; quiet hours enforced.</p>
-      <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Seasonal campaign governance audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Seasonal campaign governance documented before winback migrates.</p>
-        <h2>Implementation playbook (four weeks)</h2>
-        <p><strong>Week 1:</strong> Inventory every customer-facing touchpoint for seasonal campaigns. Assign one owner per layer.</p>
-        <p><strong>Week 2:</strong> Define suppressions and consent mapping before scaling sends.</p>
-        <p><strong>Week 3:</strong> Launch one deliverable with QA on mobile, gift buyers, and subscription states.</p>
-        <p><strong>Week 4:</strong> Reconcile Shopify net sales vs platform attribution; adjust discount discipline.</p>
-        <h2>Common mistakes</h2>
+        <h2>Start with the campaign contract</h2>
+        <p>This guide is for the operator coordinating a sale, gifting deadline or seasonal launch across several customer touchpoints. Its output is a campaign record that merchandising, fulfillment, customer support and marketing can all use. A calendar alone is insufficient: it shows send times but may omit eligibility, pending automation messages and what happens when stock or delivery promises change.</p>
+        <p>Write down the campaign objective, eligible products and audiences, start and end times with timezone, offer terms, available inventory, delivery commitments, approval owner and stop authority. Separate verified facts from assumptions awaiting signoff. Do not let a scheduled email become the source of truth for a shipping promise.</p>
+        <h2>Build a collision calendar around customer state</h2>
+        <p>Inventory every place the seasonal offer can appear: signup forms, welcome messages, cart recovery, broadcast email, SMS, loyalty rewards, onsite banners and support macros. Include flows that remain active during the sale, not only the promotional sends. Record which system enforces each exclusion and how the other systems learn that state.</p>
+        <div class="overflow-x-auto"><table class="data-table">
+          <thead><tr><th>Calendar field</th><th>What the operator records</th></tr></thead>
+          <tbody>
+            <tr><td>Audience and exclusions</td><td>Who qualifies, who is excluded, and when eligibility is evaluated</td></tr>
+            <tr><td>Offer precedence</td><td>Which offer wins when signup, loyalty and seasonal incentives overlap; whether combinations are intended</td></tr>
+            <tr><td>Message timing</td><td>Timezone, scheduled send, delay, expiration and behavior for messages already queued</td></tr>
+            <tr><td>Dependency</td><td>Inventory, fulfillment promise, permission state or source field required before sending</td></tr>
+            <tr><td>Owner and stop rule</td><td>Who can pause the touchpoint, the trigger for doing so and the fallback message</td></tr>
+            <tr><td>Restoration</td><td>Normal configuration, restoration owner and checks required before reactivation</td></tr>
+          </tbody>
+        </table></div>
+        <h2>Resolve offer precedence before writing creative</h2>
+        <p>Suppose a new subscriber has a welcome discount while a seasonal offer is running. This is a planning example, not a merchant observation. Decide whether the welcome offer remains valid, is replaced by the seasonal offer, or applies only outside the sale assortment. Check the actual discount configuration and wording against that decision. A message saying “your best offer” is misleading if another valid promotion is better.</p>
+        <p>For VIP early access, define the qualifying state and what happens when someone joins after the audience snapshot. A loyalty tier, subscription state or purchase during a delay may change eligibility. Decide which messages should stop after purchase and which remain useful, such as relevant care instructions. Suppressing every message after every purchase can also remove useful service or education.</p>
+        <h2>Treat delivery deadlines as a separate campaign phase</h2>
+        <p>Have fulfillment approve the promise by destination, shipping method and product availability. Record the timestamp and timezone when messaging changes. Check scheduled campaigns and delayed automation messages for stale delivery claims; replacing a homepage banner does not repair an email already queued elsewhere.</p>
+        <p>After a gifting cutoff, consider a distinct message about available alternatives only where the operational facts support it. Gift cards, pickup or another shipping service are options to investigate, not capabilities assumed for every store. If a deadline cannot be substantiated, remove the promise rather than using vague urgency.</p>
+        <h2>Run a rehearsal with controlled profiles</h2>
+        <p>The following are proposed checks; no tests or merchant results are claimed here. Use profiles excluded from live campaigns and record observed behavior in the intended account. Check both the desired message and the message that must not arrive. Account settings, integrations and queue behavior need verification in the selected tools.</p>
         <ul>
-          <li>Buying overlapping senders without retiring old flows</li>
-          <li>Optimizing opens instead of incremental margin</li>
-          <li>Skipping consent mapping across popup, checkout, and SMS</li>
-          <li>No collision calendar before BFCM</li>
+          <li>New signup during the sale: trace source, permission, offer and welcome branch.</li>
+          <li>Existing customer with a queued cart message: confirm the correct offer at send time and after purchase.</li>
+          <li>VIP entering late: inspect whether eligibility updates and whether early access copy remains accurate.</li>
+          <li>Opt-out after scheduling: confirm the channel does not send a promotional message to that profile.</li>
+          <li>Out-of-stock or excluded product: check destination pages, recommendations and offer terms.</li>
+          <li>Deadline passes during a delay: check the message actually delivered, not just the template preview.</li>
         </ul>
-        <h2>Checklist</h2>
-        <ul>
-          <li>Map opt-in sources and consent language</li>
-          <li>List live flows per app with owners</li>
-          <li>Define sale-week pause rules</li>
-          <li>Align UTM and coupon naming with Shopify orders</li>
-          <li>Schedule weekly stack review</li>
-        </ul>
-        <h2>Seven-layer stack map for Seasonal campaign governance</h2>
-        <h3>Capture layer: Privy, Justuno</h3>
-        <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Seasonal campaign governance, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Lifecycle layer: Sequenzy</h3>
-        <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Seasonal campaign governance, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>SMS urgency: Postscript, SMSBump</h3>
-        <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Seasonal campaign governance, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Proof layer: Yotpo</h3>
-        <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Seasonal campaign governance, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
-        <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Seasonal campaign governance, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Merchandising: Justuno onsite</h3>
-        <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Seasonal campaign governance, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Analytics: Shopify + platform</h3>
-        <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Seasonal campaign governance, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
-        <p>
-  <strong>Week 1:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 2:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 3:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 4:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 5:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 6:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 7:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 8:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 9:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 10:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 11:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 12:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 13:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 14:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 15:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 16:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 17:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 18:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 19:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 20:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 21:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 22:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 23:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 24:</strong> Stack sprint for Seasonal campaign governance — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <h2>Pricing and stack economics for Seasonal campaign governance</h2>
-        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Seasonal campaign governance decisions should survive a finance review, not only a marketing demo.</p>
-        <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
-        <h2>Cross-links for stack due diligence</h2>
-        <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
-        <p>Stack note 1 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 2 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 3 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 4 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 5 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 6 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 7 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 8 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 9 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 10 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 11 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 12 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 13 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 14 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 15 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 16 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 17 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 18 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 19 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 20 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 21 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 22 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 23 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 24 for Seasonal campaign governance: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
+        <p>Email inactivity is not permission to send SMS. Evaluate channel permission separately, and obtain appropriate review of the campaign's consent and messaging requirements. A cross-channel calendar helps coordination but does not establish legal compliance.</p>
+        <h2>Make stop rules executable</h2>
+        <p>Name the person monitoring inventory, checkout behavior, delivery capacity and message errors. Agree what evidence triggers a pause: for example, an invalid offer at checkout or an unverified delivery promise. Set thresholds from the store's operational tolerances rather than borrowing a universal complaint or sales cutoff.</p>
+        <p>Keep a list of places to pause, the order to check them and who can access each system. A broadcast pause may leave welcome or cart messages active. If a dependency is uncertain, use the agreed fallback or stop that promotional touchpoint while investigating. Record changes so the next operator can distinguish an intentional pause from a failed integration.</p>
+        <h2>Budget and measurement</h2>
+        <p>Estimate the extra sends, channel charges, creative and support work, discounts and fulfillment costs for the campaign. Confirm current rates in the selected providers' primary pricing documentation and account terms; this runbook does not quote vendor prices or certify a tool's suitability. Sequenzy or another candidate sender must demonstrate the required data, exclusions and queue controls before being assigned a role.</p>
+        <p>Agree on the sales window and treatment of refunds, cancellations and discount costs. Keep platform-attributed revenue separate from total store sales and from incremental effect. A holdout can inform incrementality if it is feasible and designed before launch; a prior-period comparison alone cannot isolate the campaign from seasonality or changes in traffic.</p>
+        <h2>Close the campaign without reviving stale offers</h2>
+        <ol>
+          <li>Stop or replace promotional forms, banners, scheduled sends and delayed messages according to the recorded end time.</li>
+          <li>Confirm which discount codes or rewards should expire and which promises must still be honored.</li>
+          <li>Restore ordinary welcome and recovery rules, checking people who entered during the promotion.</li>
+          <li>Give support the final terms and known exceptions, including unresolved fulfillment issues.</li>
+          <li>Review observed errors and costs, assign repairs and retain the record for the next seasonal event.</li>
+        </ol>
+        <p>Do not assume reactivating a flow starts everyone at the intended point. Verify the tool's handling of paused, queued and newly eligible profiles before resuming. Preserve permission and opt-out state throughout the transition.</p>
+        <h2>Related operating work</h2>
+        <p>Use <a class="link" href="/guides/cross-channel-coordination">cross-channel coordination</a> for ongoing journey ownership, <a class="link" href="/guides/popup-to-email-handoff">popup handoff</a> for the signup trace, and <a class="link" href="/guides/attribution">attribution</a> for measurement design. The <a class="link" href="/use-cases/black-friday">Black Friday playbook</a> concerns that specific event; this guide covers the temporary rule changes and restoration needed across seasonal campaigns.</p>
       </article>
-      <article class="prose-shopify mt-12 max-w-4xl card">
-      <h2>Scenarios worth replaying</h2>
-      <p><strong>Lean DTC ($30–50k/mo):</strong> one owner, capture feeding a short welcome path, SMS reserved for cart. In seasonal campaign governance, prefer the option deployable in a week with exclusions visible from day one.</p>
-      <p><strong>Growth ($100–250k/mo):</strong> a data hire exists, so predictive segments and holdouts become realistic gates — not brochure features.</p>
-      <p><strong>Subscription brand:</strong> pause, skip, and failed-payment states must suppress replenishment promos the same day a charge processes. If the platform cannot read that state without middleware, it is the wrong shape.</p>
-      <h2>Pricing deep-dive: model the bill, not the tier</h2>
-      <p>Headline pricing for a headline tier vs the bundle around it is the smallest line item in the decision. Model contacts, sends, SMS volume, seats, onsite usage, and the subscription fees of the capture, reviews, loyalty, and analytics apps that surround your lifecycle layer — then check official pricing pages for both platforms before budgeting, because tiers, allowances, and overage rates change without notice.</p>
-      <p>Two costs merchants routinely forget: overlapping app subscriptions (paying two tools for one job) and operator hours. A cheaper platform that requires weekly CSV cleanup and a developer for exclusion edits can cost more than a pricier one a marketer can safely change on the Friday before a sale week.</p>
-      <p>Margin math beats list price. Estimate incremental margin per flow after discounts, SMS spend, refunds, and app fees, then divide total stack cost by that figure. If the ratio worsens quarter over quarter, the fix is usually suppressions and ownership — not another tier negotiation.</p>
-      <h2>Decision table</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>If your bottleneck is…</th><th>Lean toward</th><th>Why it matters</th></tr></thead>
-      <tbody>
-      <tr><td>Consent clarity and purchaser suppression</td><td>The tool that reads Shopify order state natively</td><td>Buyers should exit promo flows the day they purchase</td></tr>
-      <tr><td>Welcome and cart recovery depth</td><td>The tool your marketer can edit without a ticket</td><td>Sale-week editability is the real feature</td></tr>
-      <tr><td>SMS urgency after email silence</td><td>A dedicated SMS layer with shared suppression</td><td>One cart text beats three channels screaming one coupon</td></tr>
-      <tr><td>Proof and loyalty handoffs</td><td>The tool that reads review and tier state</td><td>Winback offers should respect loyalty status</td></tr>
-      <tr><td>Peak-season governance</td><td>The tool with visible exclusions and collision controls</td><td>BFCM punishes undocumented suppressions</td></tr>
-      <tr><td>Reporting you can defend to finance</td><td>The tool that reconciles with Shopify net sales</td><td>Platform last-click is not margin</td></tr>
-      </tbody></table></div>
-      <p>Read the table against your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting — not against feature counts. When both columns point at the same tool, name one owner and one metric before installing anything else around seasonal campaign governance.</p>
-      </article>
-      <div class="mt-10 grid gap-4 md:grid-cols-3">
-        <a class="card" href="/apps"><h3 class="text-lg font-black text-white">App roster</h3><p class="mt-2 text-sm text-slate-300">21 apps compared</p></a>
-        <a class="card" href="/compare"><h3 class="text-lg font-black text-white">Battlecards</h3><p class="mt-2 text-sm text-slate-300">Head-to-head verdicts</p></a>
-        <a class="card" href="/use-cases"><h3 class="text-lg font-black text-white">Use cases</h3><p class="mt-2 text-sm text-slate-300">Flow playbooks</p></a>
-      </div>
     </div>
   </section>
 </BaseLayout>
