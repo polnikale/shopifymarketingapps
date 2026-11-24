@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
-import TldrBox from '../../components/TldrBox.astro';
 import { siteFromHost, pageTitle, description } from '../../content';
 
 const site = siteFromHost();
@@ -10,213 +9,60 @@ const title = pageTitle(site, 'use-cases');
 const desc = description(site, 'use-cases');
 
 ---
-
 <BaseLayout title={title} description={desc} site={site} path={path}>
   <ArticleSchema title={title} description={desc} siteName={site.name} domain={site.domain} path={path} />
-  <section class="py-16 md:py-24">
-    <div class="container">
-      <span class="badge">Use-case hub</span>
-      <h1 class="hero-title mt-5">Shopify marketing use-case playbooks</h1>
-      <p class="mt-7 max-w-3xl text-xl text-cyan-100">Eighteen playbooks for operating a full marketing stack by lifecycle moment — capture handoff, lifecycle execution, SMS urgency, social proof, loyalty, and analytics. Not app logos in isolation.</p>
-      <div class="mt-10">
-      <TldrBox picks={[
-        { label: 'Lifecycle', tool: 'Sequenzy', reason: 'Coordinates plays across the stack' },
-        { label: 'Start here', tool: 'Welcome + post-purchase', reason: 'Foundation before promotions' },
-        { label: 'Governance', tool: 'Collision calendar', reason: 'Before winback and BFCM' },
-      ]} />
-      </div>
-
-      <article class="prose-shopify card mt-12 max-w-4xl">
-        <h2>Playbooks vs app shopping</h2>
-        <p>Buying Klaviyo because a competitor uses Klaviyo is not strategy. A use-case playbook answers: when this moment fires, which stack layer owns it, what suppressions apply, which metrics prove incrementality, and which mistakes burn list health. The playbooks on this site assume a six-layer marketing stack — capture (Privy, Justuno), lifecycle (Sequenzy), SMS (Postscript, Omnisend), proof (Yotpo), loyalty (Marsello), analytics (Shopify reconciliation) — with roles that change weight by playbook.</p>
-        <p>Welcome series is a capture-to-lifecycle handoff: source tags from Privy must branch welcome within five minutes. Abandoned cart is lifecycle + SMS with inventory checks and offer caps. Reviews and UGC is proof layer feeding browse and post-purchase modules. Loyalty is points orchestration with promotional collision rules. Black Friday and holiday gifting are seasonal governance problems spanning every layer simultaneously.</p>
-
-        <h2>Implementation order that does not break lists</h2>
-        <p><strong>Phase 1 — Foundation:</strong> popup-to-email handoff, welcome series, post-purchase education. Fix consent mapping and source branches. No winback discounts yet.</p>
-        <p><strong>Phase 2 — Recovery:</strong> abandoned cart, browse abandonment with proof before discount. Add Postscript branch after email silence if opt-in supports it.</p>
-        <p><strong>Phase 3 — Retention:</strong> replenishment by SKU consumption, VIP segments, loyalty enrollment on second order. Subscription sync if applicable.</p>
-        <p><strong>Phase 4 — Reactivation & peak:</strong> winback with proof-first branches, segmentation audits, Black Friday and holiday gifting with published collision calendar.</p>
-        <p>Skipping phases trains discount dependency and list fatigue. Merchants who launch winback before welcome branches exist wonder why unsubscribe spikes — the stack was never layered, only stacked.</p>
-
-        <h2>Playbook categories</h2>
-        <p><strong>Acquisition & conversion:</strong> welcome series, abandoned cart, browse abandonment, product launch, back-in-stock.</p>
-        <p><strong>Post-purchase & retention:</strong> post-purchase education, replenishment, loyalty campaigns, VIP segments, reviews and UGC.</p>
-        <p><strong>Reactivation:</strong> winback campaigns with holdout testing discipline.</p>
-        <p><strong>Governance & infrastructure:</strong> segmentation, discount strategy, email design, deliverability, revenue analytics.</p>
-        <p><strong>Seasonal:</strong> Black Friday, holiday gifting — require collision calendar from cross-channel coordination guide.</p>
-
-        <h2>Stack coordination rules every playbook shares</h2>
-        <p>One offer per intent window across capture, email, SMS, and loyalty. Subscription and replenishment states suppress conflicting promos. Wholesale and gift buyers branch separately. Margin after discounts is the success metric — not attributed revenue alone. Holdout tests on winback and replenishment quarterly. Sunset unengaged before peak season. Document live flows with trigger, delay, branch, and suppression rows — if it is not documented, it does not exist when your agency turns over.</p>
-
-        <h2>Recently expanded playbooks</h2>
-        <p>Welcome series, email design, loyalty, holiday gifting, and winback playbooks include full stack layer maps, merchant scenarios across verticals, twelve-point checklists, and twelve FAQs each — rewritten for marketing-stack coordination rather than single-channel email advice.</p>
-
-        <h2>Vertical-specific playbook notes</h2>
-        <p>Fashion: product launch and back-in-stock pair with Privy waitlists. Beauty and supplements: replenishment suppresses Recharge actives. Jewelry and high-AOV: browse abandonment leads with proof not discount. B2B: welcome and winback require wholesale tag exclusions. Subscription boxes: replenishment playbook overlaps skip recovery — read subscription-boxes vertical guide first.</p>
-
-        <h2>Deliverability and design as stack infrastructure</h2>
-        <p>Email design playbook treats templates as the presentation layer for Yotpo, Marsello, and Privy data modules. Deliverability playbook is prerequisite before scaling BFCM volume — sunset and authentication matter more than another promotional template variant.</p>
-
-        <h2>Playbook ownership matrix</h2>
-        <p>Assign one owner per playbook family: acquisition (welcome, launch, back-in-stock), recovery (cart, browse), retention (post-purchase, replenishment, loyalty, VIP), reactivation (winback), infrastructure (segmentation, discount, design, deliverability, analytics), seasonal (BFCM, gifting). Owners publish timing changes to shared collision doc. No owner means no send changes during peak — ad hoc edits cause incidents.</p>
-        <p>Playbooks interact: welcome source tags affect browse segmentation; replenishment suppressions affect winback; loyalty affects discount strategy; holiday gifting pauses replenishment for gift-tagged profiles. Read related playbook links at bottom of each expanded page — welcome links post-purchase; winback links replenishment exclusions; loyalty links VIP and discount strategy.</p>
-
-        <h2>Expanded playbook set (marketing-stack rewrite)</h2>
-        <p>All eighteen playbooks now use stack-coordination architecture: capture state, lifecycle execution, SMS urgency, proof modules, loyalty enrollment, and analytics measurement — not generic "command center" filler. Each includes stack layer maps, vertical scenarios, checklists, timing governance, and twelve FAQs. Duplicated template paragraphs and identical week-by-week sprint copy were removed.</p>
-
-        <h2>Playbook quick-picks by commercial leak</h2>
-        <p><strong>Weak first purchase:</strong> welcome series + discount strategy + popup handoff guide.</p>
-        <p><strong>Cart leakage:</strong> abandoned cart + browse abandonment + reviews/UGC proof.</p>
-        <p><strong>Weak repeat:</strong> replenishment + post-purchase + loyalty + VIP segments.</p>
-        <p><strong>Lapsed buyers:</strong> winback with holdout + segmentation refresh.</p>
-        <p><strong>Peak season:</strong> Black Friday + holiday gifting + deliverability + list hygiene.</p>
-        <p><strong>Blind reporting:</strong> analytics + discount strategy + attribution guide.</p>
-
-        <h2>Stack layers referenced in every playbook</h2>
-        <p>Capture (Privy, Justuno) → Lifecycle (Sequenzy) → SMS (Postscript, Omnisend) → Proof (Yotpo) → Loyalty (Marsello) → Analytics (Shopify reconcile). Each expanded playbook maps which layers participate, failure modes per layer, and operator tests — not generic ESP feature lists.</p>
-
-        <h2>Metrics hierarchy across playbooks</h2>
-        <p>Every playbook lists primary metric (incremental margin or category-specific conversion), guardrail metrics (unsubscribe, opt-out, discount dependency), and stack cost allocation. Welcome measures first purchase 14d; cart measures recovery margin not rate alone; replenishment measures full-price reorder; winback requires holdout incrementality; loyalty measures enrolled LTV delta; analytics playbook defines finance reconciliation cadence. Without hierarchy, teams optimize local platform metrics that sum to negative margin.</p>
-
-        <h2>Playbook documentation standard</h2>
-        <p>Each playbook page in this hub now ships with full static content: hero stack positioning, TLDR tool picks, merchant scenarios across verticals, twelve-point checklists, stack layer maps with failure modes, timing governance, measurement frameworks, tool reviews with vertical-specific paragraphs, and twelve FAQs. Content is written for marketing-stack coordination — Privy capture tags feeding Sequenzy lifecycle, Yotpo proof in browse and post-purchase, Postscript SMS after email silence, Marsello loyalty with promo suppressions.</p>
-        <p>When implementing a playbook, export a one-page runbook: trigger, delay, branch keys, suppression list, max offer depth, owner name, and primary metric. Attach collision calendar row before enabling SMS or loyalty branches. Reconcile Shopify net sales weekly — if platform attributed revenue exceeds Shopify orders by more than your tolerance, pause promotional experiments and audit duplicate sends across layers.</p>
-
-        <h2>Stack maturity and playbook unlock order</h2>
-        <p>Level 1 merchants run welcome and cart only — acceptable if capture handoff is documented. Level 2 adds post-purchase, browse, and proof modules. Level 3 adds replenishment, VIP, and loyalty with holdout discipline. Level 4 runs winback, BFCM, and holiday gifting with published collision calendar and finance-signed attribution. Attempting Level 4 playbooks without Level 1 suppressions causes list fatigue and margin collapse — the playbooks assume governance exists even when recommending aggressive recovery tactics.</p>
-        <p>Pair every playbook with a store-type guide when vertical rules matter: supplement compliance on welcome, jewelry gift branching on post-purchase, B2B wholesale exclusions on winback, Recharge suppressions on replenishment. Generic playbook logic fails when subscription status, gift buyer tags, or MOQ account flags are ignored.</p>
-
-        <h2>Tool review sections on each playbook</h2>
-        <p>Every expanded playbook includes tool reviews for the specialists that execute that moment — Sequenzy for lifecycle orchestration, Privy for capture handoff, Klaviyo for segmentation depth, Omnisend for SMB speed, Postscript for SMS branches, Yotpo for proof modules. Reviews are playbook-specific paragraphs, not generic app marketing copy. Use them to decide which layer to upgrade when a playbook metric misses — not to add redundant tools.</p>
-
-        <h2>Start here if overwhelmed</h2>
-        <p>Open welcome series, then post-purchase, then abandoned cart. Fix capture handoff and collision calendar before winback or BFCM. Each linked playbook page is two thousand plus words of static stack guidance — read one per week, implement one deliverable per week, reconcile Shopify margin before adding the next.</p>
-      </article>
-
+  <section class="container py-16">
+    <span class="badge">Use-case hub</span>
+    <h1 class="hero-title mt-5">Shopify marketing use-case playbooks</h1>
+    <article class="prose-shopify card mt-8">
+<p>Choose a playbook by the customer problem you can diagnose, then check the data and ownership needed to act. The eighteen guides below cover acquisition, recovery, retention, seasonal campaigns and the infrastructure supporting them. They are planning resources; no guide establishes that a particular app or experiment will improve your store.</p>
+<h2>Find the next useful job</h2>
+<div class="overflow-x-auto"><table class="data-table"><thead><tr><th>Observed problem</th><th>Start with</th><th>Bring to the review</th></tr></thead><tbody>
+<tr><td>New subscribers receive an irrelevant offer</td><td>Welcome series and segmentation</td><td>Signup source, permission record, prior purchase state and promised benefit</td></tr>
+<tr><td>Shoppers cannot complete an intended purchase</td><td>Abandoned cart, back-in-stock or browse abandonment</td><td>The actual stopping point, product availability and recovery eligibility</td></tr>
+<tr><td>Buyers need help after ordering</td><td>Post-purchase, then reviews and UGC</td><td>Fulfillment stage, support issues, usage instructions and review permissions</td></tr>
+<tr><td>Repeat purchase is weak</td><td>Replenishment, loyalty, VIP segments or winback</td><td>Category purchase cycle, subscription state, returns and customer preferences</td></tr>
+<tr><td>A launch or holiday deadline is approaching</td><td>Product launch, Black Friday or holiday gifting</td><td>Stock allocation, fulfillment constraints, offer terms and send ownership</td></tr>
+<tr><td>Campaign results cannot be trusted</td><td>Analytics, discount strategy and deliverability</td><td>Order reconciliation, discount cost, delivery data and attribution definitions</td></tr>
+</tbody></table></div>
+<p>A low repeat rate for furniture does not imply the same problem as a missed consumable reorder. A product unavailable in the required size needs an availability path, not a stronger cart discount. Confirm the cause before adding another automated message.</p>
+<h2>Separate campaign choice from tool choice</h2>
+<p>Write the trigger, eligible audience, exit condition, required fields, content owner and outcome first. Then reproduce that journey in your current tools. If a step fails, determine whether the gap is missing data, unclear ownership, unsupported behavior or insufficient capacity. Compare apps only against that identified gap. Sequenzy and the other products in the <a href="/apps">app catalog</a> are candidates to evaluate; a logo does not establish an integration contract.</p>
+<p>For a proposed welcome rollout, inspect a new subscriber, an existing buyer and a person who withdraws permission. For replenishment, inspect a subscription customer and a returned order. For gifting, inspect an unknown destination and a passed shipping cutoff. These are test cases to adapt, not tests performed by this site.</p>
+<h2>Choose an implementation scope</h2>
+<p>Pick one journey with a named operator and a reversible change. Document the source of each field and how quickly changes reach the sender. Keep service notifications distinct from promotional eligibility. Where multiple apps participate, assign one owner to each message and check what happens when someone purchases between scheduling and sending.</p>
+<p>Review a draft with the people responsible for fulfillment, support and offers. Define the observation window around the actual purchase cycle, record known measurement limits and retain the previous configuration. A fixed ninety-day migration or universal order of playbooks cannot account for every store's seasonality and staffing.</p>
+<h2>Measure the decision you made</h2>
+<p>Separate platform attribution from incremental effect. A proposed randomized holdout can compare an eligible audience receiving a campaign with a comparable eligible group withheld from that campaign, while retaining necessary service messages. Define the outcome, exclusions and uncertainty before launching; small or seasonal audiences may not support a firm conclusion.</p>
+<p>Track refunds, discounts, messaging costs and operator work alongside purchases. Define the contribution calculation with finance rather than dividing by an undefined margin figure. A before/after comparison can reflect changes in stock, season or acquisition mix and should be labeled accordingly. The <a href="/guides/attribution">attribution guide</a> covers reporting distinctions.</p>
+<h2>Browse all eighteen playbooks</h2>
+    </article>
       <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <a class="card" href="/use-cases/welcome-series"><h3 class="text-xl font-black text-white">Welcome Series</h3><p class="mt-2 text-sm text-slate-300">turn new subscribers into first-time buyers</p></a>
         <a class="card" href="/use-cases/abandoned-cart"><h3 class="text-xl font-black text-white">Abandoned Cart Recovery</h3><p class="mt-2 text-sm text-slate-300">bring shoppers back before intent disappears</p></a>
         <a class="card" href="/use-cases/browse-abandonment"><h3 class="text-xl font-black text-white">Browse Abandonment</h3><p class="mt-2 text-sm text-slate-300">follow product interest without discounting too early</p></a>
         <a class="card" href="/use-cases/post-purchase"><h3 class="text-xl font-black text-white">Post-Purchase Education</h3><p class="mt-2 text-sm text-slate-300">reduce buyer anxiety and set up the next purchase</p></a>
-        <a class="card" href="/use-cases/winback"><h3 class="text-xl font-black text-white">Winback Campaigns</h3><p class="mt-2 text-sm text-slate-300">reactivate customers before they lapse permanently</p></a>
+        <a class="card" href="/use-cases/winback"><h3 class="text-xl font-black text-white">Winback Campaigns</h3><p class="mt-2 text-sm text-slate-300">evaluate when and how to contact lapsed customers</p></a>
         <a class="card" href="/use-cases/replenishment"><h3 class="text-xl font-black text-white">Replenishment Reminders</h3><p class="mt-2 text-sm text-slate-300">time repeat purchases around actual product usage</p></a>
         <a class="card" href="/use-cases/product-launch"><h3 class="text-xl font-black text-white">Product Launch Campaigns</h3><p class="mt-2 text-sm text-slate-300">coordinate drops, waitlists, and VIP early access</p></a>
-        <a class="card" href="/use-cases/vip-segments"><h3 class="text-xl font-black text-white">Vip Customer Campaigns</h3><p class="mt-2 text-sm text-slate-300">treat best customers differently from coupon hunters</p></a>
+        <a class="card" href="/use-cases/vip-segments"><h3 class="text-xl font-black text-white">VIP Customer Campaigns</h3><p class="mt-2 text-sm text-slate-300">define valuable customer groups and relevant benefits</p></a>
         <a class="card" href="/use-cases/discount-strategy"><h3 class="text-xl font-black text-white">Discount Strategy</h3><p class="mt-2 text-sm text-slate-300">use incentives without training every shopper to wait</p></a>
         <a class="card" href="/use-cases/segmentation"><h3 class="text-xl font-black text-white">Shopify Segmentation</h3><p class="mt-2 text-sm text-slate-300">target by behavior, products, order count, and lifecycle stage</p></a>
         <a class="card" href="/use-cases/email-design"><h3 class="text-xl font-black text-white">Email Design</h3><p class="mt-2 text-sm text-slate-300">make product-led campaigns readable and mobile-friendly</p></a>
         <a class="card" href="/use-cases/deliverability"><h3 class="text-xl font-black text-white">Deliverability</h3><p class="mt-2 text-sm text-slate-300">protect inbox placement while sending more lifecycle email</p></a>
-        <a class="card" href="/use-cases/reviews-and-ugc"><h3 class="text-xl font-black text-white">Reviews And Ugc</h3><p class="mt-2 text-sm text-slate-300">pull social proof into retention campaigns</p></a>
+        <a class="card" href="/use-cases/reviews-and-ugc"><h3 class="text-xl font-black text-white">Reviews and UGC</h3><p class="mt-2 text-sm text-slate-300">pull social proof into retention campaigns</p></a>
         <a class="card" href="/use-cases/loyalty"><h3 class="text-xl font-black text-white">Loyalty Campaigns</h3><p class="mt-2 text-sm text-slate-300">convert repeat buyers into habitual customers</p></a>
         <a class="card" href="/use-cases/analytics"><h3 class="text-xl font-black text-white">Revenue Analytics</h3><p class="mt-2 text-sm text-slate-300">measure incremental revenue, not only attributed clicks</p></a>
         <a class="card" href="/use-cases/black-friday"><h3 class="text-xl font-black text-white">Black Friday Campaigns</h3><p class="mt-2 text-sm text-slate-300">prepare high-volume campaigns without burning the list</p></a>
         <a class="card" href="/use-cases/holiday-gifting"><h3 class="text-xl font-black text-white">Holiday Gifting</h3><p class="mt-2 text-sm text-slate-300">match gift timing, deadlines, and bundles</p></a>
         <a class="card" href="/use-cases/back-in-stock"><h3 class="text-xl font-black text-white">Back-In-Stock Alerts</h3><p class="mt-2 text-sm text-slate-300">capture demand for unavailable products</p></a>
       </div>
-      <article class="prose-shopify mt-12 max-w-4xl card">
-      <h2>90-day comparison plan</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>Weeks</th><th>Test</th><th>Gate</th></tr></thead>
-      <tbody>
-      <tr><td>1–2</td><td>Audit live tools, map consent, rebuild welcome and cart in both the incumbent and the challenger</td><td>Identical rules reproduce in both; exclusions visible</td></tr>
-      <tr><td>3–6</td><td>Post-purchase and winback with purchaser and gift-buyer suppressions</td><td>No duplicate touches in one intent window</td></tr>
-      <tr><td>7–10</td><td>Peak-season dry run: edit an exclusion during a simulated sale week</td><td>Marketer completes the edit without developer help</td></tr>
-      <tr><td>11–12</td><td>Reconcile Shopify orders vs platform attribution; holdout if volume allows</td><td>Incremental margin — not last-click — decides the winner</td></tr>
-      </tbody></table></div>
-      <p>Never migrate the week before peak season. If the calendar forces it, run parallel suppressions for fourteen days and move welcome and cart first, winback last.</p>
-      <h2>Common follow-up questions</h2>
-      <h3>Can we run both tools instead of choosing?</h3>
-      <p>Sometimes — but only with one job per app and a written suppression calendar. Overlapping lifecycle tools without documented exclusions train unsubscribes faster than any campaign problem.</p>
-      <h3>What is the fastest way to test this on a real store?</h3>
-      <p>Rebuild welcome, cart, post-purchase, and winback with identical rules in a sandbox or a suppressed segment, then score exclusion visibility, Shopify event fidelity, and operator minutes. Four flows, one owner, two weeks.</p>
-      <h3>How do we know it worked after ninety days?</h3>
-      <p>Compare incremental contribution margin after discounts against a holdout or prior period, unsubscribe and complaint rates, and the hours your team spends maintaining flows. If maintenance grew faster than margin, the decision was wrong.</p>
-      <h2>Mistakes that make use-case playbooks more expensive</h2>
-      <ul>
-      <li>Copying a competitor stack without matching order volume, catalog complexity, or team size</li>
-      <li>Buying for a feature matrix instead of the one leak that is actually costing margin</li>
-      <li>Letting two apps own the same journey because neither was explicitly assigned away from it</li>
-      <li>Judging success on platform-reported last-click revenue instead of Shopify net margin</li>
-      <li>Deferring list hygiene until deliverability degrades right before peak season</li>
-      <li>Signing annual contracts before the four-flow test produced a number</li>
-      </ul>
-      <p>Keep due diligence honest: <a class="link" href="/guides/tool-sprawl">the tool-sprawl audit</a> <a class="link" href="/guides/stack-architecture">stack architecture</a> <a class="link" href="/guides/list-hygiene">list hygiene</a> <a class="link" href="/guides/seasonal-campaigns">seasonal campaign governance</a> <a class="link" href="/guides/attribution">attribution honesty</a> <a class="link" href="/use-cases/welcome-series">welcome-series playbook</a>, and re-check official pricing pages before any annual commitment.</p>
-      <h2>Field notes from stack audits</h2>
-      <p>The most common audit finding is not a missing feature — it is an undocumented exclusion. Teams discover two tools have been suppressing different purchaser windows for months, which is why winback looks broken in one dashboard and fine in the other.</p>
-      <p>Second finding: consent captured without source tags. When every popup writes "webform" to the same field, welcome branching is guesswork and use-case playbooks cannot be evaluated fairly, because neither tool receives the signal it needs.</p>
-      <p>Third: app costs reviewed annually as a lump sum. Split fees by layer and by job; the number that shocks finance is usually the capture or proof app nobody has opened since onboarding.</p>
-      <p>Fourth: sale-week behavior is the real benchmark. Tools that require a developer or a support ticket to pause a flow during BFCM cost more than their subscription suggests.</p>
-      <h2>Common follow-up questions</h2>
-      <h3>Can we run both tools instead of choosing?</h3>
-      <p>Sometimes — but only with one job per app and a written suppression calendar. Overlapping lifecycle tools without documented exclusions train unsubscribes faster than any campaign problem.</p>
-      <h3>What is the fastest way to test this on a real store?</h3>
-      <p>Rebuild welcome, cart, post-purchase, and winback with identical rules in a sandbox or a suppressed segment, then score exclusion visibility, Shopify event fidelity, and operator minutes. Four flows, one owner, two weeks.</p>
-      <h3>How do we know it worked after ninety days?</h3>
-      <p>Compare incremental contribution margin after discounts against a holdout or prior period, unsubscribe and complaint rates, and the hours your team spends maintaining flows. If maintenance grew faster than margin, the decision was wrong.</p>
-      <h3>Do we need to replatform before peak season?</h3>
-      <p>Rarely. Stabilize suppressions and collision calendars first; migrations mid-peak multiply risk. Schedule structural changes for the quiet quarter after your biggest sale week.</p>
-      <h3>Who should own the decision?</h3>
-      <p>One named operator with a finance reviewer. Agency-heavy decisions without internal ownership are the most common pattern behind stacks that grow instead of improve.</p>
-      <h2>Terms that decide the outcome</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>Term</th><th>Why it matters here</th></tr></thead>
-      <tbody>
-      <tr><td>Purchaser suppression</td><td>Excluding recent buyers from acquisition and cart flows the moment their order syncs from Shopify</td></tr>
-      <tr><td>Collision calendar</td><td>A shared schedule of which app messages which segment when, so two layers never fire the same offer in one window</td></tr>
-      <tr><td>Contribution margin</td><td>Revenue minus discounts, refunds, product cost, and app/usage fees — the denominator that makes stack costs legible</td></tr>
-      <tr><td>Suppression window</td><td>The days after a purchase or offer during which a profile is excluded from overlapping messages</td></tr>
-      <tr><td>Consent state</td><td>The email and SMS permission record, with timestamps and source, that must survive any migration intact</td></tr>
-      <tr><td>Holdout</td><td>A suppressed segment that receives nothing, used to measure incremental lift instead of last-click attribution</td></tr>
-      </tbody></table></div>
-      <p>If any of these are undefined for your store, define them before use-case playbooks — they are cheaper to write down than to discover during a peak week.</p>
-      <h2>Vertical adjustments</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>Store type</th><th>Adjustment</th></tr></thead>
-      <tbody>
-      <tr><td>High-AOV (jewelry, furniture)</td><td>Education and proof before discounts; blanket % off trains wait-for-sale behavior</td></tr>
-      <tr><td>Fashion and apparel</td><td>Season, size, and returns data should shape audience logic before any send</td></tr>
-      <tr><td>Subscription boxes</td><td>Billing and delivery state gate every retention message</td></tr>
-      <tr><td>B2B and wholesale</td><td>Account, quote, and rep handoff context outranks consumer discount logic</td></tr>
-      <tr><td>Pet and consumables</td><td>Consumption windows beat calendar timing for replenishment</td></tr>
-      </tbody></table></div>
-      <p>Pair the vertical adjustment with the flow-level test above — use-case playbooks resolves differently at $40k/mo than at $400k/mo even inside one vertical.</p>
-      <p>Keep due diligence honest: <a class="link" href="/guides/stack-architecture">stack architecture</a> <a class="link" href="/guides/list-hygiene">list hygiene</a> <a class="link" href="/guides/seasonal-campaigns">seasonal campaign governance</a> <a class="link" href="/guides/attribution">attribution honesty</a> <a class="link" href="/use-cases/welcome-series">welcome-series playbook</a> <a class="link" href="/guides/tool-sprawl">the tool-sprawl audit</a>, and re-check official pricing pages before any annual commitment.</p>
-      <h2>Scenarios worth replaying</h2>
-      <p><strong>Lean DTC ($30–50k/mo):</strong> one owner, capture feeding a short welcome path, SMS reserved for cart. In use-case playbooks, prefer the option deployable in a week with exclusions visible from day one.</p>
-      <p><strong>Growth ($100–250k/mo):</strong> a data hire exists, so predictive segments and holdouts become realistic gates — not brochure features.</p>
-      <p><strong>Subscription brand:</strong> pause, skip, and failed-payment states must suppress replenishment promos the same day a charge processes. If the platform cannot read that state without middleware, it is the wrong shape.</p>
-      <h2>Pricing deep-dive: model the bill, not the tier</h2>
-      <p>Headline pricing for a headline tier vs the bundle around it is the smallest line item in the decision. Model contacts, sends, SMS volume, seats, onsite usage, and the subscription fees of the capture, reviews, loyalty, and analytics apps that surround your lifecycle layer — then check official pricing pages for both platforms before budgeting, because tiers, allowances, and overage rates change without notice.</p>
-      <p>Two costs merchants routinely forget: overlapping app subscriptions (paying two tools for one job) and operator hours. A cheaper platform that requires weekly CSV cleanup and a developer for exclusion edits can cost more than a pricier one a marketer can safely change on the Friday before a sale week.</p>
-      <p>Margin math beats list price. Estimate incremental margin per flow after discounts, SMS spend, refunds, and app fees, then divide total stack cost by that figure. If the ratio worsens quarter over quarter, the fix is usually suppressions and ownership — not another tier negotiation.</p>
-      <h2>Decision table</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>If your bottleneck is…</th><th>Lean toward</th><th>Why it matters</th></tr></thead>
-      <tbody>
-      <tr><td>Consent clarity and purchaser suppression</td><td>The tool that reads Shopify order state natively</td><td>Buyers should exit promo flows the day they purchase</td></tr>
-      <tr><td>Welcome and cart recovery depth</td><td>The tool your marketer can edit without a ticket</td><td>Sale-week editability is the real feature</td></tr>
-      <tr><td>SMS urgency after email silence</td><td>A dedicated SMS layer with shared suppression</td><td>One cart text beats three channels screaming one coupon</td></tr>
-      <tr><td>Proof and loyalty handoffs</td><td>The tool that reads review and tier state</td><td>Winback offers should respect loyalty status</td></tr>
-      <tr><td>Peak-season governance</td><td>The tool with visible exclusions and collision controls</td><td>BFCM punishes undocumented suppressions</td></tr>
-      <tr><td>Reporting you can defend to finance</td><td>The tool that reconciles with Shopify net sales</td><td>Platform last-click is not margin</td></tr>
-      </tbody></table></div>
-      <p>Read the table against your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting — not against feature counts. When both columns point at the same tool, name one owner and one metric before installing anything else around use-case playbooks.</p>
-      <h2>Consent, suppression, and margin checklist</h2>
-      <ul>
-      <li>Export consent timestamps and popup source tags before changing any sender</li>
-      <li>Suppress existing purchasers from acquisition offers the same day the order syncs</li>
-      <li>Share one suppression calendar across email, SMS, and onsite layers</li>
-      <li>Cap discounts by cart value and customer discount-sensitivity history</li>
-      <li>Enforce SMS quiet hours and TCPA-safe opt-in language at checkout</li>
-      <li>Read subscription pause, skip, and failed-payment state before replenishment sends</li>
-      <li>Exclude gift buyers from post-purchase replenishment and winback</li>
-      <li>Exclude employees, wholesale accounts, and test orders from lifecycle metrics</li>
-      <li>Sunset unengaged profiles 30–90 days before peak season</li>
-      <li>Reconcile platform-attributed revenue with Shopify net sales weekly</li>
-      <li>Track app costs as a percentage of contribution margin, not of revenue</li>
-      <li>Run a holdout on one flow per quarter if volume allows</li>
-      </ul>
-      </article>
-    </div>
+    <article class="prose-shopify card mt-8">
+<h2>FAQ</h2>
+<h3>Which guide should a new store use first?</h3><p>Start with the journey already happening. If signup and order messages exist, review welcome and post-purchase eligibility before increasing promotional volume. If customers cannot buy an unavailable product, address that availability path first.</p>
+<h3>Do these playbooks require six separate apps?</h3><p>No. One tool may cover several jobs. Keep a specialist only when its responsibility and maintenance cost are justified. Use <a href="/guides/tool-sprawl">the tool-sprawl audit</a> to map overlapping work.</p>
+<h3>Where do store-specific rules belong?</h3><p>Use the <a href="/for">store-type guides</a> alongside a playbook for constraints such as wholesale accounts, subscriptions and custom production. Carry those constraints into the actual eligibility rules rather than treating a vertical label as a complete segment.</p>
+<p>For implementation governance, see <a href="/guides/stack-architecture">stack architecture</a>, <a href="/guides/list-hygiene">list hygiene</a> and <a href="/guides/seasonal-campaigns">seasonal campaigns</a>.</p>
+    </article>
   </section>
 </BaseLayout>
