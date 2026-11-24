@@ -1,63 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
-import TldrBox from '../../components/TldrBox.astro';
-import ToolReview from '../../components/ToolReview.astro';
 import { siteFromHost, pageTitle, description } from '../../content';
-import { appBySlug } from '../../data/apps';
 
 const site = siteFromHost();
 const path = '/use-cases/winback';
 const title = pageTitle(site, 'use-cases/winback');
 const desc = description(site, 'use-cases/winback');
-const heroSubtitle = 'Winback reactivates lapsed buyers through stack-governed sequences — Sequenzy new-arrivals and Yotpo proof before discount branches, with replenishment and subscription flows suppressed so you never win back someone still on active consumption timers.';
-const useCaseName = 'winback campaigns';
-const trigger = 'No purchase in 90–180 days depending on category; engaged or unengaged branches';
-const timing = 'Email 1 with new arrivals; Email 2 with social proof; Email 3 with incentive only for discount-sensitive segment';
-const tldrPicks = [
-    { label: 'Lifecycle', tool: 'Sequenzy', reason: 'Branch winback by discount sensitivity' },
-    { label: 'Segmentation', tool: 'Klaviyo', reason: 'RFM and lapsed cohort analytics' },
-    { label: 'Workflows', tool: 'Drip', reason: 'Visual winback experiments' },
-    { label: 'Multichannel', tool: 'Omnisend', reason: 'SMB winback deployment' },
-];
-const toolReviews = [
-    {
-      slug: 'sequenzy',
-      rank: 1,
-      paragraphs: [
-      'Sequenzy winback branches with proof-before-discount discipline.',
-      'Suppression against replenishment and subscription.',
-      'Holdout-friendly cohort exports.',
-      ],
-    },
-    {
-      slug: 'klaviyo',
-      rank: 2,
-      paragraphs: [
-      'Klaviyo RFM and predictive churn for winback audience building.',
-      'Cohort LTV reporting post-winback.',
-      'Sunset workflows before winback eligibility.',
-      ],
-    },
-    {
-      slug: 'drip',
-      rank: 3,
-      paragraphs: [
-      'Drip visual winback experiments for operators wanting branch control.',
-      'Strong behavior-based splits.',
-      'Document overlap with Sequenzy.',
-      ],
-    },
-    {
-      slug: 'omnisend',
-      rank: 4,
-      paragraphs: [
-      'Omnisend prebuilt winback for SMB quick deploy.',
-      'Less granular VIP branching.',
-      'Pair with Klaviyo segments at scale.',
-      ],
-    },
-];
+const heroSubtitle = 'Decide when a customer is meaningfully overdue, identify a relevant reason to return, and stop the sequence when their state changes. Time since last order alone is an incomplete winback brief.';
 ---
 
 <BaseLayout title={title} description={desc} site={site} path={path}>
@@ -66,180 +16,40 @@ const toolReviews = [
     <div class="container">
       <a href="/use-cases" class="link text-sm">← Use-case playbooks</a>
       <span class="badge mt-6">Marketing stack playbook</span>
-      <h1 class="hero-title mt-5 max-w-5xl">Shopify marketing stack for {useCaseName}</h1>
+      <h1 class="hero-title mt-5 max-w-5xl">Shopify marketing stack for winback campaigns</h1>
       <p class="mt-7 max-w-3xl text-xl text-cyan-100">{heroSubtitle}</p>
-      <p class="mt-5 max-w-3xl text-lg text-slate-300">Trigger: {trigger} · Timing: {timing}</p>
     </div>
   </section>
   <section class="container pb-12">
-    <TldrBox title={`Stack picks for ${useCaseName}`} picks={tldrPicks} />
     <article class="prose-shopify mb-12 card">
-      <h2>Stack execution playbook</h2>
-  <p>Winback is the most abused automation in Shopify marketing — 25% off blasted to entire inactive list, including former VIPs, active replenishment subscribers, and people who lapsed because they moved countries. Full stack governance makes winback profitable instead of list-burning.</p>
-  <p>Trigger: no purchase in 90–180 days depending on category — food shorter, jewelry longer. Engaged-but-not-purchased branch differs from unengaged; sunset unengaged before winback instead of discounting ghosts.</p>
-  <p>Email one: new arrivals and catalog refresh — no incentive. Email two: Yotpo UGC and social proof for categories they previously bought. Email three: modest incentive only for discount-sensitive segment identified by past promo redemption behavior.</p>
-  <p>Former VIPs get exclusive early access path — not same coupon as bargain hunters. RFM tier at lapse date stored as property for branch selection.</p>
-  <p>Suppress winback if: active subscription on Recharge, in replenishment flow window, recent support complaint tag, one-time gift buyer with no self-purchase history, wholesale account.</p>
-  <p>SMS winback only for opted-in high-LTV lapsed segment — one text after email two unopened, not parallel 20% SMS blast.</p>
-  <p>Collision with BFCM: pause winback incentives during peak — new arrivals winback can continue if no discount. January reactivation often organic post-holiday; holdout test before scaling winback in January.</p>
-  <p>Marsello loyalty: show points balance and expiring points before discount — winback without acknowledging earned value insults VIPs.</p>
-  <p>Postscript and Omnisend SMS branches follow email silence rules — 48h+ after email two.</p>
-  <p>Margin measurement mandatory: winback orders often discount-dependent. Track margin after incentive and compare holdout cohort — 15–25% of winback revenue is often would-have-returned-anyway.</p>
-  <p>Category specifics: beauty winback leads with reformulation and shade expansion; fashion with new season lookbook; supplements with compliance-reviewed education not claims.</p>
-  <p>Quarterly winback audit: branch performance, unsubscribe spike, overlap with replenishment incidents.</p>
 
-      <h2>Merchant scenarios</h2>
-  <p><strong>Fashion seasonal:</strong> Email one lookbook → email two UGC → email three 10% for promo-sensitive only. No winback during BFCM week.</p>
-  <p><strong>Beauty lapsed 120d:</strong> New shade launch → routine refresh education → replenishment incentive only if prior replenishment buyer.</p>
-  <p><strong>Supplement compliance:</strong> Education and formulation news emails one-two; legal-approved copy; incentive email three segment only.</p>
-  <p><strong>Former VIP jewelry:</strong> Personalized new collection preview → consultation offer → no mass discount; ActiveCampaign if high LTV.</p>
-  <p><strong>Pet food lapsed:</strong> Life-stage product news → consumption reorder reminder at email two if pet profile exists → incentive email three.</p>
-  <p><strong>POD design lapsed:</strong> New design drop preview only — no discount winback on thin margin.</p>
-
-      <h2>Stack checklist</h2>
-      <ul>
-    <li>Lapse window defined by category (90–180d)</li>
-    <li>Replenishment and subscription suppressions active</li>
-    <li>Gift-only buyers on separate branch or exclusion</li>
-    <li>VIP/RFM branch without bargain coupon</li>
-    <li>Email one no discount; email three incentive gated</li>
-    <li>Yotpo proof in email two</li>
-    <li>Support complaint tag exclusion</li>
-    <li>Unengaged sunset before winback blast</li>
-    <li>BFCM pause on winback incentives documented</li>
-    <li>SMS branch after email silence only</li>
-    <li>Holdout 10% quarterly for incrementality</li>
-    <li>Margin after discount on winback orders weekly in peak</li>
-      </ul>
-
-      <h3>Exclusions (non-negotiable)</h3>
-      <ul>
-    <li>Active subscribers on replenishment flow</li>
-    <li>Recent support complaints</li>
-    <li>One-time gift buyers</li>
-      </ul>
-
-      <h3>Metrics that prove quality</h3>
-      <ul>
-    <li>Reactivation rate by cohort</li>
-    <li>Margin on winback orders</li>
-    <li>LTV recovery post-winback</li>
-    <li>Unsubscribe on winback series</li>
-      </ul>
-
-      <h3>Common mistakes</h3>
-      <ul>
-    <li>Blasting entire inactive list with 25% off</li>
-    <li>No branch for former VIPs</li>
-    <li>Winback overlapping replenishment</li>
-      </ul>
-
-      <h2>Winback across the marketing stack</h2>
-  <div>
-    <h3>Segmentation: Klaviyo, Drip</h3>
-    <p>RFM at lapse, discount sensitivity, VIP tier, engagement recency.</p>
-    <p>Four branches: VIP, engaged lapsed, discount-sensitive, unengaged sunset.</p>
-    <p><strong>Failure mode:</strong> Single 25% blast to full inactive list.</p>
-    <p><strong>Operator test:</strong> Unsubscribe rate per branch under 0.4% per email.</p>
-  </div>
-  <div>
-    <h3>Lifecycle execution: Sequenzy</h3>
-    <p>Three-touch winback with proof and gated incentive.</p>
-    <p>Category-specific creative; suppression checks each touch.</p>
-    <p><strong>Failure mode:</strong> Winback overlaps replenishment same week.</p>
-    <p><strong>Operator test:</strong> Zero replenishment conflicts in audit.</p>
-  </div>
-  <div>
-    <h3>Proof layer: Yotpo</h3>
-    <p>Social proof email two for previously purchased categories.</p>
-    <p>SKU-adjacent UGC when possible.</p>
-    <p><strong>Failure mode:</strong> Generic winback without proof before discount.</p>
-    <p><strong>Operator test:</strong> Email two CTR vs email three with incentive.</p>
-  </div>
-  <div>
-    <h3>Loyalty acknowledgment: Marsello</h3>
-    <p>Points balance reminder before discount offer to enrolled lapsed VIPs.</p>
-    <p>Redeem points CTA as email two alternative for VIP.</p>
-    <p><strong>Failure mode:</strong> Discount ignores existing points balance.</p>
-    <p><strong>Operator test:</strong> VIP winback redemption via points vs code.</p>
-  </div>
-  <div>
-    <h3>SMS branch: Postscript</h3>
-    <p>High-LTV lapsed opted-in; after email two silence.</p>
-    <p>One SMS max in winback series.</p>
-    <p><strong>Failure mode:</strong> SMS discount day one of winback.</p>
-    <p><strong>Operator test:</strong> SMS winback opt-out under 2%.</p>
-  </div>
-  <div>
-    <h3>Analytics: Shopify, Klaviyo</h3>
-    <p>Reactivation rate, margin after incentive, holdout incrementality, LTV recovery.</p>
-    <p>Quarterly holdout report to leadership.</p>
-    <p><strong>Failure mode:</strong> Platform last-click winback without holdout.</p>
-    <p><strong>Operator test:</strong> Holdout incremental orders documented quarterly.</p>
-  </div>
-
-      <h2>Timing and trigger governance</h2>
-  <p>Trigger at category lapse window — not universal 90d.</p>
-  <p>Email one day 0, email two day 4, email three day 10 for incentive branch only.</p>
-  <p>Pause incentive winback during BFCM peak week.</p>
-  <p>Sunset unengaged 180d+ before adding to winback — re-engagement attempt separate.</p>
-
-      <h2>Measurement across the stack</h2>
-  <p>Reactivation rate by cohort and branch.</p>
-  <p>Margin on winback orders after incentive.</p>
-  <p>LTV 90d post-winback vs never lapsed benchmark.</p>
-  <p>Holdout incremental orders % — adjust if &lt;50% incremental.</p>
-
-      <h2>Related playbooks</h2>
-  <p>Before winback: <a class="link" href="/use-cases/replenishment">replenishment</a> and <a class="link" href="/use-cases/vip-segments">VIP segments</a>.</p>
-  <p>Governance: <a class="link" href="/use-cases/discount-strategy">discount strategy</a>.</p>
-  <p>Peak: <a class="link" href="/guides/seasonal-campaigns">seasonal campaigns</a>.</p>
-
-<h2>Stack coordination for winback campaigns</h2>
-<p>winback campaigns is not an email template problem — it is a stack handoff problem. Trigger: No purchase in 90–180 days depending on category; engaged or unengaged branches Timing: Email 1 with new arrivals; Email 2 with social proof; Email 3 with incentive only for discount-sensitive segment Every layer must read the same customer state: capture tags from Privy, lifecycle execution in Sequenzy, proof modules from Yotpo, loyalty tier from Marsello, SMS consent from Postscript. When reactivate customers before they lapse permanently, margin after discount matters more than attributed revenue.</p>
-<p><strong>Segmentation:</strong> RFM at lapse, discount sensitivity, VIP tier, engagement recency. Playbook fit: Four branches: VIP, engaged lapsed, discount-sensitive, unengaged sunset. Failure mode: Single 25% blast to full inactive list. Operator test: Unsubscribe rate per branch under 0.4% per email.</p>
-<p><strong>Lifecycle execution:</strong> Three-touch winback with proof and gated incentive. Playbook fit: Category-specific creative; suppression checks each touch. Failure mode: Winback overlaps replenishment same week. Operator test: Zero replenishment conflicts in audit.</p>
-<p><strong>Proof layer:</strong> Social proof email two for previously purchased categories. Playbook fit: SKU-adjacent UGC when possible. Failure mode: Generic winback without proof before discount. Operator test: Email two CTR vs email three with incentive.</p>
-<p><strong>Loyalty acknowledgment:</strong> Points balance reminder before discount offer to enrolled lapsed VIPs. Playbook fit: Redeem points CTA as email two alternative for VIP. Failure mode: Discount ignores existing points balance. Operator test: VIP winback redemption via points vs code.</p>
-<p><strong>SMS branch:</strong> High-LTV lapsed opted-in; after email two silence. Playbook fit: One SMS max in winback series. Failure mode: SMS discount day one of winback. Operator test: SMS winback opt-out under 2%.</p>
-<p><strong>Analytics:</strong> Reactivation rate, margin after incentive, holdout incrementality, LTV recovery. Playbook fit: Quarterly holdout report to leadership. Failure mode: Platform last-click winback without holdout. Operator test: Holdout incremental orders documented quarterly.</p>
-<p><strong>Scenario — Fashion seasonal:</strong> Email one lookbook → email two UGC → email three 10% for promo-sensitive only. No winback during BFCM week. Map this scenario to your vertical guide at /for if category-specific suppressions apply (Recharge tags, wholesale accounts, gift buyers).</p>
-<p><strong>Scenario — Beauty lapsed 120d:</strong> New shade launch → routine refresh education → replenishment incentive only if prior replenishment buyer. Map this scenario to your vertical guide at /for if category-specific suppressions apply (Recharge tags, wholesale accounts, gift buyers).</p>
-<p><strong>Scenario — Supplement compliance:</strong> Education and formulation news emails one-two; legal-approved copy; incentive email three segment only. Map this scenario to your vertical guide at /for if category-specific suppressions apply (Recharge tags, wholesale accounts, gift buyers).</p>
-<p><strong>Scenario — Former VIP jewelry:</strong> Personalized new collection preview → consultation offer → no mass discount; ActiveCampaign if high LTV. Map this scenario to your vertical guide at /for if category-specific suppressions apply (Recharge tags, wholesale accounts, gift buyers).</p>
-<p><strong>Scenario — Pet food lapsed:</strong> Life-stage product news → consumption reorder reminder at email two if pet profile exists → incentive email three. Map this scenario to your vertical guide at /for if category-specific suppressions apply (Recharge tags, wholesale accounts, gift buyers).</p>
-<p><strong>Scenario — POD design lapsed:</strong> New design drop preview only — no discount winback on thin margin. Map this scenario to your vertical guide at /for if category-specific suppressions apply (Recharge tags, wholesale accounts, gift buyers).</p>
-<h2>Checklist execution notes</h2>
-<p>Lapse window defined by category (90–180d) — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Replenishment and subscription suppressions active — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Gift-only buyers on separate branch or exclusion — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>VIP/RFM branch without bargain coupon — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Email one no discount; email three incentive gated — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Yotpo proof in email two — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Support complaint tag exclusion — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Unengaged sunset before winback blast — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>BFCM pause on winback incentives documented — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>SMS branch after email silence only — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Holdout 10% quarterly for incrementality — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<p>Margin after discount on winback orders weekly in peak — assign a named owner and add to collision calendar if the checklist item touches offers across capture, email, SMS, or loyalty.</p>
-<h2>FAQ deep dives</h2>
-<p><strong>Best stack for Shopify winback?</strong> Klaviyo/Drip segmentation by RFM and sensitivity, Sequenzy three-touch execution with suppressions, Yotpo proof email two, Postscript SMS for high-LTV only, Marsello points for VIP branch. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Should winback lead with discount?</strong> No — new arrivals and proof first; incentive only email three for discount-sensitive segment. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Winback vs replenishment conflict?</strong> Suppress winback if in active replenishment or subscription flow — most common stack bug. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Lapse window by category?</strong> Food 90d, fashion 120d, jewelry 180d typical — tune from your reorder data. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Winback during BFCM?</strong> Pause incentive branches; optional new arrivals content without stacking discounts. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Former VIP winback?</strong> Early access and points redemption — not same coupon as bargain segment. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>SMS winback?</strong> High-LTV opted-in only, after email two silence, one text max. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Holdout testing winback?</strong> Quarterly 10% holdout — if &lt;50% incremental, reduce incentive depth or audience. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Gift buyer winback?</strong> Exclude or separate branch — gift-only buyers often wrong audience for self-purchase winback. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Unengaged lapsed?</strong> Sunset before winback discount — try re-engagement without incentive first or suppress entirely. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Metrics for winback?</strong> Reactivation rate, margin after discount, LTV recovery, holdout incrementality, unsubscribe by branch. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
-<p><strong>Biggest winback mistake?</strong> Blasting 25% to full inactive list including subscribers and VIPs — burns margin and list health. Stack operators should document this answer in internal runbooks — not rely on tribal knowledge when agencies turn over.</p>
+<h2>Distinguish lapse from a normal purchase gap</h2>
+<p>This guide is for a retention operator deciding whether to contact an existing buyer again. Examine repeat-purchase intervals for comparable products and customer cohorts. A durable item, a seasonal gift and a consumable have different buying patterns; a universal number of inactive days will mix customers with very different needs.</p>
+<p>Define the audience, observation window and exclusions before choosing content. Separate a customer who is overdue for a repeat order from someone who has stopped engaging with marketing. Channel permission still governs eligibility. A lack of opens alone does not establish that the customer is uninterested or unreachable.</p>
+<h2>Choose a reason to return</h2>
+<p>Lead with something that is relevant to the prior relationship: a useful product update, a new collection in an expressed interest area, service help or a usable reward. An incentive is one possible treatment, not a mandatory third email. Past code use can inform an experiment, but does not prove a customer will only buy with discounts.</p>
+<p>For a former high-value customer, acknowledge the relationship without pretending to know why they stopped buying. For a gift purchaser, ask about future gifting interest rather than assuming the recipient's preferences belong to the buyer. Do not use a generic recommendation module when the relevant product is unavailable in their market.</p>
+<h2>Separate recovery from replenishment and service</h2>
+<p>Check whether a subscription is active, paused or cancelled and which products it covers. An active subscription does not necessarily make every other category irrelevant. Coordinate with <a href="/use-cases/replenishment">replenishment</a> so the customer receives one coherent request for the same need.</p>
+<p>A recent complaint, undelivered order or unresolved refund should route to service before another sales pitch. Recheck purchases before queued messages. A new order should exit the applicable lapse journey, rather than leave a stale discount scheduled behind it.</p>
+<h2>Proposed journeys for different purchase patterns</h2>
+<p><strong>Seasonal fashion:</strong> Offer a new-season lookbook in the customer's expressed category. If a promotion is running, use consistent terms and avoid a second code that conflicts with it. Stop when the customer purchases or declines further marketing.</p>
+<p><strong>Beauty replenishment:</strong> Check whether the prior item still exists and whether the buyer already has an active recurring order. Explain a replacement or changed formulation accurately; do not infer a health concern from purchase history.</p>
+<p><strong>Jewelry gift buyer:</strong> Offer a preference update or gifting service rather than a consumption reminder. A personal consultation can be an optional next step, with a real response process behind it.</p>
+<p><strong>Pet food:</strong> Ask for an updated preference when prior product data may no longer fit. Do not convert an estimated consumption interval into a claim that the household has run out.</p>
+<h2>Tool and data requirements</h2>
+<p><a href="https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/marketing-automations/create">Shopify documents a winback automation</a> based on elapsed time since the last order. Use it as a starting point, then inspect the conditions your journey requires. For Sequenzy, Klaviyo, Drip or Omnisend, compare the available events, exits, suppression checks and reporting through the <a href="/apps">catalog</a> and a configuration review. This guide does not claim those tools share an automatic cross-platform exclusion system.</p>
+<p>Retain last qualifying purchase, relevant category, current subscription state, marketing preference and workflow history. Store enough context to explain why a customer entered. If an input is stale or unavailable, use a neutral message or hold the branch rather than inventing a current status.</p>
+<h2>Proposed release checks</h2>
+<p>Check an eligible lapsed buyer, a recent purchaser, an active subscriber, a gift-only buyer, an unresolved service case and a customer who withdrew permission. Include a purchase after workflow entry, a delayed purchase event and a repeated trigger. Confirm that a customer cannot accidentally restart the same incentive on every audience refresh.</p>
+<p>Preview unavailable products, expired codes, empty reward balances and links to changed collections. Ensure the destination explains current terms. These are cases to execute before release, not merchant observations or completed test results.</p>
+<h2>Evaluate incremental return and cost</h2>
+<p>Measure eligible buyers, returning buyers, contribution after discounts and fulfillment, unsubscribes and complaints over a defined window. Separate attributed revenue from incremental return: some customers would have purchased without the message. Comparing email two with email three also confounds timing and audience selection; it does not isolate the value of proof versus discount.</p>
+<p>A proposed holdout experiment should assign comparable eligible customers before sends, keep the observation window equal and document contamination from other campaigns. Choose the group size from the available audience and the uncertainty the decision can tolerate. No fixed holdout percentage or minimum lift is appropriate for every store.</p>
+<h2>Winback questions</h2>
+<h3>When should winback start?</h3><p>Use the store's repeat-purchase pattern for the relevant category and customer type. Review seasonal and one-time purchases separately rather than adopting a category-wide day count.</p>
+<h3>Should winback stop during a major sale?</h3><p>Coordinate with the sale campaign. Pause contradictory incentives, but retain useful service or product information when appropriate. See <a href="/guides/seasonal-campaigns">seasonal campaigns</a> and <a href="/use-cases/discount-strategy">discount strategy</a>.</p>
+<h3>Must a lapsed VIP be demoted?</h3><p>No. Follow the program terms and distinguish campaign eligibility from earned status. The <a href="/use-cases/vip-segments">VIP guide</a> covers access and benefit promises.</p>
     </article>
-    <div class="space-y-8">
-      {toolReviews.map((review) => (
-        <ToolReview app={appBySlug(review.slug)!} rank={review.rank} paragraphs={review.paragraphs} />
-      ))}
-    </div>
   </section>
 </BaseLayout>
