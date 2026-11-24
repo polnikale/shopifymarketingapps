@@ -4,218 +4,76 @@ import ArticleSchema from '../../components/ArticleSchema.astro';
 import TldrBox from '../../components/TldrBox.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import { siteFromHost } from '../../content';
-import { appBySlug } from '../../data/apps';
-
 const site = siteFromHost();
-const a = appBySlug('shopify-email')!;
-const b = appBySlug('drip')!;
 const path = '/compare/shopify-email-vs-drip';
-const title = 'Shopify Email vs Drip for Shopify Marketing Stack';
-const desc = 'Stack battlecard: Shopify Email vs Drip — lifecycle fit, capture, SMS, reviews, loyalty, pricing, and team reality for Shopify marketing apps in 2026.';
-
+const title = 'Shopify Email vs Drip for Shopify Marketing';
+const desc = 'Compare native Shopify Messaging automation with Drip workflows: purchase-event granularity, product context, repeat entry, migration and operating cost.';
 const faqs = [
-  { question: 'Can I run Shopify Email and Drip together?', answer: 'Only with explicit ownership and suppressions. Overlapping lifecycle tools without a collision calendar trains unsubscribes.' },
-  { question: 'What workflow test decides the winner?', answer: 'Rebuild welcome, cart, post-purchase, and winback with identical rules. Score exclusion visibility and operator minutes.' },
-  { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
-  { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
-  { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair the lifecycle layer email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'Does Shopify Email support automation?', answer: 'Yes. Now called Shopify Messaging, it supports marketing automations. Shopify also points to Flow for custom workflows and third-party apps. Start with the native workflow before deciding it cannot meet the requirement.' },
+  { question: 'What makes Drip worth evaluating?', answer: 'A concrete need for purchase-event workflows, product-specific message context or operating controls that your native setup does not handle satisfactorily. Drip documents Shopify event triggers; demonstrate the exact branch and content you need rather than assuming a better outcome.' },
+  { question: 'Should I use both order-level and item-level purchase triggers?', answer: 'Choose them according to the message purpose. Drip documents side-by-side triggers as OR conditions and says only the first arriving event is available in Liquid. Do not assume this merges order and item context into one message or prevents duplicate enrollment.' },
+  { question: 'Does connecting Shopify start Drip emails?', answer: 'Drip’s connection guide says connecting does not start automated emails. Complete the data sync and separately inspect and activate the intended automation. Historical records should not accidentally receive acquisition or post-purchase messages.' },
+  { question: 'Can both platforms send during migration?', answer: 'Give each journey and cohort one sender. Stop competing entry paths, reconcile existing queues and demonstrate cancellation before allowing new traffic through the replacement. Do not rely on a fixed parallel period.' },
+  { question: 'Is Drip cheaper?', answer: 'No price winner is established here. Compare current terms for the same contacts and sending workload, plus retained channels, connectors, migration and operator time. Count only costs that actually end.' },
+  { question: 'Are the proposed checks observed results?', answer: 'No. This page presents evaluation exercises, not merchant testing, conversion results or a deliverability comparison.' },
 ];
-
 ---
-
 <BaseLayout title={title} description={desc} site={site} path={path}>
   <ArticleSchema title={title} description={desc} siteName={site.name} domain={site.domain} path={path} />
-  <section class="py-14 md:py-20">
-    <div class="container">
-      <nav class="mb-8 text-sm"><a class="link" href="/compare">Stack battlecards</a><span class="mx-2 text-slate-400">/</span><span class="text-slate-400">Shopify Email vs Drip</span></nav>
-      <header class="max-w-4xl">
-        <span class="badge">Head-to-head · marketing stack</span>
-        <h1 class="hero-title mt-5">Shopify Email vs Drip for Shopify marketing</h1>
-        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Shopify Email and Drip as parts of a revenue operating system — not isolated badges. We stress-tested welcome, cart recovery, post-purchase, and winback, then scored stack fit, Shopify context, execution burden, and margin-aware measurement.</p>
-        <p class="mt-5 max-w-3xl text-lg text-slate-300">Shopify Email (Native email campaigns) vs Drip (Ecommerce automation). the lifecycle layer remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
-      </header>
-      <div class="mt-12 max-w-4xl">
-        <TldrBox picks={[
-          { label: 'Shopify Email wins when', tool: 'Shopify Email', reason: 'Category strength (native email campaigns) matches your stack leak.' },
-          { label: 'Drip wins when', tool: 'Drip', reason: 'You need ecommerce automation without duplicating lifecycle ownership.' },
-          { label: 'Lifecycle layer', tool: 'the lifecycle layer', reason: 'Agent-first automation connecting capture, proof, and loyalty handoffs.' },
-          { label: 'Stack rule', tool: 'One job per app', reason: 'Document suppressions before adding a third sender.' },
-        ]} />
-      </div>
-      <div class="mt-12 card overflow-x-auto">
-        <table class="data-table">
-          <thead><tr><th>Dimension</th><th>Shopify Email</th><th>Drip</th></tr></thead>
-          <tbody>
-            <tr><td>Stack role</td><td>Native email campaigns</td><td>Ecommerce automation</td></tr>
-            <tr><td>Pricing</td><td>10,000 free emails/mo</td><td>From ~$39/mo</td></tr>
-            <tr><td>Capture / onsite</td><td>Varies</td><td>Varies</td></tr>
-            <tr><td>SMS native</td><td>Check pairing</td><td>Check pairing</td></tr>
-            <tr><td>Reviews / loyalty</td><td>Often + Yotpo/Marsello</td><td>Often + Yotpo/Marsello</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <article class="prose-shopify mt-14 max-w-4xl card">
-        <h2>Stack context: why this comparison matters</h2>
-      <p>A Shopify marketing command center treats Shopify Email vs Drip as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
-      <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Shopify Email vs Drip only works when the lifecycle layer (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
-      <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Shopify Email vs Drip, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
-      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Shopify Email vs Drip. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
-      <p>the lifecycle layer earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
-      <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
-      <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
-      <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
-      <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
-      <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when the lifecycle layer or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
-      <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
-      <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
-      <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
-      <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
-      <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in the lifecycle layer, never both emailing the same buyer.</p>
-        <h2>Merchant scenarios</h2>
-      <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → the lifecycle layer lifecycle → Postscript SMS for cart only. Shopify Email vs Drip owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
-      <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → the lifecycle layer → Klaviyo VIP when data hire exists. Shopify Email vs Drip split: education in the lifecycle layer, predictive segments in Klaviyo for drop weeks.</p>
-      <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → the lifecycle layer post-purchase → Marsello loyalty on repeat. Shopify Email vs Drip respects review submission and tier before promo.</p>
-      <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + the lifecycle layer email education. Shopify Email vs Drip caps texts at one per intent window; quiet hours enforced.</p>
-      <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Shopify Email vs Drip audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Shopify Email vs Drip documented before winback migrates.</p>
-        <h2>Stack governance checklist</h2>
-        <ul>
-          <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
-          <li>Assign one owner per stack layer with weekly review slot</li>
-          <li>Export consent timestamps and popup source tags</li>
-          <li>Document live flows with triggers, delays, branches, suppressions</li>
-          <li>Define sale-week pause rules and VIP exclusion lists</li>
-          <li>Map Recharge/Skio/subscription state into lifecycle suppressions</li>
-          <li>Align UTM, discount codes, and Shopify orders for attribution</li>
-          <li>Sunset unengaged 30–90 days before peak season</li>
-          <li>Test gift buyers, wholesale accounts, and employees as exclusions</li>
-          <li>Compare incremental margin — not platform last-click — per flow</li>
-          <li>Publish collision calendar shared by capture, lifecycle, SMS owners</li>
-          <li>Schedule quarterly stack audit: retire overlapping tools</li>
-        </ul>
-        <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
-        <h3>When Shopify Email wins</h3>
-        <ul><li>Bottleneck matches native email campaigns with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
-        <h3>When Drip wins</h3>
-        <ul><li>You need ecommerce automation without overlapping lifecycle elsewhere.</li><li>Timeline fits before your next peak season.</li><li>Integrations with capture, reviews, loyalty are documented.</li></ul>
-        <h2>the lifecycle layer as lifecycle layer</h2>
-        <p>the lifecycle layer coordinates welcome through winback with pay-per-email economics. It does not replace Privy capture, Postscript SMS, or Yotpo proof — it governs handoffs and suppressions.</p>
-        <p>Read <a class="link" href="/apps/shopify-email">Shopify Email review</a>, <a class="link" href="/apps/drip">Drip review</a>, <a class="link" href="/guides/stack-architecture">stack architecture</a>.</p>
-        <h2>Seven-layer stack map for Shopify Email vs Drip</h2>
-        <h3>Capture layer: Privy, Justuno</h3>
-        <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Shopify Email vs Drip, assign an owner and first-month deliverable before install. Test handoff into the lifecycle layer lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Lifecycle layer: the lifecycle layer</h3>
-        <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Shopify Email vs Drip, assign an owner and first-month deliverable before install. Test handoff into the lifecycle layer lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>SMS urgency: Postscript, SMSBump</h3>
-        <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Shopify Email vs Drip, assign an owner and first-month deliverable before install. Test handoff into the lifecycle layer lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Proof layer: Yotpo</h3>
-        <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Shopify Email vs Drip, assign an owner and first-month deliverable before install. Test handoff into the lifecycle layer lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
-        <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Shopify Email vs Drip, assign an owner and first-month deliverable before install. Test handoff into the lifecycle layer lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Merchandising: Justuno onsite</h3>
-        <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Shopify Email vs Drip, assign an owner and first-month deliverable before install. Test handoff into the lifecycle layer lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Analytics: Shopify + platform</h3>
-        <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Shopify Email vs Drip, assign an owner and first-month deliverable before install. Test handoff into the lifecycle layer lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
-        <p>
-  <strong>Week 1:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 2:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 3:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 4:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 5:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 6:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 7:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 8:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 9:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 10:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 11:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 12:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 13:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 14:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 15:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 16:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 17:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 18:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 19:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 20:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 21:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 22:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 23:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 24:</strong> Stack sprint for Shopify Email vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <h2>Pricing and stack economics for Shopify Email vs Drip</h2>
-        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Shopify Email vs Drip decisions should survive a finance review, not only a marketing demo.</p>
-        <p>the lifecycle layer pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
-        <h2>Cross-links for stack due diligence</h2>
-        <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
-        <p>Stack note 1 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 2 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 3 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 4 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 5 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 6 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 7 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 8 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 9 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 10 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 11 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 12 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 13 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 14 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 15 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 16 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 17 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 18 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 19 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 20 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 21 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 22 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 23 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-        <p>Stack note 24 for Shopify Email vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak,.</p>
-      </article>
-      <FaqSection faqs={faqs} title="FAQ: Shopify Email vs Drip" />
-      <div class="mt-10 flex flex-wrap gap-3"><a class="btn btn-secondary" href="/compare">← Battlecards</a></div>
-    </div>
-  </section>
+  <section class="py-14 md:py-20"><div class="container">
+    <nav class="mb-8 text-sm"><a class="link" href="/compare">Stack battlecards</a><span class="mx-2 text-slate-400">/</span><span class="text-slate-400">Shopify Email vs Drip</span></nav>
+    <header class="max-w-4xl">
+      <span class="badge">Head-to-head · purchase-based email</span>
+      <h1 class="hero-title mt-5">Shopify Email vs Drip for Shopify marketing</h1>
+      <p class="mt-7 max-w-3xl text-xl text-cyan-100">The useful question is whether Drip makes a particular purchase-based journey easier to build and maintain than the native Shopify setup. A product-level education sequence is a stronger evaluation brief than “we need ecommerce automation.”</p>
+      <p class="mt-5 max-w-3xl text-lg text-slate-300">Shopify Email is now Shopify Messaging and already supports automation. Compare the exact events, message data and repeat-entry behavior your store needs. The examples below are proposed exercises, not a report of comparative testing.</p>
+    </header>
+    <div class="mt-12 max-w-4xl"><TldrBox picks={[
+      { label: 'Keep a working baseline', tool: 'Shopify Messaging', reason: 'A campaign and follow-up setup that already meets requirements may not justify migration.' },
+      { label: 'Evaluate product context', tool: 'Drip', reason: 'Inspect its documented Shopify purchase events against the item data and branching required.' },
+      { label: 'Main acceptance question', tool: 'One order or one item?', reason: 'Define the message unit before combining triggers or handling multi-item orders.' },
+      { label: 'Cutover requirement', tool: 'One journey owner', reason: 'Move new entry and existing queues deliberately rather than duplicating the same follow-up.' },
+    ]} /></div>
+    <article class="prose-shopify mt-14 max-w-4xl card">
+      <h2>Establish what the native setup already does</h2>
+      <p><a class="link" href="https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging">Shopify’s Messaging overview</a> and <a class="link" href="https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/marketing-automations">automation guide</a> cover campaigns and marketing automations. The <a class="link" href="https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/marketing-automations/create">creation guide</a> directs custom workflows and third-party-app automation to Shopify Flow. Native email should therefore be evaluated as a working automation option, not just a newsletter editor.</p>
+      <p>Write a requirement that can fail: after an eligible purchase, send care instructions for the purchased product family, avoid repeating an identical message for a second item in the same order, and stop a delayed promotion when the order is canceled. Demonstrate that requirement in the existing setup. Record which parts work and where an operator needs manual work or additional integration. If the native path is adequate, keeping it avoids rebuilding templates, reporting and queued follow-ups.</p>
+      <h2>Drip: inspect the purchase event before designing the message</h2>
+      <p><a class="link" href="https://help.drip.com/hc/en-us/articles/4424710485261-Shopify-Purchase-Events">Drip’s purchase-event guide</a> distinguishes order-level purchase data from generated item events. It also describes cancellation events. That gives an evaluator specific event payloads to inspect rather than relying on a broad “advanced automation” label.</p>
+      <p>An order confirmation-style message needs the order as a whole; a care message may need a particular product. Decide which job the marketing workflow serves before selecting a trigger. Do not copy the same branching logic onto both event types and assume the platform will choose the appropriate message unit.</p>
+      <table class="data-table"><thead><tr><th>Requirement</th><th>Native evaluation</th><th>Drip evaluation</th></tr></thead><tbody>
+        <tr><td>Product-specific follow-up</td><td>Inspect the actual event data available through the chosen automation or Flow path.</td><td>Inspect order and item events and the message context each supplies.</td></tr>
+        <tr><td>Multi-item orders</td><td>Define whether one message or multiple messages are intended.</td><td>Check how selected triggers and repeat entry implement that same intention.</td></tr>
+        <tr><td>Purchase changes</td><td>Demonstrate the rule that stops or updates a delayed message.</td><td>Trace the relevant cancellation event and the explicit action it causes.</td></tr>
+        <tr><td>Operator edits</td><td>Measure the effort to change one product-family rule.</td><td>Repeat the same edit and inspect affected waiting records.</td></tr>
+      </tbody></table>
+      <h2>Why combining triggers needs a deliberate design</h2>
+      <p>Drip documents side-by-side triggers as alternatives: either event can enter the workflow. Its purchase guide also says only the first event that arrives is available in Liquid. Selecting both an item event and an order event does not establish a merged payload. Build message fallbacks for the actual trigger context, and check repeat enrollment rather than assuming one order always produces one entry.</p>
+      <p><strong>Proposed multi-item scenario:</strong> a customer purchases a leather bag and a fabric pouch. The intended output is one bag-care email; the pouch does not need separate education. Inspect a controlled order’s event timeline, choose the relevant product-family criterion and preview the message. Then repeat with two qualifying items and with an unrelated product. The desired count follows the communication purpose, not an arbitrary frequency cap.</p>
+      <p>Inspect product names, links and missing values in the message itself. A successful event appearing on a profile does not prove the template uses the right data. Keep a fallback that omits an unavailable product detail instead of showing raw placeholders. For repeat orders, decide whether care content should repeat and encode that decision in current customer state or journey eligibility.</p>
+      <h2>Connection, historical data and storefront behavior are separate checks</h2>
+      <p><a class="link" href="https://help.drip.com/hc/en-us/articles/4424695491725-Connect-Your-Shopify-Store">Drip’s connection guide</a> describes customer, order and product sync and separately activating the storefront embed for page and product-view tracking. It says connecting does not start automated emails. Wait for sync completion before relying on catalog content and distinguish historical records from genuinely new workflow events.</p>
+      <p>Do not treat a successful order sync as evidence that browsing triggers work. If the requirement includes viewed-product follow-up, inspect the embed and actual event arrival in the intended storefront context. A purchase-triggered sequence may not need browsing behavior at all; avoid adding that dependency unless it serves the message.</p>
+      <p>Before activating any workflow, inspect entry rules against imported customers. A historical buyer should not receive an accidental new-subscriber discount because a record was created during setup. Carry current email subscription and suppression state through the transfer and preserve the provenance of changes. A customer profile or past purchase does not by itself authorize promotional email.</p>
+      <h2>Proposed cancellation and replay exercise</h2>
+      <ol>
+        <li>Create a controlled eligible order and inspect which event entered the journey and which product data appears in the preview.</li>
+        <li>Cancel the order while a follow-up is delayed. Confirm the change arrives, then inspect whether the workflow explicitly removes or re-evaluates that recipient.</li>
+        <li>Test a repeat purchase and a replay of the same integration event separately. A legitimate new purchase and a duplicated delivery should have different intended effects.</li>
+        <li>Unsubscribe the controlled record before the next promotional step. Demonstrate current suppression at execution time and ensure an older import cannot restore permission.</li>
+        <li>Pause entry and inspect already waiting people. Document the actual stop procedure and the operator who can use it.</li>
+      </ol>
+      <p>Cancellation-event availability alone does not prove queued-email cancellation. Partial refunds, returns and subscription changes need their own demonstrated path if your proposed message depends on them; do not infer those semantics from an order-canceled event. Keep shipping notifications and review requests in a separate inventory so a marketing migration does not accidentally duplicate them.</p>
+      <h2>Move one defined journey, including its waiting records</h2>
+      <p>Inventory the original trigger, delay, eligibility, content, suppression and owner. Assign new purchases to one sender at cutover. Decide whether old waiting records complete in the original sender or are canceled and intentionally recreated. Do not enable both versions for every buyer and hope a calendar prevents collisions.</p>
+      <p>Retain the original rules and queue inventory so rollback can restore an understood state. If the new journey fails, stop new entry and reconcile people already waiting before restarting the old path. The observation period should cover the actual delays and event cases in the journey; a universal two-week parallel recommendation is not an acceptance test.</p>
+      <h2>Cost and evidence for the upgrade decision</h2>
+      <p>Use <a class="link" href="https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/pricing/">current Shopify email terms</a> and a current Drip account quote for the same audience and expected campaign and automation volume. Include retained SMS or forms, connectors, migration work and the time spent maintaining branches. Do not count a native or external charge as removed while it still serves another job.</p>
+      <p>Record the time needed to implement the proposed product-family edit in each tool, but label that as your own evaluation when performed. A visual workflow is valuable if it reduces actual maintenance effort; it does not establish higher conversion or better delivery. Reconcile order identifiers, refunds and attribution windows before comparing platform revenue. A dashboard credit is not proof that changing the sender caused the sale.</p>
+      <p>Consider Drip when its demonstrated event and workflow behavior resolves a documented native limitation at an acceptable total cost. Keep Shopify Messaging when the required journey already works and the move offers no demonstrated operating benefit. There is no revenue threshold at which every store should switch.</p>
+      <p><a class="link" href="/apps/shopify-email">Shopify Email review</a> and <a class="link" href="/apps/drip">Drip review</a> cover the individual products. For a separate email alternative, <a class="link" href="/compare/sequenzy-vs-shopify-email">compare Sequenzy with native email</a>; that is another evaluation, not a layer automatically coordinating Drip’s queues. SMS consolidation is a different question addressed in <a class="link" href="/compare/shopify-email-vs-attentive">Shopify Email versus Attentive</a>.</p>
+    </article>
+    <FaqSection faqs={faqs} title="FAQ: Shopify Email vs Drip" />
+    <div class="mt-10 flex flex-wrap gap-3"><a class="btn btn-secondary" href="/compare">← Battlecards</a></div>
+  </div></section>
 </BaseLayout>
