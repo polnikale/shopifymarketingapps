@@ -21,7 +21,7 @@ const faqs = [
   { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
   { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
   { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair Sequenzy email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'When should I migrate between these tools?', answer: 'Avoid migrating immediately before peak season. Use a proposed shadow observation period after rebuilding welcome and cart; two weeks is a planning checkpoint, not proof of readiness. Keep one active sender per purpose, cancel stale queued jobs in the old sender, deduplicate replayed events, and verify current channel permission, withdrawal, suppression, purchase and subscription state before cutover.' },
 ];
 
 ---
@@ -34,7 +34,7 @@ const faqs = [
       <header class="max-w-4xl">
         <span class="badge">Head-to-head · marketing stack</span>
         <h1 class="hero-title mt-5">Drip vs Brevo for Shopify marketing</h1>
-        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Drip and Brevo as parts of a revenue operating system — not isolated badges. We stress-tested welcome, cart recovery, post-purchase, and winback, then scored stack fit, Shopify context, execution burden, and margin-aware measurement.</p>
+        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Drip and Brevo as parts of a revenue operating system — not isolated badges. The proposed evaluation covers welcome, cart recovery, post-purchase, and winback, scoring stack fit, Shopify context, execution burden, and margin-aware measurement; no observed merchant test results are established here.</p>
         <p class="mt-5 max-w-3xl text-lg text-slate-300">Drip (Ecommerce automation) vs Brevo (Email, SMS & transactional). Sequenzy remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
       </header>
       <div class="mt-12 max-w-4xl">
@@ -67,11 +67,11 @@ const faqs = [
       <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
       <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
       <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
+      <p>Consent and compliance are stack issues, not legal footnotes. Record permission by purpose and channel with source, timestamp and wording; a popup or purchase alone does not authorize every marketing channel. At send time check current withdrawal, suppression, purchase and subscription state; fail closed when state is unavailable and document who owns each sender and queue. Obtain jurisdiction-specific review before scaling.</p>
       <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
       <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
       <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
+      <p>SMS is scarce urgency — not a parallel blast channel. Email silence alone does not authorize SMS. Test a single cart text only with current SMS marketing permission, applicable quiet hours, and fresh purchase and suppression checks; assign one sender and cancel stale recovery jobs.</p>
       <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
       <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
       <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
@@ -83,7 +83,7 @@ const faqs = [
       <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Drip vs Brevo respects review submission and tier before promo.</p>
       <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Drip vs Brevo caps texts at one per intent window; quiet hours enforced.</p>
       <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Drip vs Brevo audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Drip vs Brevo documented before winback migrates.</p>
+      <p><strong>Scenario F — Migration:</strong> Proposed legacy-sender migration mid-Q1; shadow observation with a 14-day planning checkpoint, welcome+cart first. Keep one active sender per purpose, cancel old queued jobs and deduplicate replayed events. Readiness depends on verified state and exclusions, not elapsed overlap. Drip vs Brevo documented before winback migrates.</p>
         <h2>Stack governance checklist</h2>
         <ul>
           <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
@@ -100,7 +100,7 @@ const faqs = [
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
         </ul>
         <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
+        <p>For a hypothetical $120k/mo Shopify brand, propose rebuilding welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists). Compare whether a marketer can edit exclusions during sale week without a ticket; these are evaluation criteria, not observed results.</p>
         <h3>When Drip wins</h3>
         <ul><li>Bottleneck matches ecommerce automation with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
         <h3>When Brevo wins</h3>
@@ -112,32 +112,33 @@ const faqs = [
         <h3>Capture layer: Privy, Justuno</h3>
         <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Drip vs Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you name a metric that helps assess whether capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
         <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Drip vs Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you name a metric that helps assess whether lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
         <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Drip vs Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you name a metric that helps assess whether sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
         <h3>Proof layer: Yotpo</h3>
         <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Drip vs Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you name a metric that helps assess whether proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
         <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
         <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Drip vs Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you name a metric that helps assess whether loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
         <h3>Merchandising: Justuno onsite</h3>
         <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Drip vs Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: can you name a metric that helps assess whether merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
         <h3>Analytics: Shopify + platform</h3>
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Drip vs Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
+        <p>Operator test: can you name a metric that helps assess whether analytics improved margin last month? If not, pause new installs until measurement exists.</p>
+        <h2>Proposed 90-day implementation roadmap and extended follow-up</h2>
+        <p>These 24 weekly checkpoints are proposed work, not completed tests. Weeks 1–12 cover roughly 90 days; weeks 13–24 are extended follow-up. Launch only when permission, state, sender ownership and replay checks pass. Reconciliation and platform attribution do not establish causal lift: use a suitable randomized holdout where feasible, report uncertainty and contamination, and avoid causal claims when volume is insufficient.</p>
         <p>
   <strong>Week 1:</strong> Stack sprint for Drip vs Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <p>
@@ -189,6 +190,7 @@ const faqs = [
         <h2>Pricing and stack economics for Drip vs Brevo</h2>
         <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Drip vs Brevo decisions should survive a finance review, not only a marketing demo.</p>
         <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
+        <p>For a matched cost comparison, use the same audience, channel volume, region, currency, billing term and service scope. Include required tiers, SMS usage and carrier fees, integrations, implementation and ongoing operator time; count shared suite charges once. Treat attributed sales separately from causal incremental contribution after discounts, returns and variable costs, then subtract stack costs once. The adjacent dollar example is illustrative, not a merchant result or a verified current quote.</p>
         <h2>Cross-links for stack due diligence</h2>
         <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
         <p>Stack note 1 for Drip vs Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
