@@ -10,9 +10,9 @@ const faqs=[
  {question:'Which is better for Shopify marketing automation?',answer:'ActiveCampaign is stronger when Shopify marketing must connect to CRM stages, sales follow-up, or complex conditional branches. Brevo is a practical choice when the store values campaigns, sending, SMS, and transactional coverage with a simpler operating model.'},
  {question:'Which is cheaper?',answer:'Compare a full year using real contacts, email sends, SMS volume, transactional needs, seats, and peak periods. Starting tiers are not comparable without including the features and operational time required by the store.'},
  {question:'Which should handle transactional email?',answer:'Brevo is a natural candidate when transactional sending is part of the evaluation. ActiveCampaign should be assessed primarily for lifecycle and CRM automation. Test delivery, template ownership, and separation from promotional sends before migrating service messages.'},
- {question:'Can I migrate between them?',answer:'Yes. Export consent and suppression state, rebuild one workflow at a time, pause the old automation before activating the new one, and verify purchase exits and unsubscribe handling in real inboxes.'},
-  { question: 'Can ActiveCampaign and Brevo run together in one Shopify stack?', answer: 'Only with one job per app and a written suppression calendar shared across email, SMS, and onsite. Without documented exclusions, the same shopper receives two offers in one afternoon and unsubscribes follow.' },
-  { question: 'Which tool is safer for consent and purchaser suppression?', answer: 'The one that reads Shopify order and consent state natively and shows exclusions to a marketer. Test with a real order: the buyer should exit acquisition and cart flows the same day the purchase syncs.' },
+ {question:'Can I migrate between them?',answer:'Yes. Export consent and suppression state, rebuild one workflow at a time, assign one sender per journey, cancel queued old jobs before activating the new one, deduplicate replayed events, and recheck current channel/purpose permission, withdrawals, suppression and purchase state before each send.'},
+  { question: 'Can ActiveCampaign and Brevo run together in one Shopify stack?', answer: 'Only with one sender and queue owner per journey, enforced exclusions and current eligibility checks across email, SMS, and onsite. A shared calendar helps planning but cannot prevent queued collisions; cancel stale jobs and deduplicate retries and replayed events.' },
+  { question: 'Which tool is safer for consent and purchaser suppression?', answer: 'Evaluate current channel and purpose permission, withdrawals, suppression and purchase state at dispatch, regardless of whether the integration is native. Test purchase and withdrawal during a queued delay: cancel stale jobs across senders and deduplicate retries before any further ineligible send.' },
   { question: 'Which is better for a small team without a data hire?', answer: 'Whichever reaches welcome, cart, post-purchase, and winback with fewer operator hours. Deployment speed and sale-week editability matter more than feature depth until someone owns data hygiene full time.' },
   { question: 'How should we decide before peak season?', answer: 'Run the four-flow test with identical rules, reconcile results against Shopify net margin — not platform last-click — and never migrate the week before your biggest sale week.' },
 ];
@@ -31,7 +31,7 @@ const faqs=[
   <p class="editorial-kicker">Head-to-head · Shopify marketing platforms</p>
   <h1 class="hero-title mt-5">ActiveCampaign vs Brevo for Shopify</h1>
   <p class="mt-7 text-xl leading-9 text-slate-700">ActiveCampaign and Brevo are often grouped together because both can send campaigns and automate follow-up. They solve different operating problems. ActiveCampaign starts with CRM-linked automation; Brevo starts with practical email, SMS, and transactional coverage. A Shopify store should choose based on the workflows it can actually maintain.</p>
-  <p class="mt-5 text-lg leading-8 text-slate-700">This comparison tests welcome, cart recovery, post-purchase, transactional delivery, consent, reporting, and pricing. It keeps the decision between the two named platforms instead of turning a head-to-head page into a marketplace shortlist.</p>
+  <p class="mt-5 text-lg leading-8 text-slate-700">This comparison proposes tests for welcome, cart recovery, post-purchase, transactional delivery, consent, reporting, and pricing. It keeps the decision between the two named platforms instead of turning a head-to-head page into a marketplace shortlist.</p>
   </header>
   <div class="mt-10 card overflow-x-auto">
   <h2 class="px-5 py-4 font-serif text-2xl font-black text-slate-950">Comparison at a glance</h2>
@@ -80,7 +80,7 @@ const faqs=[
   <p>Brevo is attractive when the store wants a practical sending platform across campaigns, SMS, and transactional messages. A smaller marketing team may prefer clear campaign ownership and volume planning over a CRM canvas that requires constant maintenance.</p>
   <p>Verify the Shopify event mapping before assuming commerce-native depth. Cart, checkout, order, refund, product, and unsubscribe data must arrive with the fields and timing required by the flow. A broad channel set is valuable only when consent and suppression remain inspectable.</p>
   <h2>Workflow test: cart recovery</h2>
-  <p>Build the same cart flow in both platforms: first reminder without a discount, second message addressing a likely objection, and optional incentive only for a margin-safe segment. Exit on purchase immediately and cap total touches across email and SMS.</p>
+  <p>Build the same cart flow in both platforms: first reminder without a discount, second message addressing a likely objection, and optional incentive only for a margin-safe segment. Recheck current channel/purpose permission, withdrawal, suppression and purchase state at dispatch; exit ineligible recovery branches, cancel stale queued jobs and deduplicate retries. Assign one sender/queue owner per journey and cap total touches across email and SMS.</p>
   <table>
   <thead>
   <tr>
@@ -114,7 +114,7 @@ const faqs=[
   </table>
   <h2>Workflow test: transactional and post-purchase</h2>
   <p>For a receipt, shipping update, or password-related message, test delivery, retries, template ownership, and unsubscribe boundaries. Brevo should be evaluated closely if transactional sending is central to the decision. ActiveCampaign should remain focused on the lifecycle messages that educate, retain, or reactivate a customer.</p>
-  <p>For post-purchase marketing, both tools must suppress a customer who purchased, refunded, opened a support case, or changed preference. The pilot should include a real inbox timeline, not only a successful test event.</p>
+  <p>For post-purchase marketing, a purchase starts the appropriate service or education journey while exiting acquisition and cart offers. Refunds, support cases, changed preferences and subscription state should suppress or reshape only the relevant messages; necessary service messages need their own eligibility rules. The pilot should include a real inbox timeline, not only a successful test event.</p>
   <h2>Pricing and total cost</h2>
   <p>Model twelve months with real contact growth, email sends, SMS volume, transactional traffic, seats, implementation, and peak-season edits. ActiveCampaign’s additional automation value is real only when CRM or branch logic changes outcomes. Brevo’s breadth is valuable only when the team can operate the channels without collisions.</p>
   <p>Include discounts, returns, complaint handling, and maintenance time in contribution-margin reporting. A campaign that looks efficient in an attribution dashboard can still lose money after an unnecessary incentive.</p>
@@ -139,31 +139,31 @@ const faqs=[
       </ul>
       <p>Keep due diligence honest: <a class="link" href="/guides/tool-sprawl">the tool-sprawl audit</a> <a class="link" href="/guides/stack-architecture">stack architecture</a> <a class="link" href="/guides/list-hygiene">list hygiene</a> <a class="link" href="/guides/seasonal-campaigns">seasonal campaign governance</a> <a class="link" href="/guides/attribution">attribution honesty</a> <a class="link" href="/use-cases/welcome-series">welcome-series playbook</a>, and re-check official pricing pages before any annual commitment.</p>
       <h2>Field notes from stack audits</h2>
-      <p>The most common audit finding is not a missing feature — it is an undocumented exclusion. Teams discover two tools have been suppressing different purchaser windows for months, which is why winback looks broken in one dashboard and fine in the other.</p>
-      <p>Second finding: consent captured without source tags. When every popup writes "webform" to the same field, welcome branching is guesswork and the Activecampaign vs Brevo decision cannot be evaluated fairly, because neither tool receives the signal it needs.</p>
-      <p>Third: app costs reviewed annually as a lump sum. Split fees by layer and by job; the number that shocks finance is usually the capture or proof app nobody has opened since onboarding.</p>
-      <p>Fourth: sale-week behavior is the real benchmark. Tools that require a developer or a support ticket to pause a flow during BFCM cost more than their subscription suggests.</p>
+      <p>These are hypothetical audit prompts, not observed merchant findings. Check for undocumented exclusions: two tools using different purchaser windows could make winback look inconsistent across dashboards.</p>
+      <p>Second prompt: check for consent captured without source tags, channel, purpose, wording/version, timestamp and withdrawal history. When every popup writes "webform" to the same field, welcome branching is guesswork and the Activecampaign vs Brevo decision cannot be evaluated fairly, because neither tool receives the signal it needs.</p>
+      <p>Third: check whether app costs are reviewed annually as a lump sum. Split fees by layer and job, then identify unused capture or proof subscriptions rather than assuming which cost will dominate.</p>
+      <p>Fourth prompt: test sale-week behavior as an operational benchmark. Tools that require a developer or a support ticket to pause a flow during BFCM cost more than their subscription suggests.</p>
       <h2>Common follow-up questions</h2>
       <h3>Can we run both tools instead of choosing?</h3>
-      <p>Sometimes — but only with one job per app and a written suppression calendar. Overlapping lifecycle tools without documented exclusions train unsubscribes faster than any campaign problem.</p>
+      <p>Sometimes — with one sender and queue owner per journey, enforced exclusions and current send-time eligibility. A written calendar supports planning but does not enforce suppression: cancel stale jobs during handoff and deduplicate retries and replayed events.</p>
       <h3>What is the fastest way to test this on a real store?</h3>
-      <p>Rebuild welcome, cart, post-purchase, and winback with identical rules in a sandbox or a suppressed segment, then score exclusion visibility, Shopify event fidelity, and operator minutes. Four flows, one owner, two weeks.</p>
+      <p>Rebuild welcome, cart, post-purchase, and winback with identical rules in a sandbox or a suppressed segment, then score exclusion visibility, Shopify event fidelity, and operator minutes. Four flows and one owner provide a focused test; two weeks is a planning estimate, not proof of safety or sufficient statistical power.</p>
       <h3>How do we know it worked after ninety days?</h3>
-      <p>Compare incremental contribution margin after discounts against a holdout or prior period, unsubscribe and complaint rates, and the hours your team spends maintaining flows. If maintenance grew faster than margin, the decision was wrong.</p>
+      <p>Use a randomized eligible holdout where feasible to estimate incremental contribution, with sample size, uncertainty and contamination recorded. Prior-period comparisons are directional and confounded by seasonality and audience changes. Track unsubscribes, complaints and operator hours separately; platform attribution and Shopify reconciliation alone do not establish causality.</p>
       <h3>Do we need to replatform before peak season?</h3>
       <p>Rarely. Stabilize suppressions and collision calendars first; migrations mid-peak multiply risk. Schedule structural changes for the quiet quarter after your biggest sale week.</p>
       <h3>Who should own the decision?</h3>
-      <p>One named operator with a finance reviewer. Agency-heavy decisions without internal ownership are the most common pattern behind stacks that grow instead of improve.</p>
+      <p>One named operator with a finance reviewer. Assign internal ownership even when an agency implements the stack, so exclusions and retirement decisions have an accountable operator.</p>
       <h2>Terms that decide the outcome</h2>
       <div class="overflow-x-auto"><table class="data-table">
       <thead><tr><th>Term</th><th>Why it matters here</th></tr></thead>
       <tbody>
-      <tr><td>Purchaser suppression</td><td>Excluding recent buyers from acquisition and cart flows the moment their order syncs from Shopify</td></tr>
-      <tr><td>Collision calendar</td><td>A shared schedule of which app messages which segment when, so two layers never fire the same offer in one window</td></tr>
-      <tr><td>Contribution margin</td><td>Revenue minus discounts, refunds, product cost, and app/usage fees — the denominator that makes stack costs legible</td></tr>
+      <tr><td>Purchaser suppression</td><td>Rechecking current purchase state before dispatch and cancelling queued acquisition/cart offers when a shopper becomes ineligible; measure sync latency</td></tr>
+      <tr><td>Collision calendar</td><td>A planning schedule of app, audience and timing; enforced exclusions, queue ownership and dispatch checks are needed to prevent collisions</td></tr>
+      <tr><td>Contribution margin</td><td>Net sales after discounts and refunds minus product and variable fulfillment/payment costs; compare incremental contribution before stack costs with matched all-in stack costs, deducting each cost once</td></tr>
       <tr><td>Suppression window</td><td>The days after a purchase or offer during which a profile is excluded from overlapping messages</td></tr>
-      <tr><td>Consent state</td><td>The email and SMS permission record, with timestamps and source, that must survive any migration intact</td></tr>
-      <tr><td>Holdout</td><td>A suppressed segment that receives nothing, used to measure incremental lift instead of last-click attribution</td></tr>
+      <tr><td>Consent state</td><td>Separate permission by channel and purpose, wording/version, source and timestamps, plus current withdrawals and suppression; email permission does not grant SMS permission</td></tr>
+      <tr><td>Holdout</td><td>A randomized eligible comparison group withheld from the tested marketing treatment while necessary service messages continue; estimate lift with uncertainty and contamination checks</td></tr>
       </tbody></table></div>
       <p>If any of these are undefined for your store, define them before the Activecampaign vs Brevo decision — they are cheaper to write down than to discover during a peak week.</p>
       <h2>Vertical adjustments</h2>
@@ -179,18 +179,19 @@ const faqs=[
       <p>Pair the vertical adjustment with the flow-level test above — the Activecampaign vs Brevo decision resolves differently at $40k/mo than at $400k/mo even inside one vertical.</p>
       <p>Keep due diligence honest: <a class="link" href="/guides/stack-architecture">stack architecture</a> <a class="link" href="/guides/list-hygiene">list hygiene</a> <a class="link" href="/guides/seasonal-campaigns">seasonal campaign governance</a> <a class="link" href="/guides/attribution">attribution honesty</a> <a class="link" href="/use-cases/welcome-series">welcome-series playbook</a> <a class="link" href="/guides/tool-sprawl">the tool-sprawl audit</a>, and re-check official pricing pages before any annual commitment.</p>
       <h2>Scenarios worth replaying</h2>
+      <p>These are hypothetical planning scenarios, not observed merchant outcomes; revenue bands do not prove fit.</p>
       <p><strong>Lean DTC ($30–50k/mo):</strong> one owner, capture feeding a short welcome path, SMS reserved for cart. In the Activecampaign vs Brevo decision, prefer the option deployable in a week with exclusions visible from day one.</p>
       <p><strong>Growth ($100–250k/mo):</strong> a data hire exists, so predictive segments and holdouts become realistic gates — not brochure features.</p>
-      <p><strong>Subscription brand:</strong> pause, skip, and failed-payment states must suppress replenishment promos the same day a charge processes. If the platform cannot read that state without middleware, it is the wrong shape.</p>
+      <p><strong>Subscription brand:</strong> pause, skip, and failed-payment states must be checked before dispatch to suppress or reshape relevant replenishment promos; cancel ineligible queued jobs. If the platform cannot read that state without middleware, it is the wrong shape.</p>
       <h2>Pricing deep-dive: model the bill, not the tier</h2>
       <p>Headline pricing for Activecampaign vs Brevo is the smallest line item in the decision. Model contacts, sends, SMS volume, seats, onsite usage, and the subscription fees of the capture, reviews, loyalty, and analytics apps that surround your lifecycle layer — then check official pricing pages for both platforms before budgeting, because tiers, allowances, and overage rates change without notice.</p>
       <p>Two costs merchants routinely forget: overlapping app subscriptions (paying two tools for one job) and operator hours. A cheaper platform that requires weekly CSV cleanup and a developer for exclusion edits can cost more than a pricier one a marketer can safely change on the Friday before a sale week.</p>
-      <p>Margin math beats list price. Estimate incremental margin per flow after discounts, SMS spend, refunds, and app fees, then divide total stack cost by that figure. If the ratio worsens quarter over quarter, the fix is usually suppressions and ownership — not another tier negotiation.</p>
+      <p>Margin math needs matched periods, audiences, currencies and volumes. Estimate incremental contribution after discounts, refunds and variable order costs but before stack costs; compare it with all-in subscription, usage, integration, migration, parallel-run and operator costs. Deduct each cost once. Include SMS carrier fees, taxes and foreign exchange where applicable, and report uncertainty rather than dividing by a noisy or negative estimate.</p>
       <h2>Decision table</h2>
       <div class="overflow-x-auto"><table class="data-table">
       <thead><tr><th>If your bottleneck is…</th><th>Lean toward</th><th>Why it matters</th></tr></thead>
       <tbody>
-      <tr><td>Consent clarity and purchaser suppression</td><td>The tool that reads Shopify order state natively</td><td>Buyers should exit promo flows the day they purchase</td></tr>
+      <tr><td>Consent clarity and purchaser suppression</td><td>The tool with verified current eligibility and queue controls</td><td>Cancel ineligible queued acquisition/cart offers before dispatch; retain appropriate post-purchase messages</td></tr>
       <tr><td>Welcome and cart recovery depth</td><td>The tool your marketer can edit without a ticket</td><td>Sale-week editability is the real feature</td></tr>
       <tr><td>SMS urgency after email silence</td><td>A dedicated SMS layer with shared suppression</td><td>One cart text beats three channels screaming one coupon</td></tr>
       <tr><td>Proof and loyalty handoffs</td><td>The tool that reads review and tier state</td><td>Winback offers should respect loyalty status</td></tr>
@@ -201,10 +202,10 @@ const faqs=[
       <h2>Consent, suppression, and margin checklist</h2>
       <ul>
       <li>Export consent timestamps and popup source tags before changing any sender</li>
-      <li>Suppress existing purchasers from acquisition offers the same day the order syncs</li>
-      <li>Share one suppression calendar across email, SMS, and onsite layers</li>
+      <li>Recheck purchase state before dispatch and cancel queued acquisition/cart offers when ineligible</li>
+      <li>Use a shared planning calendar plus enforced exclusions, one sender/queue owner per journey and replay deduplication</li>
       <li>Cap discounts by cart value and customer discount-sensitivity history</li>
-      <li>Enforce SMS quiet hours and TCPA-safe opt-in language at checkout</li>
+      <li>Verify jurisdiction-specific SMS permission, disclosure, withdrawal and quiet-hour requirements; checkout wording alone is not legal clearance</li>
       <li>Read subscription pause, skip, and failed-payment state before replenishment sends</li>
       <li>Exclude gift buyers from post-purchase replenishment and winback</li>
       <li>Exclude employees, wholesale accounts, and test orders from lifecycle metrics</li>
@@ -214,8 +215,8 @@ const faqs=[
       <li>Run a holdout on one flow per quarter if volume allows</li>
       </ul>
       <h2>App costs, margin, and the suppression tax</h2>
-      <p>Every additional app that can message a shopper adds a coordination tax. Consent stored in three tools drifts within weeks; the fix is a written ownership map — which app owns capture, which owns lifecycle, which owns SMS urgency, which owns proof — plus shared suppression exports reviewed monthly.</p>
-      <p>Purchaser suppression is the highest-yield rule in most stacks: an acquisition discount sent to a customer who bought yesterday is pure margin leakage and a trust hit. Whatever you choose, verify order-state sync latency and test it with a real order, not a sandbox event.</p>
+      <p>Every additional app that can message a shopper adds a coordination tax. Consent stored in several tools can diverge; use current synchronized permission and suppression checks, stale-job cancellation and a written ownership map — which app owns capture, which owns lifecycle, which owns SMS urgency, which owns proof — plus synchronization and dispatch checks; monthly export review is an audit step, not a live withdrawal control.</p>
+      <p>Purchaser suppression is a useful safeguard to test: an acquisition discount sent to a customer who bought yesterday is pure margin leakage and a trust hit. Whatever you choose, verify order-state sync latency and test it with a real order, not a sandbox event.</p>
       <p>Defend the stack budget in margin terms: total SaaS fees plus usage plus operator hours, against incremental contribution margin after discounts. Apps that cannot name the metric they move should be the first candidates for retirement at renewal.</p>
       <h2>How each stack layer changes the Activecampaign vs Brevo decision</h2>
       <h3>Capture layer</h3>
@@ -223,7 +224,7 @@ const faqs=[
       <h3>Lifecycle layer</h3>
       <p>Welcome through winback needs documented triggers, delays, and exclusions. Prefer the platform that makes exclusions visible to a marketer during sale week, not hidden in support tickets.</p>
       <h3>SMS layer</h3>
-      <p>SMS is scarce urgency: one cart text after email silence, quiet hours enforced, consent shared with email. A tool that treats SMS as a parallel blast channel will burn the subscriber base you paid to build.</p>
+      <p>SMS may be appropriate for an eligible cart reminder, but email silence grants no SMS permission. Verify separate current SMS purpose permission, withdrawals, suppression, purchase state and applicable quiet hours before dispatch. Coordinate touch caps across channels, cancel stale jobs and deduplicate retries; shared records must preserve distinct channel permissions.</p>
       <h3>Proof, loyalty, and analytics</h3>
       <p>Review status and loyalty tier should suppress or reshape offers; analytics should reconcile platform attribution against Shopify net sales. If the Activecampaign vs Brevo decision breaks those reads, margin quietly leaks even while dashboards look green.</p>
       </article>
