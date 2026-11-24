@@ -18,7 +18,7 @@ export async function GET() {
     .map((p) => {
       const loc = p ? `${base}/${p}` : base;
       const priority = p === '' ? '1.0' : p.includes('/') ? '0.7' : '0.85';
-      return `  <url><loc>${loc}</loc><lastmod>2026-07-08</lastmod><changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
+      return `  <url><loc>${loc}</loc><changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
     })
     .join('\n');
   return new Response(
