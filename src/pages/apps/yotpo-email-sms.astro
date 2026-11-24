@@ -20,8 +20,8 @@ const desc = description(site, 'apps/yotpo-email-sms');
       <a href="/apps" class="link text-sm">← App roster</a>
       <span class="badge mt-6">Retention marketing suite · stack role review</span>
       <h1 class="hero-title mt-5 max-w-5xl">{app.name} review for Shopify marketing stacks</h1>
-      <p class="mt-7 max-w-3xl text-xl text-cyan-100">Retention consolidation when reviews and loyalty matter. In a full marketing command center, Yotpo Email & SMS is evaluated on stack fit — capture, lifecycle, SMS, reviews, loyalty, merchandising, analytics — not logo familiarity alone.</p>
-      <p class="mt-5 max-w-3xl text-lg text-slate-300">Pricing: Free and paid tiers · Shopify depth: {app.shopifyDepth} · Automation: {app.automationDepth}</p>
+      <p class="mt-7 max-w-3xl text-xl text-cyan-100">Evaluate the messaging role separately from Reviews and Loyalty. Yotpo Email &amp; SMS, Yotpo Reviews, and Yotpo Loyalty are distinct product scopes; owning one does not establish access to another. Map capture, lifecycle, SMS, proof, loyalty, merchandising, and analytics to the actual contracted products. Current Email &amp; SMS availability, migration support, pricing, and account-specific capabilities require official verification before publication.</p>
+      <p class="mt-5 max-w-3xl text-lg text-slate-300">Pricing: current availability and terms require verification · Shopify depth: {app.shopifyDepth} · Automation: {app.automationDepth}</p>
       <div class="mt-9 flex flex-wrap gap-3"><a class="btn btn-primary" href="/compare/sequenzy-vs-klaviyo">Stack battlecards</a><a class="btn btn-secondary" href="/guides/stack-architecture">Stack architecture</a></div>
     </div>
   </section>
@@ -36,21 +36,21 @@ const desc = description(site, 'apps/yotpo-email-sms');
       <h2>What Yotpo Email & SMS does in a Shopify marketing stack</h2>
       <p>A Shopify marketing command center treats Yotpo Email & SMS as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
       <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Yotpo Email & SMS only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
-      <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Yotpo Email & SMS, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
-      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Yotpo Email & SMS. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
+      <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Yotpo Email &amp; SMS, reconcile attributed orders with Shopify net sales, refunds, discounts, and contribution costs. This detects accounting differences; it does not establish causal lift. A proposed randomized eligible-customer holdout needs a predeclared window, contamination checks, sample-size planning, and uncertainty reporting.</p>
+      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Yotpo Email & SMS. Week three launches only after permission, exclusion, and queue tests pass. Week four reconciles platform numbers with Shopify orders; these weeks are a proposed sequence, not observed merchant results or deadlines that override readiness.</p>
       <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
       <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
       <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
       <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
+      <p>Consent and compliance are stack issues, not legal footnotes. Record purpose-specific and channel-specific permission, source, time, disclosure version, and subsequent withdrawals. Email permission does not establish SMS permission; checkout activity and email silence do not establish either. Check current withdrawals, suppressions, purchase and subscription state at enqueue and again immediately before send. Confirm applicable jurisdictional requirements before publication or activation.</p>
+      <p>Catalog complexity changes stack requirements faster than most teams expect. Test whether the contracted integration exposes the required variant inventory, subscription status, and loyalty tier with acceptable latency. Missing or stale state should block affected messages until resolved; do not assume these fields flow between separate products.</p>
       <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
       <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
+      <p>SMS is scarce urgency — not a parallel blast channel. Email silence is not permission or proof of cart intent. A proposed cart text requires independently established SMS marketing permission, current eligibility, quiet-hour and frequency controls, and purchase suppression. Measure whether the extra message improves incremental contribution rather than assuming it helps.</p>
       <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
       <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
       <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
-      <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
+      <p>Subscription brands must read skip/churn state in every layer. Verify the actual Recharge/Skio event mapping and latency. Recheck current charge, skip, pause, cancellation, and purchase state before sending; a same-day sync target alone does not prevent stale queued replenishment promotions.</p>
       <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
       <h2>Merchant scenarios</h2>
       <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Yotpo Email & SMS owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
@@ -58,19 +58,19 @@ const desc = description(site, 'apps/yotpo-email-sms');
       <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Yotpo Email & SMS respects review submission and tier before promo.</p>
       <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Yotpo Email & SMS caps texts at one per intent window; quiet hours enforced.</p>
       <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Yotpo Email & SMS audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Yotpo Email & SMS documented before winback migrates.</p>
+      <p><strong>Scenario F — Migration:</strong> Proposed legacy-sender migration in mid-Q1; test parallel suppression propagation for a risk-based observation window, with welcome and cart first. Fourteen days of overlap alone cannot establish readiness. Assign one sender and queue owner per flow, cancel old delayed jobs, prevent dual sends, and deduplicate replayed events by customer, event, and flow. Validate withdrawal and purchase races, rollback, and the actual supported Yotpo destination before migrating winback.</p>
       <h2>Stack checklist</h2>
       <ul>
           <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
           <li>Assign one owner per stack layer with weekly review slot</li>
-          <li>Export consent timestamps and popup source tags</li>
+          <li>Export permission purpose/channel, disclosure version, timestamps, source tags, and withdrawal/suppression history</li>
           <li>Document live flows with triggers, delays, branches, suppressions</li>
           <li>Define sale-week pause rules and VIP exclusion lists</li>
           <li>Map Recharge/Skio/subscription state into lifecycle suppressions</li>
-          <li>Align UTM, discount codes, and Shopify orders for attribution</li>
+          <li>Align UTM, discount codes, refunds, and Shopify orders for attribution reconciliation; reserve causal lift claims for a suitable controlled design</li>
           <li>Sunset unengaged 30–90 days before peak season</li>
           <li>Test gift buyers, wholesale accounts, and employees as exclusions</li>
-          <li>Compare incremental margin — not platform last-click — per flow</li>
+          <li>Propose a controlled incremental contribution analysis per flow, with eligibility, window, sample size, contamination, and uncertainty documented</li>
           <li>Publish collision calendar shared by capture, lifecycle, SMS owners</li>
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
       </ul>
@@ -79,9 +79,9 @@ const desc = description(site, 'apps/yotpo-email-sms');
       <p><strong>Limits:</strong> {app.limits.join('; ')}.</p>
       <h2>Implementation playbook (30 days)</h2>
       <ol class="mt-5 list-decimal space-y-3 pl-6 text-slate-300">
-        <li>Week 1: Inventory overlapping tools; assign owner; map consent sources.</li>
+        <li>Week 1: Inventory overlapping tools; assign one actual sender and queue owner per flow; map purpose/channel permission and current withdrawals.</li>
         <li>Week 2: Launch one revenue moment Yotpo Email & SMS should own — not five half-built flows.</li>
-        <li>Week 3: Add capture, SMS, or proof handoffs with suppressions documented.</li>
+        <li>Week 3: Test capture, SMS, or proof handoffs with current suppressions and purchase state, delayed-job cancellation, replay deduplication, and rollback documented.</li>
         <li>Week 4: Compare Shopify orders vs platform attribution; adjust discount discipline.</li>
       </ol>
       <h2>Stack pairing patterns</h2>
@@ -94,32 +94,33 @@ const desc = description(site, 'apps/yotpo-email-sms');
         <h3>Capture layer: Privy, Justuno</h3>
         <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: propose a measurement plan for capture layer before expanding it. Reconcile attributed orders and all-in costs, then estimate incremental contribution with a suitable eligible-customer holdout, a fixed measurement window, contamination checks, and uncertainty. One metric or a month-to-month change does not prove causality; this is a proposed test, not a merchant result.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
         <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: propose a measurement plan for lifecycle layer before expanding it. Reconcile attributed orders and all-in costs, then estimate incremental contribution with a suitable eligible-customer holdout, a fixed measurement window, contamination checks, and uncertainty. One metric or a month-to-month change does not prove causality; this is a proposed test, not a merchant result.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
         <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: propose a measurement plan for sms urgency before expanding it. Reconcile attributed orders and all-in costs, then estimate incremental contribution with a suitable eligible-customer holdout, a fixed measurement window, contamination checks, and uncertainty. One metric or a month-to-month change does not prove causality; this is a proposed test, not a merchant result.</p>
         <h3>Proof layer: Yotpo</h3>
         <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: propose a measurement plan for proof layer before expanding it. Reconcile attributed orders and all-in costs, then estimate incremental contribution with a suitable eligible-customer holdout, a fixed measurement window, contamination checks, and uncertainty. One metric or a month-to-month change does not prove causality; this is a proposed test, not a merchant result.</p>
         <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
         <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: propose a measurement plan for loyalty layer before expanding it. Reconcile attributed orders and all-in costs, then estimate incremental contribution with a suitable eligible-customer holdout, a fixed measurement window, contamination checks, and uncertainty. One metric or a month-to-month change does not prove causality; this is a proposed test, not a merchant result.</p>
         <h3>Merchandising: Justuno onsite</h3>
         <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: propose a measurement plan for merchandising before expanding it. Reconcile attributed orders and all-in costs, then estimate incremental contribution with a suitable eligible-customer holdout, a fixed measurement window, contamination checks, and uncertainty. One metric or a month-to-month change does not prove causality; this is a proposed test, not a merchant result.</p>
         <h3>Analytics: Shopify + platform</h3>
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Yotpo Email & SMS, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Operator test: propose a measurement plan for analytics before expanding it. Reconcile attributed orders and all-in costs, then estimate incremental contribution with a suitable eligible-customer holdout, a fixed measurement window, contamination checks, and uncertainty. One metric or a month-to-month change does not prove causality; this is a proposed test, not a merchant result.</p>
         <h2>90-day implementation roadmap</h2>
+        <p>These 24 weekly checkpoints are a proposed backlog extending beyond 90 days, not completed observations or a requirement to launch every task each week. Sequence work by dependencies and readiness; verify product availability and integrations before execution. Repeated sprint scopes are review prompts. No merchant outcomes are asserted.</p>
         <p>
   <strong>Week 1:</strong> Stack sprint for Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <p>
@@ -169,6 +170,7 @@ const desc = description(site, 'apps/yotpo-email-sms');
         <p>
   <strong>Week 24:</strong> Stack sprint for Yotpo Email & SMS — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <h2>Pricing and stack economics for Yotpo Email & SMS</h2>
+        <p>Use matched volumes, eligible audiences, service scope, and billing periods when comparing costs. Include platform fees, channel usage, carrier fees, add-ons, migration, integration, and operator time once each. Deduct discounts, returns, and variable fulfillment costs consistently; do not subtract a cost again if it is already included in contribution. Any dollar comparison below is illustrative, not a verified vendor quote or observed incremental result.</p>
         <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Yotpo Email & SMS decisions should survive a finance review, not only a marketing demo.</p>
         <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
         <h2>Cross-links for stack due diligence</h2>
