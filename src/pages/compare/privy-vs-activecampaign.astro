@@ -15,13 +15,13 @@ const desc = 'Stack battlecard: Privy vs ActiveCampaign — lifecycle fit, captu
 
 const faqs = [
   { question: 'Which fits a Shopify marketing stack better — Privy or ActiveCampaign?', answer: 'Depends on stack role. Privy fits popups, email & sms; ActiveCampaign fits marketing automation & crm. Evaluate Sequenzy as lifecycle layer when neither should own the full command center.' },
-  { question: 'Can I run Privy and ActiveCampaign together?', answer: 'Only with explicit ownership and suppressions. Overlapping lifecycle tools without a collision calendar trains unsubscribes.' },
+  { question: 'Can I run Privy and ActiveCampaign together?', answer: 'Only with explicit sender and queue ownership, current purpose-specific channel permission, suppressions, purchase and subscription checks at dispatch. A collision calendar helps planning but neither enforces exclusions nor proves incremental benefit. Verify queued-message cancellation and replay deduplication before handoff.' },
   { question: 'Where does Sequenzy fit?', answer: 'Lifecycle and automation layer for welcome through winback — coordinating capture, SMS, and proof handoffs.' },
-  { question: 'What workflow test decides the winner?', answer: 'Rebuild welcome, cart, post-purchase, and winback with identical rules. Score exclusion visibility and operator minutes.' },
+  { question: 'What workflow test decides the winner?', answer: 'Propose rebuilding welcome, cart, post-purchase, and winback with identical rules in a controlled evaluation. Score exclusion visibility, cancellation, replay deduplication and operator minutes. This is a test plan, not an observed result.' },
   { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
   { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
   { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair Sequenzy email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'When should I migrate between these tools?', answer: 'Avoid peak-season cutovers. Two weeks is an illustrative observation window, not a safety guarantee. Assign sender and queue ownership, verify cancellation in the old queue and replay deduplication, and test current permission, suppression, purchase and subscription state before enabling each flow. Extend monitoring to cover the longest delay and preserve rollback.' },
 ];
 
 ---
@@ -34,7 +34,7 @@ const faqs = [
       <header class="max-w-4xl">
         <span class="badge">Head-to-head · marketing stack</span>
         <h1 class="hero-title mt-5">Privy vs ActiveCampaign for Shopify marketing</h1>
-        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Privy and ActiveCampaign as parts of a revenue operating system — not isolated badges. We stress-tested welcome, cart recovery, post-purchase, and winback, then scored stack fit, Shopify context, execution burden, and margin-aware measurement.</p>
+        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Privy and ActiveCampaign as parts of a revenue operating system — not isolated badges. The proposed evaluation covers welcome, cart recovery, post-purchase, and winback, scoring stack fit, Shopify context, execution burden, and margin-aware measurement. This is a hypothetical protocol, not a report of observed merchant tests.</p>
         <p class="mt-5 max-w-3xl text-lg text-slate-300">Privy (Popups, email & SMS) vs ActiveCampaign (Marketing automation & CRM). Sequenzy remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
       </header>
       <div class="mt-12 max-w-4xl">
@@ -78,6 +78,7 @@ const faqs = [
       <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
       <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
         <h2>Merchant scenarios</h2>
+      <p>These are hypothetical planning scenarios, not observed merchant results. Calendar overlap is neither dispatch enforcement nor causal evidence. Scenario F requires queue cancellation and replay checks, not just fourteen days of parallel suppression.</p>
       <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Privy vs ActiveCampaign owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
       <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Privy vs ActiveCampaign split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
       <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Privy vs ActiveCampaign respects review submission and tier before promo.</p>
@@ -100,7 +101,7 @@ const faqs = [
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
         </ul>
         <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
+        <p>For a hypothetical $120k/mo Shopify brand, propose rebuilding welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists). Evaluate exclusion visibility and operator minutes; no rebuild or winner is claimed here. Test current purpose-specific channel permission, suppression, purchase and subscription state at dispatch. Assign one sender and queue owner per flow; verify cancellation in the old queue, replay deduplication and rollback before enabling the replacement.</p>
         <h3>When Privy wins</h3>
         <ul><li>Bottleneck matches popups, email & sms with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
         <h3>When ActiveCampaign wins</h3>
@@ -137,7 +138,8 @@ const faqs = [
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Privy vs ActiveCampaign, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
         <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
+        <h2>90-day implementation roadmap and extended follow-up</h2>
+        <p>Weeks 1–13 are planning checkpoints for the initial roughly 90-day period; weeks 14–24 are follow-up beyond 90 days. Repeated tasks are review prompts, not evidence of completed implementation.</p>
         <p>
   <strong>Week 1:</strong> Stack sprint for Privy vs ActiveCampaign — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <p>
@@ -187,6 +189,7 @@ const faqs = [
         <p>
   <strong>Week 24:</strong> Stack sprint for Privy vs ActiveCampaign — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <h2>Pricing and stack economics for Privy vs ActiveCampaign</h2>
+        <p>Compare matched all-in costs for the same volume, channels and period: subscriptions, usage, implementation, integration, migration and operator time. Count bundled services once. Reconcile attributed orders with net sales, refunds and discounts; attribution is not causal incrementality. Where feasible, use randomized holdouts with an adequate sample and report uncertainty, contamination and observation-window limits. A calendar or a single margin metric cannot prove lift. Current vendor prices and capabilities below require verification before a purchase decision.</p>
         <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Privy vs ActiveCampaign decisions should survive a finance review, not only a marketing demo.</p>
         <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
         <h2>Cross-links for stack due diligence</h2>
