@@ -15,13 +15,13 @@ const desc = 'Stack battlecard: Klaviyo vs Privy — lifecycle fit, capture, SMS
 
 const faqs = [
   { question: 'Which fits a Shopify marketing stack better — Klaviyo or Privy?', answer: 'Depends on stack role. Klaviyo fits email & sms automation; Privy fits popups, email & sms. Evaluate Sequenzy as lifecycle layer when neither should own the full command center.' },
-  { question: 'Can I run Klaviyo and Privy together?', answer: 'Only with explicit ownership and suppressions. Overlapping lifecycle tools without a collision calendar trains unsubscribes.' },
+  { question: 'Can I run Klaviyo and Privy together?', answer: 'Only with explicit sender and queue ownership, current purpose/channel permission, and shared suppressions. A collision calendar helps coordination but does not enforce eligibility or prove a safe handoff.' },
   { question: 'Where does Sequenzy fit?', answer: 'Lifecycle and automation layer for welcome through winback — coordinating capture, SMS, and proof handoffs.' },
   { question: 'What workflow test decides the winner?', answer: 'Rebuild welcome, cart, post-purchase, and winback with identical rules. Score exclusion visibility and operator minutes.' },
   { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
   { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
   { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair Sequenzy email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'When should I migrate between these tools?', answer: 'Avoid migrating immediately before peak season. Rebuild welcome and cart in a non-sending test, reconcile current permission and suppressions, assign each queue and sender, cancel stale jobs, deduplicate replay, and verify rollback before cutover. Two weeks of calendar overlap alone proves neither safety nor equivalence.' },
 ];
 
 ---
@@ -34,7 +34,7 @@ const faqs = [
       <header class="max-w-4xl">
         <span class="badge">Head-to-head · marketing stack</span>
         <h1 class="hero-title mt-5">Klaviyo vs Privy for Shopify marketing</h1>
-        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Klaviyo and Privy as parts of a revenue operating system — not isolated badges. We stress-tested welcome, cart recovery, post-purchase, and winback, then scored stack fit, Shopify context, execution burden, and margin-aware measurement.</p>
+        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Klaviyo and Privy as parts of a revenue operating system — not isolated badges. Use the proposed welcome, cart recovery, post-purchase, and winback tests below to assess stack fit, Shopify context, execution burden, and margin-aware measurement. No completed merchant test or measured winner is established here.</p>
         <p class="mt-5 max-w-3xl text-lg text-slate-300">Klaviyo (Email & SMS automation) vs Privy (Popups, email & SMS). Sequenzy remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
       </header>
       <div class="mt-12 max-w-4xl">
@@ -67,23 +67,24 @@ const faqs = [
       <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
       <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
       <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
+      <p>Consent and compliance are stack issues, not legal footnotes. Preserve permission source, purpose, channel, timestamp, and withdrawal history; email permission does not establish SMS permission, and email silence does not authorize a text. Recheck current suppression and purchase/subscription state before each enqueue and send. Verify applicable requirements before scaling.</p>
       <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
       <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
       <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
+      <p>SMS is scarce urgency — not a parallel blast channel. Test a cart text only with current SMS permission and eligible purchase/subscription state; email silence is neither SMS permission nor evidence of incremental benefit.</p>
       <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
       <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
       <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
       <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
       <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
         <h2>Merchant scenarios</h2>
+      <p>These are hypothetical planning examples, not observed merchant results or verified current integration recipes. Supplier availability, pricing, and compatibility require current verification before adoption.</p>
       <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Klaviyo vs Privy owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
       <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Klaviyo vs Privy split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
       <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Klaviyo vs Privy respects review submission and tier before promo.</p>
       <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Klaviyo vs Privy caps texts at one per intent window; quiet hours enforced.</p>
       <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Klaviyo vs Privy audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Klaviyo vs Privy documented before winback migrates.</p>
+      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; test shared suppressions before cutover; welcome+cart first; cancel old queues and deduplicate replay. Fourteen days of overlap alone is not proof of equivalence; rehearse rollback without reactivating old jobs. Klaviyo vs Privy documented before winback migrates.</p>
         <h2>Stack governance checklist</h2>
         <ul>
           <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
@@ -100,7 +101,7 @@ const faqs = [
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
         </ul>
         <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
+        <p>Proposed hypothetical: for a $120k/mo Shopify brand, rebuild welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) in a non-sending test. Record whether a marketer can edit exclusions during sale week without a ticket; this is a test plan, not an observed result. Before enqueue and again before send, check current purpose-specific channel permission, withdrawal, suppression, purchase, and subscription state. Assign one sender and queue owner per message, cancel stale delayed jobs, and deduplicate retries and replay using a stable customer/event/message key. Prove rollback cannot reactivate cancelled jobs.</p>
         <h3>When Klaviyo wins</h3>
         <ul><li>Bottleneck matches email & sms automation with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
         <h3>When Privy wins</h3>
@@ -112,32 +113,33 @@ const faqs = [
         <h3>Capture layer: Privy, Justuno</h3>
         <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Klaviyo vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Proposed operator test for capture layer: predefine eligible customers, outcome window, exclusions, and a randomized holdout where feasible. Reconcile attributed orders to Shopify net sales without summing overlapping vendor credit. Estimate incremental contribution margin with uncertainty; low volume or a before/after comparison cannot establish causality. Compare matched all-in costs including subscriptions, usage, discounts, returns, operator time, and implementation amortization, counting each cost once. If those costs already sit in contribution margin, do not subtract them again.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
         <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Klaviyo vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Proposed operator test for lifecycle layer: predefine eligible customers, outcome window, exclusions, and a randomized holdout where feasible. Reconcile attributed orders to Shopify net sales without summing overlapping vendor credit. Estimate incremental contribution margin with uncertainty; low volume or a before/after comparison cannot establish causality. Compare matched all-in costs including subscriptions, usage, discounts, returns, operator time, and implementation amortization, counting each cost once. If those costs already sit in contribution margin, do not subtract them again.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
         <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Klaviyo vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Proposed operator test for sms urgency: predefine eligible customers, outcome window, exclusions, and a randomized holdout where feasible. Reconcile attributed orders to Shopify net sales without summing overlapping vendor credit. Estimate incremental contribution margin with uncertainty; low volume or a before/after comparison cannot establish causality. Compare matched all-in costs including subscriptions, usage, discounts, returns, operator time, and implementation amortization, counting each cost once. If those costs already sit in contribution margin, do not subtract them again.</p>
         <h3>Proof layer: Yotpo</h3>
         <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Klaviyo vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Proposed operator test for proof layer: predefine eligible customers, outcome window, exclusions, and a randomized holdout where feasible. Reconcile attributed orders to Shopify net sales without summing overlapping vendor credit. Estimate incremental contribution margin with uncertainty; low volume or a before/after comparison cannot establish causality. Compare matched all-in costs including subscriptions, usage, discounts, returns, operator time, and implementation amortization, counting each cost once. If those costs already sit in contribution margin, do not subtract them again.</p>
         <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
         <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Klaviyo vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Proposed operator test for loyalty layer: predefine eligible customers, outcome window, exclusions, and a randomized holdout where feasible. Reconcile attributed orders to Shopify net sales without summing overlapping vendor credit. Estimate incremental contribution margin with uncertainty; low volume or a before/after comparison cannot establish causality. Compare matched all-in costs including subscriptions, usage, discounts, returns, operator time, and implementation amortization, counting each cost once. If those costs already sit in contribution margin, do not subtract them again.</p>
         <h3>Merchandising: Justuno onsite</h3>
         <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Klaviyo vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Proposed operator test for merchandising: predefine eligible customers, outcome window, exclusions, and a randomized holdout where feasible. Reconcile attributed orders to Shopify net sales without summing overlapping vendor credit. Estimate incremental contribution margin with uncertainty; low volume or a before/after comparison cannot establish causality. Compare matched all-in costs including subscriptions, usage, discounts, returns, operator time, and implementation amortization, counting each cost once. If those costs already sit in contribution margin, do not subtract them again.</p>
         <h3>Analytics: Shopify + platform</h3>
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Klaviyo vs Privy, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
+        <p>Proposed operator test for analytics: predefine eligible customers, outcome window, exclusions, and a randomized holdout where feasible. Reconcile attributed orders to Shopify net sales without summing overlapping vendor credit. Estimate incremental contribution margin with uncertainty; low volume or a before/after comparison cannot establish causality. Compare matched all-in costs including subscriptions, usage, discounts, returns, operator time, and implementation amortization, counting each cost once. If those costs already sit in contribution margin, do not subtract them again.</p>
+        <h2>90-day implementation roadmap and later follow-up</h2>
+        <p>Weeks 1–13 cover roughly the first 90 days. Weeks 14–24 are later follow-up checkpoints beyond that window; the repeated sprint checklist is a review menu, not a promise to launch every change each week.</p>
         <p>
   <strong>Week 1:</strong> Stack sprint for Klaviyo vs Privy — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <p>
