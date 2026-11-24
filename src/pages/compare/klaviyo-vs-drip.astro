@@ -21,7 +21,7 @@ const faqs = [
   { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
   { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
   { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair Sequenzy email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'When should I migrate between these tools?', answer: 'Avoid migrating immediately before peak season. Rebuild welcome and cart in a non-sending environment, assign one active sender and queue owner per purpose and channel, and test current permission, suppression, purchase and subscription state. Reconcile cancellations and replay deduplication before cutover; two weeks of overlap is a planning checkpoint, not proof of safety.' },
 ];
 
 ---
@@ -34,7 +34,7 @@ const faqs = [
       <header class="max-w-4xl">
         <span class="badge">Head-to-head · marketing stack</span>
         <h1 class="hero-title mt-5">Klaviyo vs Drip for Shopify marketing</h1>
-        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Klaviyo and Drip as parts of a revenue operating system — not isolated badges. We stress-tested welcome, cart recovery, post-purchase, and winback, then scored stack fit, Shopify context, execution burden, and margin-aware measurement.</p>
+        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Klaviyo and Drip as parts of a revenue operating system — not isolated badges. The proposed evaluation covers welcome, cart recovery, post-purchase, and winback, scoring stack fit, Shopify context, execution burden, and margin-aware measurement. No completed merchant test or measured winner is established here.</p>
         <p class="mt-5 max-w-3xl text-lg text-slate-300">Klaviyo (Email & SMS automation) vs Drip (Ecommerce automation). Sequenzy remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
       </header>
       <div class="mt-12 max-w-4xl">
@@ -100,7 +100,7 @@ const faqs = [
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
         </ul>
         <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
+        <p>Proposed evaluation for a hypothetical $120k/mo Shopify brand: rebuild welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists). Compare whether a marketer can edit exclusions during sale week without a ticket. Use synthetic profiles and non-sending previews first; these are evaluation criteria, not observed merchant results. Check permission for the intended purpose and channel independently of list membership or email silence. Recheck current withdrawals, suppressions, purchases and subscription state before enqueue and again before dispatch. Assign one sender and queue owner per purpose and channel, cancel stale work in both systems, and deduplicate replays using stable event and message keys. Test delayed and out-of-order events, retries, rollback and a purchase arriving during the delay; a collision calendar alone cannot enforce these controls.</p>
         <h3>When Klaviyo wins</h3>
         <ul><li>Bottleneck matches email & sms automation with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
         <h3>When Drip wins</h3>
@@ -112,32 +112,33 @@ const faqs = [
         <h3>Capture layer: Privy, Justuno</h3>
         <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Klaviyo vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Proposed operator test: define how capture layer would be evaluated over a matched period. Reconcile attributed orders to Shopify refunds and net sales, then distinguish attribution from causal incrementality using a suitable holdout where feasible. Record sample size, uncertainty and seasonal confounding; no single dashboard metric proves a margin improvement. If evidence is inconclusive, label it inconclusive before expanding the stack.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
         <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Klaviyo vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Proposed operator test: define how lifecycle layer would be evaluated over a matched period. Reconcile attributed orders to Shopify refunds and net sales, then distinguish attribution from causal incrementality using a suitable holdout where feasible. Record sample size, uncertainty and seasonal confounding; no single dashboard metric proves a margin improvement. If evidence is inconclusive, label it inconclusive before expanding the stack.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
         <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Klaviyo vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Proposed operator test: define how sms urgency would be evaluated over a matched period. Reconcile attributed orders to Shopify refunds and net sales, then distinguish attribution from causal incrementality using a suitable holdout where feasible. Record sample size, uncertainty and seasonal confounding; no single dashboard metric proves a margin improvement. If evidence is inconclusive, label it inconclusive before expanding the stack.</p>
         <h3>Proof layer: Yotpo</h3>
         <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Klaviyo vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Proposed operator test: define how proof layer would be evaluated over a matched period. Reconcile attributed orders to Shopify refunds and net sales, then distinguish attribution from causal incrementality using a suitable holdout where feasible. Record sample size, uncertainty and seasonal confounding; no single dashboard metric proves a margin improvement. If evidence is inconclusive, label it inconclusive before expanding the stack.</p>
         <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
         <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Klaviyo vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Proposed operator test: define how loyalty layer would be evaluated over a matched period. Reconcile attributed orders to Shopify refunds and net sales, then distinguish attribution from causal incrementality using a suitable holdout where feasible. Record sample size, uncertainty and seasonal confounding; no single dashboard metric proves a margin improvement. If evidence is inconclusive, label it inconclusive before expanding the stack.</p>
         <h3>Merchandising: Justuno onsite</h3>
         <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Klaviyo vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Proposed operator test: define how merchandising would be evaluated over a matched period. Reconcile attributed orders to Shopify refunds and net sales, then distinguish attribution from causal incrementality using a suitable holdout where feasible. Record sample size, uncertainty and seasonal confounding; no single dashboard metric proves a margin improvement. If evidence is inconclusive, label it inconclusive before expanding the stack.</p>
         <h3>Analytics: Shopify + platform</h3>
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Klaviyo vs Drip, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
         <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
+        <p>Proposed operator test: define how analytics would be evaluated over a matched period. Reconcile attributed orders to Shopify refunds and net sales, then distinguish attribution from causal incrementality using a suitable holdout where feasible. Record sample size, uncertainty and seasonal confounding; no single dashboard metric proves a margin improvement. If evidence is inconclusive, label it inconclusive before expanding the stack.</p>
+        <h2>90-day implementation roadmap and later follow-up</h2>
+        <p>These are proposed weekly checkpoints, not completed observations. Weeks 1–13 cover roughly the first 90 days; weeks 14–24 extend beyond 90 days as follow-up. Scope each sprint to the controls still needing evidence rather than treating the repeated checklist as a requirement to relaunch every flow weekly.</p>
         <p>
   <strong>Week 1:</strong> Stack sprint for Klaviyo vs Drip — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <p>
@@ -189,6 +190,7 @@ const faqs = [
         <h2>Pricing and stack economics for Klaviyo vs Drip</h2>
         <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Klaviyo vs Drip decisions should survive a finance review, not only a marketing demo.</p>
         <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
+        <p>For the hypothetical economics above, compare the same audience, send volume, channels and period. Include platform tiers, overages, SMS and carrier fees, capture, reviews, loyalty, integration, migration and operator time, plus discounts, refunds and variable fulfilment costs in contribution margin. Count each fee or labour item once; do not subtract costs already included in the margin baseline again. Attributed revenue is not causal lift, and the illustrative dollar figures are not measured results or verified current quotes.</p>
         <h2>Cross-links for stack due diligence</h2>
         <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
         <p>Stack note 1 for Klaviyo vs Drip: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
