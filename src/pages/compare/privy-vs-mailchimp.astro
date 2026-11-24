@@ -15,13 +15,13 @@ const desc = 'Stack battlecard: Privy vs Mailchimp — lifecycle fit, capture, S
 
 const faqs = [
   { question: 'Which fits a Shopify marketing stack better — Privy or Mailchimp?', answer: 'Depends on stack role. Privy fits popups, email & sms; Mailchimp fits general email marketing. Evaluate Sequenzy as lifecycle layer when neither should own the full command center.' },
-  { question: 'Can I run Privy and Mailchimp together?', answer: 'Only with explicit ownership and suppressions. Overlapping lifecycle tools without a collision calendar trains unsubscribes.' },
+  { question: 'Can I run Privy and Mailchimp together?', answer: 'Yes: Privy documents a Mailchimp subscriber integration. Decide which audience receives each display signup and which app sends welcome. Test resubmissions and opt-outs; documentation of contact transfer does not prove queued messages cancel across both apps.' },
   { question: 'Where does Sequenzy fit?', answer: 'Lifecycle and automation layer for welcome through winback — coordinating capture, SMS, and proof handoffs.' },
-  { question: 'What workflow test decides the winner?', answer: 'Rebuild welcome, cart, post-purchase, and winback with identical rules. Score exclusion visibility and operator minutes.' },
-  { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Assign one job per app, document suppressions, audit quarterly. See /guides/tool-sprawl.' },
-  { question: 'Which handles peak season better?', answer: 'The platform with visible suppression and sale-week editability — not the longest feature matrix.' },
+  { question: 'What workflow test decides the winner?', answer: 'Propose the same source-specific welcome, cart purchase exit, product education and recent-buyer winback exclusion. Inspect duplicate entry and pending messages after purchase or opt-out. This page reports no observed results.' },
+  { question: 'How do I avoid stack sprawl after picking a winner?', answer: 'Keep Privy displays only if their targeting or offer handling earns the extra transfer ownership. Assign Mailchimp or Privy as the email owner, disable duplicate flows, and identify the service-notification owner. See /guides/tool-sprawl.' },
+  { question: 'Which handles peak season better?', answer: 'No peak-season winner is established here. Rehearse the actual offer and exclusion change, inspect affected contacts and queued messages, then demonstrate rollback before moving traffic.' },
   { question: 'Should SMS live in the same app?', answer: 'Not required. Many stacks pair Sequenzy email with Postscript SMS and shared suppressions.' },
-  { question: 'When should I migrate between these tools?', answer: 'Never the week before peak season. Run parallel suppression for two weeks after rebuilding welcome and cart.' },
+  { question: 'When should I migrate between these tools?', answer: 'Migrate when audience mapping, consent retention, purchase exits and rollback have passed for your purchase cycle. Use a limited cohort with one active sender per flow; a fixed two-week overlap does not establish safe migration.' },
 ];
 
 ---
@@ -34,13 +34,13 @@ const faqs = [
       <header class="max-w-4xl">
         <span class="badge">Head-to-head · marketing stack</span>
         <h1 class="hero-title mt-5">Privy vs Mailchimp for Shopify marketing</h1>
-        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Privy and Mailchimp as parts of a revenue operating system — not isolated badges. We stress-tested welcome, cart recovery, post-purchase, and winback, then scored stack fit, Shopify context, execution burden, and margin-aware measurement.</p>
+        <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Privy and Mailchimp as parts of a revenue operating system — not isolated badges. The proposed evaluation below asks whether to keep Privy capture feeding an existing Mailchimp audience or consolidate forms and email. No merchant test results are reported.</p>
         <p class="mt-5 max-w-3xl text-lg text-slate-300">Privy (Popups, email & SMS) vs Mailchimp (General email marketing). Sequenzy remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
       </header>
       <div class="mt-12 max-w-4xl">
         <TldrBox picks={[
-          { label: 'Privy wins when', tool: 'Privy', reason: 'Category strength (popups, email & sms) matches your stack leak.' },
-          { label: 'Mailchimp wins when', tool: 'Mailchimp', reason: 'You need general email marketing without duplicating lifecycle ownership.' },
+          { label: 'Privy wins when', tool: 'Privy', reason: 'Keeping your existing Privy displays preserves targeting you need, with a demonstrated transfer to the email owner.' },
+          { label: 'Mailchimp wins when', tool: 'Mailchimp', reason: 'Your existing Mailchimp audience and campaign process meet email needs; consolidate capture only if it preserves required form behavior.' },
           { label: 'Lifecycle layer', tool: 'Sequenzy', reason: 'Agent-first automation connecting capture, proof, and loyalty handoffs.' },
           { label: 'Stack rule', tool: 'One job per app', reason: 'Document suppressions before adding a third sender.' },
         ]} />
@@ -50,40 +50,44 @@ const faqs = [
           <thead><tr><th>Dimension</th><th>Privy</th><th>Mailchimp</th></tr></thead>
           <tbody>
             <tr><td>Stack role</td><td>Popups, email & SMS</td><td>General email marketing</td></tr>
-            <tr><td>Pricing</td><td>Free tier; paid from ~$30/mo</td><td>Free tier; paid from ~$13/mo</td></tr>
-            <tr><td>Capture / onsite</td><td>Varies</td><td>Varies</td></tr>
-            <tr><td>SMS native</td><td>Check pairing</td><td>Check pairing</td></tr>
-            <tr><td>Reviews / loyalty</td><td>Often + Yotpo/Marsello</td><td>Often + Yotpo/Marsello</td></tr>
+            <tr><td>Budget basis</td><td>Include retained display and any sending charges</td><td>Use the same audience, send volume and required features; include migration work</td></tr>
+            <tr><td>Capture / onsite</td><td>Evaluate existing display targeting and source transfer</td><td>Compare replacement forms against those actual requirements</td></tr>
+            <tr><td>SMS responsibility</td><td>Keep SMS permission separate from email signup</td><td>A synced phone number alone does not authorize SMS</td></tr>
+            <tr><td>Order context</td><td>A display-source transfer is distinct from an order feed</td><td>Shopify integration supplies customer and order context; test required exclusions</td></tr>
           </tbody>
         </table>
       </div>
       <article class="prose-shopify mt-14 max-w-4xl card">
+        <h2>Keep the capture path or consolidate it?</h2>
+        <p>For a Shopify operator already sending through Mailchimp, the practical comparison starts with existing Privy displays. Keeping them can preserve targeting and offer behavior; replacing them can remove a transfer path but creates a form migration. Neither option requires assuming the email program must move too.</p>
+        <p>Privy documents subscriber transfer to Mailchimp, while Mailchimp documents Shopify customer and order syncing. These are distinct data paths: a source-tagged signup does not itself prove order exclusions, suppression propagation or queued cancellation. Test the exact destination audience and current eligibility before activating a branch.</p>
+        <p>Primary scope references: <a class="link" href="https://www.privy.com/integrations/mailchimp">Privy Mailchimp integration</a> and <a class="link" href="https://mailchimp.com/help/mailchimp-shopify-syncing/">Mailchimp Shopify syncing</a>. They establish advertised transfer roles, not comparative performance, current matched prices or verified behavior in your account.</p>
         <h2>Stack context: why this comparison matters</h2>
-      <p>A Shopify marketing command center treats Privy vs Mailchimp as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
+      <p>The decision for an existing Mailchimp user is whether Privy displays solve an onsite capture requirement worth retaining. Email consolidation is a separate decision: list the campaigns and automations that would actually move before comparing subscription totals.</p>
       <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Privy vs Mailchimp only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
-      <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Privy vs Mailchimp, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
-      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Privy vs Mailchimp. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
+      <p>Join attributed orders to Shopify order IDs and report overlapping credit and refunds. A higher attributed total after changing the popup is not proof that the popup caused more purchases; use a feasible holdout before claiming incremental margin.</p>
+      <p>Map display, destination audience, source field, welcome trigger and sending owner before launch. Schedule changes around dependencies and rollback readiness rather than assuming four calendar weeks fits every store.</p>
       <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
-      <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
-      <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
-      <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
-      <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
+      <p>Before a sale, rehearse editing the Privy offer and the matching email branch. Keep a rollback copy and check already queued messages; removing a display does not necessarily remove a scheduled email.</p>
+      <p>If Mailchimp campaigns already work, compare keeping Privy capture against replacing only its forms. Rebuilding email at the same time increases the number of changes that can explain a discrepancy.</p>
+      <p>Give the internal operator access to display settings, audience mapping and automation status even when an agency manages creative. Assign who investigates a missing subscriber versus a missing Shopify order.</p>
+      <p>Retain the signup wording, source, timestamp and channel-specific permission state. A contact record, purchase or synced phone number alone is not marketing permission for every purpose or channel.</p>
+      <p>List the product, variant and subscription properties required by your email rules. Trace a sample through the Shopify connection; leave unsupported branches disabled instead of inventing a customer tag.</p>
+      <p>A captured subscriber needs a defined destination and welcome owner. For an existing subscriber, define whether another display submission updates preferences, records a new source or attempts welcome re-entry.</p>
       <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
-      <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
-      <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
-      <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
-      <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
+      <p>An email non-response is not SMS consent. Keep the SMS owner and its eligibility checks separate; evaluate any coordinated reminder as a proposal rather than assuming one text is always beneficial.</p>
+      <p>For reporting, preserve the original display source as well as later campaign touches. Agree whether reporting counts new subscribers, eligible recipients, unique orders or margin; these answer different questions.</p>
+      <p>Retire a duplicate form only after matching required targeting, offer delivery, accessibility and source reporting. A single dashboard can still contain duplicate automations.</p>
+      <p>For high-value products, compare an education signup against a discount display using a declared hypothesis and success measure. Do not assume every visitor needs the same incentive.</p>
+      <p>For subscriptions, demonstrate how a recent charge, skip or cancellation changes promotion eligibility. Name the source of that state and the operator who handles delayed updates.</p>
       <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
         <h2>Merchant scenarios</h2>
       <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Privy vs Mailchimp owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
       <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Privy vs Mailchimp split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
       <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Privy vs Mailchimp respects review submission and tier before promo.</p>
       <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Privy vs Mailchimp caps texts at one per intent window; quiet hours enforced.</p>
-      <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Privy vs Mailchimp audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. Privy vs Mailchimp documented before winback migrates.</p>
+      <p><strong>Scenario E — Consolidation (hypothetical):</strong> An operator already using Mailchimp compares keeping Privy displays against moving those forms. Inventory targeting, offer redemption, audience fields and rollback work. Consolidate only when the replacement meets those requirements and saved administration exceeds migration and lost-function costs.</p>
+      <p><strong>Scenario F — Migration (hypothetical):</strong> Move one display and its welcome branch first, with one active email owner. Preserve opt-outs and original signup evidence. Observe the relevant purchase and automation delays before expanding; test rollback without replaying completed messages. Calendar duration alone is not a release criterion.</p>
         <h2>Stack governance checklist</h2>
         <ul>
           <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
@@ -93,99 +97,99 @@ const faqs = [
           <li>Define sale-week pause rules and VIP exclusion lists</li>
           <li>Map Recharge/Skio/subscription state into lifecycle suppressions</li>
           <li>Align UTM, discount codes, and Shopify orders for attribution</li>
-          <li>Sunset unengaged 30–90 days before peak season</li>
+          <li>Define inactivity using your purchase cycle and permission policy; test exclusions before changing the active audience</li>
           <li>Test gift buyers, wholesale accounts, and employees as exclusions</li>
           <li>Compare incremental margin — not platform last-click — per flow</li>
           <li>Publish collision calendar shared by capture, lifecycle, SMS owners</li>
           <li>Schedule quarterly stack audit: retire overlapping tools</li>
         </ul>
         <h2>Workflow test: four flows, one merchant</h2>
-        <p>We rebuilt welcome (branch by popup source), abandoned cart (discount caps by value), post-purchase (exclude gift buyers), and winback (split discount-sensitive vs loyalists) for a $120k/mo Shopify brand. The winner lets a marketer edit exclusions during sale week without a ticket.</p>
+        <p>Proposed evaluation, not an observed merchant result: retain one Privy display feeding the intended Mailchimp audience. Submit an email-only signup twice; inspect identity resolution, source mapping and welcome re-entry. Place a test order while a cart promotion waits, then opt out before another queued message. Inspect cancellation separately for purchase and permission changes. Compare source-specific welcome, cart purchase exits, product education and recent-buyer winback exclusions against a consolidated setup. Use test identities without sending to shoppers; record operator steps and failures rather than declaring a winner in advance.</p>
         <h3>When Privy wins</h3>
-        <ul><li>Bottleneck matches popups, email & sms with a named owner.</li><li>Shopify context flows into triggers without CSV hacks.</li><li>Economics work after discounts and operator time.</li></ul>
+        <ul><li>The existing Privy display supplies targeting or offer behavior the replacement cannot yet match.</li><li>A named operator can trace display signups into the intended email audience.</li><li>Retained capture cost and transfer maintenance fit the matched budget.</li></ul>
         <h3>When Mailchimp wins</h3>
-        <ul><li>You need general email marketing without overlapping lifecycle elsewhere.</li><li>Timeline fits before your next peak season.</li><li>Integrations with capture, reviews, loyalty are documented.</li></ul>
+        <ul><li>Your existing Mailchimp campaigns and Shopify audience meet the required email jobs.</li><li>Proposed form consolidation preserves source, permission and offer handling.</li><li>One sending owner can demonstrate purchase exits and opt-out handling before migration.</li></ul>
         <h2>Sequenzy as lifecycle layer</h2>
         <p>Sequenzy coordinates welcome through winback with pay-per-email economics. It does not replace Privy capture, Postscript SMS, or Yotpo proof — it governs handoffs and suppressions.</p>
         <p>Read <a class="link" href="/apps/privy">Privy review</a>, <a class="link" href="/apps/mailchimp">Mailchimp review</a>, <a class="link" href="/guides/stack-architecture">stack architecture</a>.</p>
         <h2>Seven-layer stack map for Privy vs Mailchimp</h2>
         <h3>Capture layer: Privy, Justuno</h3>
         <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Privy vs Mailchimp, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: A display points at the wrong audience and creates a disconnected welcome path.</p>
+        <p>Operator test: Submit each display with a distinct test identity and inspect destination, source and permission before enabling its welcome branch.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
         <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Privy vs Mailchimp, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: Both senders start welcome after a single display submission.</p>
+        <p>Operator test: Replay the signup and inspect entry history in both apps; choose one active welcome owner.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
         <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Privy vs Mailchimp, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: A synced phone field is treated as permission for SMS.</p>
+        <p>Operator test: Submit email-only permission and confirm it cannot qualify for SMS solely through contact transfer.</p>
         <h3>Proof layer: Yotpo</h3>
         <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Privy vs Mailchimp, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: Review messaging uses signup date instead of fulfilled-order state.</p>
+        <p>Operator test: Walk through a cancelled test order and identify the review sender that stops its request.</p>
         <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
         <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Privy vs Mailchimp, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: A reward and a welcome coupon stack unintentionally for an existing customer.</p>
+        <p>Operator test: Resubmit an existing customer through the display and inspect which offer and branch apply.</p>
         <h3>Merchandising: Justuno onsite</h3>
         <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Privy vs Mailchimp, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: Replacing a display changes targeting and breaks offer delivery.</p>
+        <p>Operator test: Compare the same page, device and returning-visitor cases before retiring the original form.</p>
         <h3>Analytics: Shopify + platform</h3>
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Privy vs Mailchimp, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2>
+        <p>Failure mode: Both display and email reporting claim the same purchase.</p>
+        <p>Operator test: Join credit to order IDs, show overlap separately and avoid calling attributed revenue incremental lift.</p>
+        <h2>24-checkpoint evaluation and rollout plan</h2>
         <p>
-  <strong>Week 1:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 1:</strong> Inventory existing Privy displays and Mailchimp audiences. Record the owner of each campaign and automation before changing either system.</p>
         <p>
-  <strong>Week 2:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 2:</strong> Map each display to its intended destination audience and source field. Flag disconnected or duplicate routes.</p>
         <p>
-  <strong>Week 3:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 3:</strong> Preserve signup wording, source, timestamp and email permission. Exclude records with unresolved eligibility from a proposed marketing migration.</p>
         <p>
-  <strong>Week 4:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 4:</strong> Trace one new signup from each active display. Record contact identity and audience status rather than inferring delivery from a success banner.</p>
         <p>
-  <strong>Week 5:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 5:</strong> Submit an existing subscriber through the display. Decide whether source updates or welcome re-entry are intended.</p>
         <p>
-  <strong>Week 6:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 6:</strong> Replay a submission with the same address. Inspect duplicate identity and automation re-entry separately.</p>
         <p>
-  <strong>Week 7:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 7:</strong> Test an opted-out identity without overriding its status. A source update must not silently re-enable marketing.</p>
         <p>
-  <strong>Week 8:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 8:</strong> Compare retained Privy targeting with the proposed replacement form on the same device and page cases.</p>
         <p>
-  <strong>Week 9:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 9:</strong> Test offer delivery and redemption state. Keep one approved acquisition offer across display and welcome email.</p>
         <p>
-  <strong>Week 10:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 10:</strong> Assign one welcome sender and disable its duplicate before routing a limited cohort.</p>
         <p>
-  <strong>Week 11:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 11:</strong> Trace Shopify customer and order context into the intended Mailchimp audience. Contact capture and order syncing are separate paths.</p>
         <p>
-  <strong>Week 12:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 12:</strong> Place a test purchase during a queued cart delay. Inspect whether the pending promotion cancels or rechecks eligibility.</p>
         <p>
-  <strong>Week 13:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 13:</strong> Exercise opt-out during a delay. Inspect pending marketing actions independently of purchase exits.</p>
         <p>
-  <strong>Week 14:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 14:</strong> Build product education with a mixed-basket fallback and a named service-notification owner.</p>
         <p>
-  <strong>Week 15:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 15:</strong> Test a cancelled or refunded order against education and review eligibility. Record which app owns each cancellation.</p>
         <p>
-  <strong>Week 16:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 16:</strong> Define recent-buyer exclusions for winback using a consistent order definition and reference date.</p>
         <p>
-  <strong>Week 17:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 17:</strong> Review SMS ownership and channel permission separately from email inactivity and phone-number presence.</p>
         <p>
-  <strong>Week 18:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 18:</strong> Rehearse changing a sale offer and an exclusion. Record operator steps, affected contacts and rollback actions.</p>
         <p>
-  <strong>Week 19:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 19:</strong> Prepare a limited migration cohort with stop criteria for missing sources, duplicate entry and stale eligibility.</p>
         <p>
-  <strong>Week 20:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 20:</strong> Monitor the chosen cohort through the relevant automation delays before routing additional displays.</p>
         <p>
-  <strong>Week 21:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 21:</strong> Reconcile unique Shopify order IDs and refunds against platform credit. Use a feasible holdout before causal lift claims.</p>
         <p>
-  <strong>Week 22:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 22:</strong> Compare matched audience, send volume, retained capture, required features, SMS and operator work; obtain current plan quotes rather than using headline prices.</p>
         <p>
-  <strong>Week 23:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 23:</strong> Rehearse rollback without replaying previously completed welcome or cart messages. Preserve suppression records and export access.</p>
         <p>
-  <strong>Week 24:</strong> Stack sprint for Privy vs Mailchimp — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
+  <strong>Checkpoint 24:</strong> Choose retained Privy capture plus Mailchimp email or a demonstrated consolidated path. Retire redundant forms and flows only after confirming all required ownership and data paths.</p>
         <h2>Pricing and stack economics for Privy vs Mailchimp</h2>
         <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Privy vs Mailchimp decisions should survive a finance review, not only a marketing demo.</p>
         <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
