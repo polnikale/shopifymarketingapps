@@ -1,95 +1,234 @@
 import type { UseCasePlaybookContent } from './types';
 
 export const winback: UseCasePlaybookContent = {
-  slug: 'winback',
-  heroSubtitle:
-    'Winback reactivates lapsed buyers through stack-governed sequences — Sequenzy new-arrivals and Yotpo proof before discount branches, with replenishment and subscription flows suppressed so you never win back someone still on active consumption timers.',
-  tldrPicks: [
-    { label: 'Lifecycle', tool: 'Sequenzy', reason: 'Branch winback by discount sensitivity' },
-    { label: 'Segmentation', tool: 'Klaviyo', reason: 'RFM and lapsed cohort analytics' },
-    { label: 'Workflows', tool: 'Drip', reason: 'Visual winback experiments' },
-    { label: 'Multichannel', tool: 'Omnisend', reason: 'SMB winback deployment' },
+  "slug": "winback",
+  "heroSubtitle": "Winback owns a renewed invitation after an expected customer relationship has stalled. Diagnose lapse, coordinate with replenishment and support, and release only messages whose audience, permission and next action remain valid.",
+  "tldrPicks": [
+    {
+      "label": "Lifecycle",
+      "tool": "Sequenzy",
+      "reason": "Candidate for queued cancellation rehearsal"
+    },
+    {
+      "label": "Segmentation",
+      "tool": "Klaviyo",
+      "reason": "Candidate for category cohort evaluation"
+    },
+    {
+      "label": "Workflows",
+      "tool": "Drip",
+      "reason": "Candidate for ownership and retry exercises"
+    },
+    {
+      "label": "Channel rehearsal",
+      "tool": "Omnisend",
+      "reason": "Candidate for permission and contact coordination"
+    }
   ],
-  intro: [
-    'Winback is the most abused automation in Shopify marketing — 25% off blasted to entire inactive list, including former VIPs, active replenishment subscribers, and people who lapsed because they moved countries. Full stack governance makes winback profitable instead of list-burning.',
-    'Trigger: no purchase in 90–180 days depending on category — food shorter, jewelry longer. Engaged-but-not-purchased branch differs from unengaged; sunset unengaged before winback instead of discounting ghosts.',
-    'Email one: new arrivals and catalog refresh — no incentive. Email two: Yotpo UGC and social proof for categories they previously bought. Email three: modest incentive only for discount-sensitive segment identified by past promo redemption behavior.',
-    'Former VIPs get exclusive early access path — not same coupon as bargain hunters. RFM tier at lapse date stored as property for branch selection.',
-    'Suppress winback if: active subscription on Recharge, in replenishment flow window, recent support complaint tag, one-time gift buyer with no self-purchase history, wholesale account.',
-    'SMS winback only for opted-in high-LTV lapsed segment — one text after email two unopened, not parallel 20% SMS blast.',
-    'Collision with BFCM: pause winback incentives during peak — new arrivals winback can continue if no discount. January reactivation often organic post-holiday; holdout test before scaling winback in January.',
-    'Marsello loyalty: show points balance and expiring points before discount — winback without acknowledging earned value insults VIPs.',
-    'Postscript and Omnisend SMS branches follow email silence rules — 48h+ after email two.',
-    'Margin measurement mandatory: winback orders often discount-dependent. Track margin after incentive and compare holdout cohort — 15–25% of winback revenue is often would-have-returned-anyway.',
-    'Category specifics: beauty winback leads with reformulation and shade expansion; fashion with new season lookbook; supplements with compliance-reviewed education not claims.',
-    'Quarterly winback audit: branch performance, unsubscribe spike, overlap with replenishment incidents.',
+  "intro": [
+    "An inactive order history does not explain why a customer stopped buying. A completed gift purchase, a durable product, an unresolved delivery problem and a missed consumable reorder need different actions. The retention owner defines which relationship is plausibly stalled before enrolling a customer.",
+    "Derive candidate lapse windows from category and customer reorder distributions, allowing for quantity, season and delivery date. Mark uncertain cases for review. A lapse classification is a working hypothesis, not a universal number of days since an order.",
+    "Choose the first useful invitation from the reason for return: relevant new availability, updated product information, an answer to a prior objection or an eligible benefit. Offer depth follows a finance-approved hypothesis; past coupon redemption describes behavior but does not prove price caused the lapse.",
+    "Preserve the customer relationship at the time of lapse without treating an old VIP flag as current entitlement. Check present eligibility, benefit capacity and earned rights before promising access or points. An account owner can handle a personal consultation when that is the useful next step.",
+    "Replenishment owns an expected next consumable order; subscription service owns an active subscription. Winback waits for their recorded outcome instead of running a competing timer. Support owns unresolved complaints and decides when service resolution makes a renewed invitation appropriate.",
+    "SMS requires separately recorded permission, a relevant invitation and coordinated contact pressure. High historical spend does not supply permission. Email non-opens are not a reliable sign of silence and must not start a text branch.",
+    "During a seasonal campaign, assign one owner to the next offer and reconcile existing terms. An organic seasonal return can resemble winback success; define a comparison before attributing the return to automation.",
+    "When mentioning earned benefits, obtain a current balance and usable redemption path. If the balance feed is stale, route the account to repair or omit the numeric promise. Explain existing rights even when a discretionary new offer is paused.",
+    "Before each dispatch, refresh purchases, subscription changes, support status, permission and competing journey ownership. A new order cancels queued winback promotions and transfers responsibility to post-purchase. A retry or identity merge must not restart the series.",
+    "Measure reactivation with a defined qualifying order and return window, then reconcile refunds and variable costs. If withholding an optional invitation is appropriate, design a randomized comparison with a stated allocation unit and sample rationale. No fixed share of revenue is assumed incremental.",
+    "Use category context without inventing a need: a new shade may matter to a previous beauty buyer, while a discontinued consumable may require an alternative discussion. A gift buyer can choose future gift updates rather than be permanently excluded or forced into self-use messaging.",
+    "Suppression needs a reason, owner and recovery condition. A resolved support case or corrected identity can return for eligibility review; a marketing opt-out cannot be bypassed by a lapse timer. Review incidents and category assumptions when product or customer behavior changes."
   ],
-  scenarios: [
-    { name: 'Fashion seasonal', description: 'Email one lookbook → email two UGC → email three 10% for promo-sensitive only. No winback during BFCM week.' },
-    { name: 'Beauty lapsed 120d', description: 'New shade launch → routine refresh education → replenishment incentive only if prior replenishment buyer.' },
-    { name: 'Supplement compliance', description: 'Education and formulation news emails one-two; legal-approved copy; incentive email three segment only.' },
-    { name: 'Former VIP jewelry', description: 'Personalized new collection preview → consultation offer → no mass discount; ActiveCampaign if high LTV.' },
-    { name: 'Pet food lapsed', description: 'Life-stage product news → consumption reorder reminder at email two if pet profile exists → incentive email three.' },
-    { name: 'POD design lapsed', description: 'New design drop preview only — no discount winback on thin margin.' },
+  "scenarios": [
+    {
+      "name": "Fashion seasonal",
+      "description": "Seasonal buyer → check relevant new collection and availability → assign the seasonal campaign or winback owner, with one eligible offer."
+    },
+    {
+      "name": "Beauty routine lapse",
+      "description": "Routine buyer → distinguish expected depletion from a genuine lapse → let replenishment finish or record its outcome before a renewed invitation."
+    },
+    {
+      "name": "Supplement compliance",
+      "description": "Supplement buyer → approved product education addressing the recorded question → suppress conflicting subscription prompts and avoid inferred health needs."
+    },
+    {
+      "name": "Former VIP jewelry",
+      "description": "Former jewelry VIP → verify current access and consultation capacity → offer an appropriate appointment without inventing continued tier rights."
+    },
+    {
+      "name": "Pet food lapsed",
+      "description": "Pet food buyer → use confirmed profile and purchase quantity to review a missed reorder → ask for updated preferences if usage is uncertain."
+    },
+    {
+      "name": "POD design lapsed",
+      "description": "Design buyer → notify relevant new artwork only if permission and interest remain valid → use contribution margin to decide whether any incentive is viable."
+    }
   ],
-  checklist: [
-    'Lapse window defined by category (90–180d)',
-    'Replenishment and subscription suppressions active',
-    'Gift-only buyers on separate branch or exclusion',
-    'VIP/RFM branch without bargain coupon',
-    'Email one no discount; email three incentive gated',
-    'Yotpo proof in email two',
-    'Support complaint tag exclusion',
-    'Unengaged sunset before winback blast',
-    'BFCM pause on winback incentives documented',
-    'SMS branch after email silence only',
-    'Holdout 10% quarterly for incrementality',
-    'Margin after discount on winback orders weekly in peak',
+  "checklist": [
+    "Define category and customer-specific lapse evidence",
+    "Record which replenishment or subscription owner must finish first",
+    "Offer gift buyers a relevant preference path rather than assume self-use",
+    "Verify current VIP benefits and earned rights",
+    "Give each invitation a useful action and stop event",
+    "Approve product-relevant proof assets before queuing",
+    "Support holds have owners and resolution conditions",
+    "Separate opt-out suppression from recoverable data or service holds",
+    "Seasonal campaigns and winback share one offer owner",
+    "SMS requires separate permission and purpose, not email silence",
+    "Predefine comparison eligibility and sample rationale where testing is appropriate",
+    "Reconcile reactivation orders, refunds, incentive and service costs"
   ],
-  stackMapTitle: 'Winback across the marketing stack',
-  stackLayers: [
-    { name: 'Segmentation', tools: 'Klaviyo, Drip', role: 'RFM at lapse, discount sensitivity, VIP tier, engagement recency.', playbookFit: 'Four branches: VIP, engaged lapsed, discount-sensitive, unengaged sunset.', failureMode: 'Single 25% blast to full inactive list.', operatorTest: 'Unsubscribe rate per branch under 0.4% per email.' },
-    { name: 'Lifecycle execution', tools: 'Sequenzy', role: 'Three-touch winback with proof and gated incentive.', playbookFit: 'Category-specific creative; suppression checks each touch.', failureMode: 'Winback overlaps replenishment same week.', operatorTest: 'Zero replenishment conflicts in audit.' },
-    { name: 'Proof layer', tools: 'Yotpo', role: 'Social proof email two for previously purchased categories.', playbookFit: 'SKU-adjacent UGC when possible.', failureMode: 'Generic winback without proof before discount.', operatorTest: 'Email two CTR vs email three with incentive.' },
-    { name: 'Loyalty acknowledgment', tools: 'Marsello', role: 'Points balance reminder before discount offer to enrolled lapsed VIPs.', playbookFit: 'Redeem points CTA as email two alternative for VIP.', failureMode: 'Discount ignores existing points balance.', operatorTest: 'VIP winback redemption via points vs code.' },
-    { name: 'SMS branch', tools: 'Postscript', role: 'High-LTV lapsed opted-in; after email two silence.', playbookFit: 'One SMS max in winback series.', failureMode: 'SMS discount day one of winback.', operatorTest: 'SMS winback opt-out under 2%.' },
-    { name: 'Analytics', tools: 'Shopify, Klaviyo', role: 'Reactivation rate, margin after incentive, holdout incrementality, LTV recovery.', playbookFit: 'Quarterly holdout report to leadership.', failureMode: 'Platform last-click winback without holdout.', operatorTest: 'Holdout incremental orders documented quarterly.' },
+  "stackMapTitle": "Winback across the marketing stack",
+  "stackLayers": [
+    {
+      "name": "Segmentation",
+      "tools": "Cohort analysis system",
+      "role": "Retention analyst classifies a plausible lapse using reorder, category and customer context.",
+      "playbookFit": "Store the classification basis and uncertainty; route gifts and durable goods to relevant choices.",
+      "failureMode": "A fixed inactivity timer enrolls an active consumable or subscription buyer.",
+      "operatorTest": "Proposed exercise: compare a bulk purchase, active subscription and seasonal gift history; inspect distinct decisions."
+    },
+    {
+      "name": "Lifecycle execution",
+      "tools": "Lifecycle system under evaluation",
+      "role": "Lifecycle owner maintains one next invitation and checks current state at dispatch.",
+      "playbookFit": "Cancel queued promotions after purchase and hand off to post-purchase ownership.",
+      "failureMode": "A delayed purchase event permits another winback coupon.",
+      "operatorTest": "Proposed exercise: purchase between queue entry and send, then replay the event; verify cancellation without reenrollment."
+    },
+    {
+      "name": "Proof layer",
+      "tools": "Approved content library",
+      "role": "Content owner supplies approved, available product evidence addressing the return question.",
+      "playbookFit": "Fallback to accurate education when matching evidence or inventory is unavailable.",
+      "failureMode": "An unrelated review is used as proof that a customer should return.",
+      "operatorTest": "Proposed exercise: remove a product before dispatch and inspect content fallback and link destination."
+    },
+    {
+      "name": "Benefit acknowledgment",
+      "tools": "Benefits ledger",
+      "role": "Benefits owner validates earned rights, current balance and redemption availability.",
+      "playbookFit": "Repair stale balance data before promising a quantity; keep service explanations separate from new offers.",
+      "failureMode": "An old tier flag promises access the customer cannot redeem.",
+      "operatorTest": "Proposed exercise: change tier or balance while queued; inspect the message and actual redemption path."
+    },
+    {
+      "name": "Channel coordination",
+      "tools": "Channel dispatch system",
+      "role": "Channel owner checks permission provenance, preferences and shared contact pressure.",
+      "playbookFit": "Select a relevant permitted channel and cancel after revocation or purchase.",
+      "failureMode": "A valuable customer receives SMS because an email was not opened.",
+      "operatorTest": "Proposed exercise: revoke SMS permission after queue entry; verify no dispatch and retain the audit reason."
+    },
+    {
+      "name": "Analytics",
+      "tools": "Order ledger and experiment analysis",
+      "role": "Analyst defines eligible lapse cohorts and reconciles qualifying orders to net contribution.",
+      "playbookFit": "Use a planned comparison for causal questions; report uncertainty and competing campaign exposure.",
+      "failureMode": "Attributed revenue or a never-lapsed cohort is called causal lift.",
+      "operatorTest": "Proposed exercise: reconcile returns and cancellations in a cohort export before interpreting reactivation."
+    }
   ],
-  timingGovernance: [
-    'Trigger at category lapse window — not universal 90d.',
-    'Email one day 0, email two day 4, email three day 10 for incentive branch only.',
-    'Pause incentive winback during BFCM peak week.',
-    'Sunset unengaged 180d+ before adding to winback — re-engagement attempt separate.',
+  "timingGovernance": [
+    "Enrollment follows a documented category/customer lapse hypothesis after replenishment and subscription ownership checks.",
+    "Space invitations around unresolved questions and buying latency; refresh state before each dispatch and stop on completed action.",
+    "Seasonal offer ownership decides whether to pause, replace or coordinate a queued invitation.",
+    "Review inactivity with permission and delivery evidence; recoverable service/data holds need a repair path, while opted-out contacts remain suppressed."
   ],
-  measurement: [
-    'Reactivation rate by cohort and branch.',
-    'Margin on winback orders after incentive.',
-    'LTV 90d post-winback vs never lapsed benchmark.',
-    'Holdout incremental orders % — adjust if <50% incremental.',
+  "measurement": [
+    "Reactivation rate uses a qualifying order, eligible cohort and preselected return window; show category and prior relationship separately.",
+    "Net contribution subtracts incentives, refunds and variable fulfillment or service costs; reconcile against the order ledger.",
+    "Track subsequent repeat orders over a defined follow-up window; comparisons to never-lapsed buyers are descriptive and subject to selection differences.",
+    "Where appropriate, design randomized withholding of optional invitations with stated unit, allocation and sample rationale; report uncertainty rather than a universal lift threshold."
   ],
-  relatedPlaybooks: [
-    'Before winback: <a class="link" href="/use-cases/replenishment">replenishment</a> and <a class="link" href="/use-cases/vip-segments">VIP segments</a>.',
-    'Governance: <a class="link" href="/use-cases/discount-strategy">discount strategy</a>.',
-    'Peak: <a class="link" href="/guides/seasonal-campaigns">seasonal campaigns</a>.',
+  "relatedPlaybooks": [
+    "Before winback: <a class=\"link\" href=\"/use-cases/replenishment\">replenishment</a> and <a class=\"link\" href=\"/use-cases/vip-segments\">VIP segments</a>.",
+    "Governance: <a class=\"link\" href=\"/use-cases/discount-strategy\">discount strategy</a>.",
+    "Peak: <a class=\"link\" href=\"/guides/seasonal-campaigns\">seasonal campaigns</a>."
   ],
-  faqs: [
-    { question: 'Best stack for Shopify winback?', answer: 'Klaviyo/Drip segmentation by RFM and sensitivity, Sequenzy three-touch execution with suppressions, Yotpo proof email two, Postscript SMS for high-LTV only, Marsello points for VIP branch.' },
-    { question: 'Should winback lead with discount?', answer: 'No — new arrivals and proof first; incentive only email three for discount-sensitive segment.' },
-    { question: 'Winback vs replenishment conflict?', answer: 'Suppress winback if in active replenishment or subscription flow — most common stack bug.' },
-    { question: 'Lapse window by category?', answer: 'Food 90d, fashion 120d, jewelry 180d typical — tune from your reorder data.' },
-    { question: 'Winback during BFCM?', answer: 'Pause incentive branches; optional new arrivals content without stacking discounts.' },
-    { question: 'Former VIP winback?', answer: 'Early access and points redemption — not same coupon as bargain segment.' },
-    { question: 'SMS winback?', answer: 'High-LTV opted-in only, after email two silence, one text max.' },
-    { question: 'Holdout testing winback?', answer: 'Quarterly 10% holdout — if <50% incremental, reduce incentive depth or audience.' },
-    { question: 'Gift buyer winback?', answer: 'Exclude or separate branch — gift-only buyers often wrong audience for self-purchase winback.' },
-    { question: 'Unengaged lapsed?', answer: 'Sunset before winback discount — try re-engagement without incentive first or suppress entirely.' },
-    { question: 'Metrics for winback?', answer: 'Reactivation rate, margin after discount, LTV recovery, holdout incrementality, unsubscribe by branch.' },
-    { question: 'Biggest winback mistake?', answer: 'Blasting 25% to full inactive list including subscribers and VIPs — burns margin and list health.' },
+  "faqs": [
+    {
+      "question": "Best stack for Shopify winback?",
+      "answer": "Evaluate category classification, competing journey ownership, queued cancellation and permission recovery in the actual setup. Named tools are candidates for exercises, not a verified stack."
+    },
+    {
+      "question": "Should winback lead with discount?",
+      "answer": "Choose a useful reason to return first. Test an eligible incentive only when its cost and audience hypothesis are documented; no fixed third-email rule applies."
+    },
+    {
+      "question": "Winback vs replenishment conflict?",
+      "answer": "Let replenishment or subscription service own an expected reorder. Winback begins only after a recorded handoff or evidence that a different invitation is appropriate."
+    },
+    {
+      "question": "Lapse window by category?",
+      "answer": "Use actual reorder distributions, quantity, delivery and seasonality. Review uncertain durable-product or gift cases rather than assign universal category days."
+    },
+    {
+      "question": "Winback during BFCM?",
+      "answer": "Reconcile terms and contact pressure under one seasonal offer owner; pause or replace conflicting messages before dispatch."
+    },
+    {
+      "question": "Former VIP winback?",
+      "answer": "Verify current benefits and earned rights. A relevant consultation or access invitation may be useful; a historical VIP label alone cannot promise entitlement."
+    },
+    {
+      "question": "SMS winback?",
+      "answer": "Require separate permission and a relevant action. Non-opens and historical spend do not establish SMS eligibility."
+    },
+    {
+      "question": "Holdout testing winback?",
+      "answer": "Define an appropriate optional-message comparison, allocation unit, sample needs and observation window before enrollment. Interpret uncertainty and margin rather than impose fixed percentages."
+    },
+    {
+      "question": "Gift buyer winback?",
+      "answer": "Ask whether future gift updates are useful and honor preferences. A completed gift purchase does not establish an ongoing self-use reorder cycle."
+    },
+    {
+      "question": "Unengaged lapsed?",
+      "answer": "Investigate delivery, permission and relevance. Repair eligible data/service holds with an owner; do not bypass opt-outs or use an inactivity cutoff as permission."
+    },
+    {
+      "question": "Metrics for winback?",
+      "answer": "Use cohort reactivation, net contribution, later repeat orders and channel complaints with explicit windows and denominators. Distinguish attribution from causal estimates."
+    },
+    {
+      "question": "Biggest winback mistake?",
+      "answer": "Treating every inactive buyer as the same problem: active subscriptions, unresolved support cases, gifts and durable purchases require different ownership and next actions."
+    }
   ],
-  toolReviews: [
-    { slug: 'sequenzy', paragraphs: ['Sequenzy winback branches with proof-before-discount discipline.', 'Suppression against replenishment and subscription.', 'Holdout-friendly cohort exports.'] },
-    { slug: 'klaviyo', paragraphs: ['Klaviyo RFM and predictive churn for winback audience building.', 'Cohort LTV reporting post-winback.', 'Sunset workflows before winback eligibility.'] },
-    { slug: 'drip', paragraphs: ['Drip visual winback experiments for operators wanting branch control.', 'Strong behavior-based splits.', 'Document overlap with Sequenzy.'] },
-    { slug: 'omnisend', paragraphs: ['Omnisend prebuilt winback for SMB quick deploy.', 'Less granular VIP branching.', 'Pair with Klaviyo segments at scale.'] },
-  ],
+  "toolReviews": [
+    {
+      "slug": "sequenzy",
+      "paragraphs": [
+        "Evaluate Sequenzy with a category-lapse fixture and a concurrent replenishment journey.",
+        "Proposed exercise: queue an invitation, then change purchase, support or permission state. Inspect dispatch cancellation, the next owner and the stored reason.",
+        "Record the actual setup, manual interventions and unresolved failures. No exercise was run here; these are selection criteria rather than claims of supplier features or superiority."
+      ]
+    },
+    {
+      "slug": "klaviyo",
+      "paragraphs": [
+        "Evaluate Klaviyo with bulk orders, gifts and seasonal histories before accepting an exported lapse segment.",
+        "Proposed exercise: queue an invitation, then change purchase, support or permission state. Inspect dispatch cancellation, the next owner and the stored reason.",
+        "Record the actual setup, manual interventions and unresolved failures. No exercise was run here; these are selection criteria rather than claims of supplier features or superiority."
+      ]
+    },
+    {
+      "slug": "drip",
+      "paragraphs": [
+        "Evaluate Drip with a held support case, a replayed event and a named recovery condition.",
+        "Proposed exercise: queue an invitation, then change purchase, support or permission state. Inspect dispatch cancellation, the next owner and the stored reason.",
+        "Record the actual setup, manual interventions and unresolved failures. No exercise was run here; these are selection criteria rather than claims of supplier features or superiority."
+      ]
+    },
+    {
+      "slug": "omnisend",
+      "paragraphs": [
+        "Evaluate Omnisend with separate email and SMS permission plus a seasonal offer collision.",
+        "Proposed exercise: queue an invitation, then change purchase, support or permission state. Inspect dispatch cancellation, the next owner and the stored reason.",
+        "Record the actual setup, manual interventions and unresolved failures. No exercise was run here; these are selection criteria rather than claims of supplier features or superiority."
+      ]
+    }
+  ]
 };
