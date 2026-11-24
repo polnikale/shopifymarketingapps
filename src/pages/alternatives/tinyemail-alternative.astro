@@ -18,12 +18,12 @@ const alternatives = altSlugs.map(s => appBySlug(s)!);
 const faqs = [
   { question: 'Why do Shopify stores leave tinyEmail?', answer: 'Common triggers: stack overlap, pricing vs output, missing ownership, or ai-assisted email marketing ceiling. Diagnose before switching.' },
   { question: 'Is Sequenzy the best tinyEmail alternative?', answer: 'Often for lifecycle strategy and pay-per-email economics. Klaviyo still wins on predictive depth; Omnisend on SMB multichannel speed.' },
-  { question: 'How long does migration take?', answer: '2–4 weeks: welcome + cart first, parallel suppressions 14 days, then post-purchase and winback.' },
-  { question: 'What should I export before leaving?', answer: 'Consent timestamps, segment definitions, flow screenshots, SMS compliance records, popup source tags.' },
-  { question: 'Can I downgrade instead of switching?', answer: 'Sometimes — profile hygiene and sunset rules cut bills 20–40%. Switch when platform fit, not list bloat, is the issue.' },
-  { question: 'Will I lose revenue during migration?', answer: 'Risk comes from duplicate sends, not migration itself. Pause old automations before enabling new ones.' },
+  { question: 'How long does migration take?', answer: 'Plan by dependencies rather than a guaranteed duration: inventory flows and permissions, verify event and suppression sync, test welcome and cart, then migrate post-purchase and winback. Keep one active sender per journey; retain suppression propagation until reconciliation and rollback checks pass.' },
+  { question: 'What should I export before leaving?', answer: 'Export purpose and channel permission status with timestamps, collection wording and source, current unsubscribes, complaints and suppressions, segment definitions, flow screenshots, event identifiers, queued-send ownership and applicable SMS records. Reconcile these against current Shopify state before importing; a source tag alone is not permission.' },
+  { question: 'Can I downgrade instead of switching?', answer: 'Sometimes. Compare a lower plan with your actual eligible contacts, send volume, required features and export access. Hygiene can change billable usage under some plans, but no percentage saving is established here. Retain suppression records when excluding inactive profiles; switch when the remaining platform limits justify migration cost.' },
+  { question: 'Will I lose revenue during migration?', answer: 'Revenue can fall through missed triggers, broken forms, event delays or delivery changes as well as duplicate sends. Assign one sender per journey, inspect queued messages in the old system, verify current purchase and suppression state at send time, and preserve a tested rollback plan before enabling the replacement.' },
   { question: 'Which alternative is cheapest at 20k contacts?', answer: 'Brevo and Sequenzy often beat profile-priced tools for wide lists with disciplined sends.' },
-  { question: 'Do I migrate SMS separately?', answer: 'Yes — TCPA records and number handoffs need careful sequencing. One SMS platform live at a time.' },
+  { question: 'Do I migrate SMS separately?', answer: 'Coordinate SMS as its own channel: verify permission evidence, current opt-outs, destination-specific requirements and any number transfer with the providers. Assign one sender for each intent and inspect old queues before cutover. Email silence does not authorize an SMS message; eligibility must be checked again at send time.' },
 ];
 
 ---
@@ -61,7 +61,7 @@ const faqs = [
       <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
       <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
       <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>SMS is scarce urgency — not a parallel blast channel. One cart text after email silence beats three channels screaming the same coupon.</p>
+      <p>SMS is scarce urgency — not a parallel blast channel. A cart text after email silence is a test candidate only for currently eligible SMS recipients; silence does not establish permission or incremental benefit.</p>
       <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
       <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
       <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
@@ -71,15 +71,15 @@ const faqs = [
       <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. migrating off tinyEmail respects review submission and tier before promo.</p>
       <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. migrating off tinyEmail caps texts at one per intent window; quiet hours enforced.</p>
       <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. migrating off tinyEmail audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Leaving legacy sender mid-Q1; parallel suppressions 14 days; welcome+cart first. migrating off tinyEmail documented before winback migrates.</p>
+      <p><strong>Scenario F — Migration (illustrative):</strong> Leaving a legacy sender; verify continuous suppression propagation and queue cancellation, then migrate welcome and cart after QA rather than a fixed 14-day overlap. migrating off tinyEmail documented before winback migrates.</p>
         <h2>Migration checklist</h2>
         <ol class="mt-5 list-decimal space-y-3 pl-6 text-slate-300">
-          <li>Export consent with timestamps and source (popup, checkout, import).</li>
+          <li>Export purpose/channel permission with timestamps, collection wording and source (popup, checkout, import), plus current opt-outs and suppressions; imported contacts are not automatically eligible.</li>
           <li>Screenshot every live flow: triggers, delays, branches, suppressions.</li>
           <li>Map integrations: reviews, loyalty, subscriptions, helpdesk.</li>
           <li>Install new platform; verify Shopify sync before contact import.</li>
-          <li>Rebuild welcome + cart; pause tinyEmail equivalents after QA.</li>
-          <li>Parallel suppressions 14 days; migrate post-purchase, winback, replenishment.</li>
+          <li>Rebuild welcome + cart in a non-sending test state; after QA, assign the new sender, disable old triggers and cancel or drain their queued messages before activation.</li>
+          <li>Propagate suppressions throughout cutover and reconcile them before migrating post-purchase, winback and replenishment. Recheck current permission, purchase and subscription state before every send; deduplicate retries by stable event and journey identifiers.</li>
           <li>Update popups and forms to feed new lifecycle layer.</li>
           <li>Warm domain if sending infrastructure changes.</li>
         </ol>
@@ -88,33 +88,34 @@ const faqs = [
         <h2>Seven-layer stack map for migrating from tinyEmail</h2>
         <h3>Capture layer: Privy, Justuno</h3>
         <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In migrating from tinyEmail, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Assign one sender per intent, propagate current channel suppressions, cancel obsolete queued messages and deduplicate replayed events; use the collision calendar to coordinate those controls.</p>
+        <p>Operator test: define an outcome and a credible counterfactual before claiming capture layer improved margin. Reconcile attributed orders with net sales and use an adequately powered holdout where feasible; one dashboard metric does not prove causal lift.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
         <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In migrating from tinyEmail, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Assign one sender per intent, propagate current channel suppressions, cancel obsolete queued messages and deduplicate replayed events; use the collision calendar to coordinate those controls.</p>
+        <p>Operator test: define an outcome and a credible counterfactual before claiming lifecycle layer improved margin. Reconcile attributed orders with net sales and use an adequately powered holdout where feasible; one dashboard metric does not prove causal lift.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
         <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In migrating from tinyEmail, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Assign one sender per intent, propagate current channel suppressions, cancel obsolete queued messages and deduplicate replayed events; use the collision calendar to coordinate those controls.</p>
+        <p>Operator test: define an outcome and a credible counterfactual before claiming sms urgency improved margin. Reconcile attributed orders with net sales and use an adequately powered holdout where feasible; one dashboard metric does not prove causal lift.</p>
         <h3>Proof layer: Yotpo</h3>
         <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In migrating from tinyEmail, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Assign one sender per intent, propagate current channel suppressions, cancel obsolete queued messages and deduplicate replayed events; use the collision calendar to coordinate those controls.</p>
+        <p>Operator test: define an outcome and a credible counterfactual before claiming proof layer improved margin. Reconcile attributed orders with net sales and use an adequately powered holdout where feasible; one dashboard metric does not prove causal lift.</p>
         <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
         <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In migrating from tinyEmail, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Assign one sender per intent, propagate current channel suppressions, cancel obsolete queued messages and deduplicate replayed events; use the collision calendar to coordinate those controls.</p>
+        <p>Operator test: define an outcome and a credible counterfactual before claiming loyalty layer improved margin. Reconcile attributed orders with net sales and use an adequately powered holdout where feasible; one dashboard metric does not prove causal lift.</p>
         <h3>Merchandising: Justuno onsite</h3>
         <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In migrating from tinyEmail, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Assign one sender per intent, propagate current channel suppressions, cancel obsolete queued messages and deduplicate replayed events; use the collision calendar to coordinate those controls.</p>
+        <p>Operator test: define an outcome and a credible counterfactual before claiming merchandising improved margin. Reconcile attributed orders with net sales and use an adequately powered holdout where feasible; one dashboard metric does not prove causal lift.</p>
         <h3>Analytics: Shopify + platform</h3>
         <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In migrating from tinyEmail, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
+        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Assign one sender per intent, propagate current channel suppressions, cancel obsolete queued messages and deduplicate replayed events; use the collision calendar to coordinate those controls.</p>
+        <p>Operator test: define an outcome and a credible counterfactual before claiming analytics improved margin. Reconcile attributed orders with net sales and use an adequately powered holdout where feasible; one dashboard metric does not prove causal lift.</p>
         <h2>90-day implementation roadmap</h2>
+        <p>This is a planning backlog with 24 retained weekly checkpoints, extending beyond 90 days if treated as consecutive weeks. Select priorities for the first quarter and move unfinished work forward. These are proposed checks, not observed merchant results. Recheck channel and purpose permission, current suppression and purchase exits, old queues and replay deduplication before activating any journey.</p>
         <p>
   <strong>Week 1:</strong> Stack sprint for migrating from tinyEmail — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <p>
@@ -207,22 +208,22 @@ const faqs = [
       <h2>Consent, suppression, and margin checklist</h2>
       <ul>
       <li>Export consent timestamps and popup source tags before changing any sender</li>
-      <li>Suppress existing purchasers from acquisition offers the same day the order syncs</li>
-      <li>Share one suppression calendar across email, SMS, and onsite layers</li>
+      <li>Check current purchase state before each acquisition send and cancel queued offers when the qualifying order arrives; measure event latency and define a safe fallback</li>
+      <li>Maintain channel-specific suppression state and one journey ownership map across email, SMS and onsite layers; a calendar alone cannot cancel queued messages</li>
       <li>Cap discounts by cart value and customer discount-sensitivity history</li>
-      <li>Enforce SMS quiet hours and TCPA-safe opt-in language at checkout</li>
+      <li>Verify destination-specific SMS permission and quiet-hour requirements with qualified guidance; checkout wording alone does not establish compliance</li>
       <li>Read subscription pause, skip, and failed-payment state before replenishment sends</li>
       <li>Exclude gift buyers from post-purchase replenishment and winback</li>
       <li>Exclude employees, wholesale accounts, and test orders from lifecycle metrics</li>
-      <li>Sunset unengaged profiles 30–90 days before peak season</li>
+      <li>Choose an inactivity review window using purchase cycles and reliable engagement signals; retain opt-out records and avoid a universal 30–90-day rule</li>
       <li>Reconcile platform-attributed revenue with Shopify net sales weekly</li>
       <li>Track app costs as a percentage of contribution margin, not of revenue</li>
       <li>Run a holdout on one flow per quarter if volume allows</li>
       </ul>
       <h2>App costs, margin, and the suppression tax</h2>
-      <p>Every additional app that can message a shopper adds a coordination tax. Consent stored in three tools drifts within weeks; the fix is a written ownership map — which app owns capture, which owns lifecycle, which owns SMS urgency, which owns proof — plus shared suppression exports reviewed monthly.</p>
-      <p>Purchaser suppression is the highest-yield rule in most stacks: an acquisition discount sent to a customer who bought yesterday is pure margin leakage and a trust hit. Whatever you choose, verify order-state sync latency and test it with a real order, not a sandbox event.</p>
-      <p>Defend the stack budget in margin terms: total SaaS fees plus usage plus operator hours, against incremental contribution margin after discounts. Apps that cannot name the metric they move should be the first candidates for retirement at renewal.</p>
+      <p>Every additional app that can message a shopper adds a coordination tax. Permission and suppression state can diverge across tools. Document which system owns each journey and queue, propagate changes continuously, and reconcile failures. A monthly export or ownership document alone cannot enforce current eligibility.</p>
+      <p>Purchaser suppression is a useful candidate control: an acquisition offer may be inappropriate after purchase, depending on the offer and journey. Verify order-state latency, cancellation of queued messages and replay deduplication with controlled test events; use an authorized test order only if needed, without messaging real shoppers.</p>
+      <p>Defend the stack budget over matched periods, eligible audiences and channel volumes: include subscriptions, usage, SMS/carrier fees, add-ons, integration, migration and operator hours. Compare contribution after discounts, refunds and returns; attributed orders are not causal lift. A sufficiently powered randomized holdout can estimate incrementality, while net-sales reconciliation alone cannot. Apps that cannot name the metric they move should be the first candidates for retirement at renewal.</p>
       </article>
       <FaqSection faqs={faqs} title="FAQ: Leaving tinyEmail" />
     </div>
