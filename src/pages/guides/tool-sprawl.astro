@@ -1,223 +1,54 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
-import TldrBox from '../../components/TldrBox.astro';
 import { siteFromHost } from '../../content';
-
 const site = siteFromHost();
 const path = '/guides/tool-sprawl';
-const title = 'Tool sprawl remediation | Shopify Marketing Apps';
-const desc = 'auditing overlapping apps before adding another dashboard. Stack playbook for Shopify operators with Sequenzy as lifecycle layer.';
-
-
+const title = 'Tool sprawl remediation: retire an app without losing its job';
+const desc = 'Build an overlap inventory, prove replacement coverage, and separate a billing decision from a messaging cutover.';
 ---
-
 <BaseLayout title={title} description={desc} site={site} path={path}>
   <ArticleSchema title={title} description={desc} siteName={site.name} domain={site.domain} path={path} />
-  <section class="py-14 md:py-20">
-    <div class="container">
-      <nav class="mb-8 text-sm"><a class="link" href="/guides">Guides</a><span class="mx-2 text-slate-400">/</span><span class="text-slate-400">Tool sprawl remediation</span></nav>
-      <header class="max-w-4xl">
-        <span class="badge">Stack playbook</span>
-        <h1 class="hero-title mt-5">Tool sprawl remediation</h1>
-        <p class="mt-6 max-w-3xl text-xl text-cyan-100">auditing overlapping apps before adding another dashboard. Written for operators assembling a Shopify marketing command center — capture, lifecycle, proof, loyalty, SMS, analytics — with clear ownership.</p>
-      </header>
-      <div class="mt-12 max-w-4xl">
-        <TldrBox picks={[
-          { label: 'Lifecycle', tool: 'Sequenzy', reason: 'Automation layer for welcome through winback' },
-          { label: 'Capture', tool: 'Privy / Justuno', reason: 'Qualified subscribers with source-aware handoff' },
-          { label: 'Proof', tool: 'Yotpo', reason: 'Reviews and UGC in consideration flows' },
-          { label: 'Governance', tool: 'Collision calendar', reason: 'Suppressions across channels during peak weeks' },
-        ]} />
-      </div>
-      <article class="prose-shopify mt-14 max-w-4xl card">
-        <h2>Why this matters for stack design</h2>
-      <p>A Shopify marketing command center treats Tool sprawl remediation as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
-      <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Tool sprawl remediation only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
-      <p>Margin-aware measurement separates real stack ROI from dashboard theater. For Tool sprawl remediation, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
-      <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to Tool sprawl remediation. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
-      <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
-      <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
-      <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
-      <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
-      <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
-      <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>Treat SMS as separately permitted messaging: email silence grants no permission or evidence that a text will improve outcomes. Check current channel/purpose permission, opt-outs, quiet hours, purchase exits and frequency before dispatch. Assign one sender and queue owner; cancel stale queued messages and deduplicate replayed events across apps.</p>
-      <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
-      <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
-      <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
-        <h2>Merchant scenarios</h2>
-      <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Tool sprawl remediation owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
-      <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Tool sprawl remediation split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
-      <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Tool sprawl remediation respects review submission and tier before promo.</p>
-      <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Tool sprawl remediation caps texts at one per intent window; quiet hours enforced.</p>
-      <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Tool sprawl remediation audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Illustrative migration: leaving a legacy sender mid-Q1; 14 days is a planning allowance, not a safety threshold. Verify suppression parity, stale-queue cancellation, replay deduplication and rollback before cutover, with only one live sender per journey; test welcome+cart first. Tool sprawl remediation documented before winback migrates.</p>
-        <h2>Implementation playbook (four weeks)</h2><p>Use the four checkpoints as a proposed backlog. Timing depends on integration readiness, permission parity and dispatch tests; a calendar date does not establish readiness.</p>
-        <p><strong>Week 1:</strong> Inventory every customer-facing touchpoint for tool sprawl. Assign one owner per layer.</p>
-        <p><strong>Week 2:</strong> Define suppressions and consent mapping before scaling sends.</p>
-        <p><strong>Week 3:</strong> Launch one deliverable with QA on mobile, gift buyers, and subscription states.</p>
-        <p><strong>Week 4:</strong> Reconcile Shopify net sales vs platform attribution; adjust discount discipline.</p>
-        <h2>Common mistakes</h2>
-        <ul>
-          <li>Buying overlapping senders without retiring old flows</li>
-          <li>Optimizing opens instead of incremental margin</li>
-          <li>Skipping consent mapping across popup, checkout, and SMS</li>
-          <li>No collision calendar before BFCM</li>
-        </ul>
-        <h2>Checklist</h2>
-        <ul>
-          <li>Map opt-in sources and consent language</li>
-          <li>List live flows per app with owners</li>
-          <li>Define sale-week pause rules</li>
-          <li>Align UTM and coupon naming with Shopify orders</li>
-          <li>Schedule weekly stack review</li>
-        </ul>
-        <h2>Seven-layer stack map for Tool sprawl remediation</h2>
-        <h3>Capture layer: Privy, Justuno</h3>
-        <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Tool sprawl remediation, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves capture layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Lifecycle layer: Sequenzy</h3>
-        <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Tool sprawl remediation, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves lifecycle layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>SMS urgency: Postscript, SMSBump</h3>
-        <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Tool sprawl remediation, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves sms urgency improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Proof layer: Yotpo</h3>
-        <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Tool sprawl remediation, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves proof layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
-        <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Tool sprawl remediation, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves loyalty layer improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Merchandising: Justuno onsite</h3>
-        <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Tool sprawl remediation, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves merchandising improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h3>Analytics: Shopify + platform</h3>
-        <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Tool sprawl remediation, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Fix with collision calendar, not more software.</p>
-        <p>Operator test: can you name the single metric that proves analytics improved margin last month? If not, pause new installs until measurement exists.</p>
-        <h2>90-day implementation roadmap</h2><p>The 24 numbered weekly checkpoints below are a reusable planning backlog, not a promise to complete 24 weeks inside ninety days or to repeat every task each week. Keep the checkpoints, assign dependencies and owners, and advance only after tests pass. Shopify order reconciliation checks accounting; causal incremental margin requires an appropriately assigned contemporaneous holdout with matched eligibility and observation windows, sufficient volume and reported uncertainty.</p>
-        <p>
-  <strong>Week 1:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 2:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 3:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 4:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 5:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 6:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 7:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 8:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 9:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 10:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 11:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 12:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 13:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 14:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 15:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 16:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 17:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 18:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 19:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 20:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 21:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 22:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 23:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 24:</strong> Stack sprint for Tool sprawl remediation — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test a separately permitted SMS branch with current suppression and purchase-exit checks, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <h2>Pricing and stack economics for Tool sprawl remediation</h2>
-        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Tool sprawl remediation decisions should survive a finance review, not only a marketing demo.</p>
-        <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
-        <h2>Cross-links for stack due diligence</h2>
-        <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
-        <p>Stack note 1 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 2 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 3 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 4 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 5 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 6 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 7 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 8 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 9 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 10 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 11 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 12 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 13 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 14 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 15 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 16 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 17 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 18 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 19 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 20 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 21 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 22 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 23 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 24 for Tool sprawl remediation: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-      </article>
-      <article class="prose-shopify mt-12 max-w-4xl card">
-      <h2>Consent, suppression, and margin checklist</h2>
-      <ul>
-      <li>Export consent timestamps and popup source tags before changing any sender</li>
-      <li>Recheck purchase eligibility before dispatch, cancel stale queued offers and deduplicate replayed purchase/cart events</li>
-      <li>Share one suppression calendar across email, SMS, and onsite layers</li>
-      <li>Cap discounts by cart value and customer discount-sensitivity history</li>
-      <li>Validate channel/purpose permission, opt-outs, quiet hours and applicable market requirements; generic checkout wording is not legal clearance</li>
-      <li>Read subscription pause, skip, and failed-payment state before replenishment sends</li>
-      <li>Exclude gift buyers from post-purchase replenishment and winback</li>
-      <li>Exclude employees, wholesale accounts, and test orders from lifecycle metrics</li>
-      <li>Use a documented engagement and suppression policy; 30–90 days is a planning example, not a universal sunset threshold</li>
-      <li>Reconcile platform-attributed revenue with Shopify net sales weekly</li>
-      <li>Track app costs as a percentage of contribution margin, not of revenue</li>
-      <li>Run a holdout on one flow per quarter if volume allows</li>
-      </ul>
-      <h2>App costs, margin, and the suppression tax</h2>
-      <p>Every additional app that can message a shopper adds a coordination tax. Consent stored in several tools can diverge; test propagation and dispatch checks alongside a written ownership map — which app owns capture, which owns lifecycle, which owns SMS urgency, which owns proof — plus shared suppression exports reviewed monthly.</p>
-      <p>Purchaser suppression is an important eligibility control, but no yield ranking is established here. An acquisition discount after purchase can be inappropriate. Verify order-state sync latency, pending-queue cancellation, refund/cancel behavior and replay handling with controlled test orders before any authorized limited production check.</p>
-      <p>Defend the stack budget in margin terms: total SaaS fees plus usage plus operator hours, against incremental contribution margin after discounts. Apps that cannot name the metric they move should be the first candidates for retirement at renewal.</p>
-      <h2>How each stack layer changes tool sprawl remediation</h2>
-      <h3>Capture layer</h3>
-      <p>Popups and quizzes should tag source and consent at the moment of capture so welcome branching and suppression downstream are possible. If tool sprawl remediation weakens that handoff, you will pay for it in duplicate offers later.</p>
-      <h3>Lifecycle layer</h3>
-      <p>Welcome through winback needs documented triggers, delays, and exclusions. Prefer the platform that makes exclusions visible to a marketer during sale week, not hidden in support tickets.</p>
-      <h3>SMS layer</h3>
-      <p>Treat SMS as a separately permitted channel: email silence grants no SMS permission. Before a proposed cart text, check current SMS purpose/channel permission, opt-outs, quiet hours, frequency limits and purchase exits. Assign one sender and queue owner per journey; cancel stale jobs and deduplicate event replays so another app cannot repeat the offer.</p>
-      <h3>Proof, loyalty, and analytics</h3>
-      <p>Review status and loyalty tier should suppress or reshape offers; analytics should reconcile platform attribution against Shopify net sales. If tool sprawl remediation breaks those reads, margin quietly leaks even while dashboards look green.</p>
-      </article>
-      <div class="mt-10 grid gap-4 md:grid-cols-3">
-        <a class="card" href="/apps"><h3 class="text-lg font-black text-white">App roster</h3><p class="mt-2 text-sm text-slate-300">21 apps compared</p></a>
-        <a class="card" href="/compare"><h3 class="text-lg font-black text-white">Battlecards</h3><p class="mt-2 text-sm text-slate-300">Head-to-head verdicts</p></a>
-        <a class="card" href="/use-cases"><h3 class="text-lg font-black text-white">Use cases</h3><p class="mt-2 text-sm text-slate-300">Flow playbooks</p></a>
-      </div>
-    </div>
+  <section class="container py-14 md:py-20">
+    <nav class="mb-8"><a class="link" href="/guides">Operating guides</a></nav>
+    <h1 class="hero-title">Tool sprawl remediation: retire an app without losing its job</h1>
+    <p class="mt-6 max-w-3xl text-xl text-cyan-100">Build an overlap inventory, prove replacement coverage, and separate a billing decision from a messaging cutover.</p>
+    <article class="prose-shopify card mt-12 max-w-5xl">
+      <h2>Start with a disputed job</h2>
+      <p>An app with a small bill may own a critical form; an expensive suite may contain one workflow nobody has documented. Audit responsibilities before deciding which subscription to cancel. This is a proposed remediation process, not a report of merchant audits or measured vendor results.</p>
+      <p>Choose one overlap, such as two welcome senders. Follow a signup from the visible form through its destination, offer and queued messages. Record what each tool actually does. A dormant campaign screen does not prove the app is unused: it may still write customer fields, render a widget or feed an agency export.</p>
+      <h2>Make an inventory that exposes dependencies</h2>
+      <table class="data-table"><thead><tr><th>Record</th><th>What to collect</th><th>Retirement question</th></tr></thead><tbody>
+      <tr><td>Storefront surface</td><td>Theme block, popup, embedded form, review widget and owner</td><td>What appears if the app or its embed disappears?</td></tr>
+      <tr><td>Sending job</td><td>Entry event, eligible audience, channel, pending queue and stop rules</td><td>Who sends after cutover, and who cancels the old queue?</td></tr>
+      <tr><td>Data dependency</td><td>Field writer, readers, event keys, export format and freshness</td><td>Does another workflow lose a field it still reads?</td></tr>
+      <tr><td>Commercial commitment</td><td>Invoice owner, renewal date, notice terms, usage and retained modules</td><td>Which charge actually ends, and when?</td></tr>
+      <tr><td>Recovery access</td><td>Configuration export, credentials owner, support contact and restore route</td><td>Can the old behavior be restored after cancellation?</td></tr>
+      </tbody></table>
+      <p>Include email, SMS, reviews, rewards, subscription events, service exceptions, analytics and middleware. Put unknown dependencies in the inventory with an owner and investigation step. Do not mark an app redundant merely because another product advertises the same category.</p>
+      <h2>Retain, replace, reduce or retire</h2>
+      <p><strong>Retain</strong> when a required job has no demonstrated replacement. <strong>Replace</strong> when another implementation reproduces the necessary behavior and recovery route. <strong>Reduce</strong> when a module or allowance can be removed while retaining the dependency. <strong>Retire</strong> when no live reader, surface or sending job depends on the app and contractual exit terms are understood.</p>
+      <p>For example, an onsite form and an email sender can have separate futures. Keeping the form requires a demonstrated transfer into the remaining sender; retiring it requires preserving the signup promise, source and channel permission in the replacement. Do not use a historical customer import as a new signup trigger. Link original event identifiers to migrated records so retries do not create another welcome offer.</p>
+      <h2>Prove coverage before changing the live sender</h2>
+      <ol>
+      <li>Export the incumbent configuration and permission provenance. Record active suppressions, pending jobs, offer expiry and customer preferences. An address or purchase record alone is not marketing permission.</li>
+      <li>In a non-sending rehearsal, trace a fresh signup, duplicate signup, purchase during a delay, opt-out before dispatch and delayed event replay. Compare expected recipients and exclusions with the incumbent.</li>
+      <li>Check missing or stale state. The replacement should stop and expose the failure rather than assume eligibility. Assign responsibility for correcting it and retrying only appropriate events.</li>
+      <li>Pause old entry points and cancel obsolete pending messages before enabling the new owner. Verify the pause reached every queue, including managed campaigns and external scheduled jobs.</li>
+      <li>Enable a limited authorized scope, inspect delivery and recipient errors, and retain a recovery manifest. Expand only after the owner can explain the traces.</li>
+      </ol>
+      <p>SMS remains a separately permitted channel. Email silence is not SMS eligibility. Preserve purpose, channel, opt-outs and applicable sending restrictions; test purchase cancellation and contact-pressure rules in every retained sender. A calendar coordinates planned campaigns but cannot itself enforce dispatch exclusions.</p>
+      <h2>Cancellation and rollback are different decisions</h2>
+      <p>Define a rollback trigger such as incorrect recipients, missing opt-outs or unresolved duplicates. Name who can disable the new workflow and inspect both queues. Restoring the incumbent is appropriate only after its state is reconciled; replaying every event since cutover can resend offers to people who already purchased or revoked permission.</p>
+      <p>Delay billing cancellation until exports, recovery access and retained dependencies are accounted for. Ask the supplier what data and configuration remain accessible after termination and record the response. Theme cleanup, credential revocation and deletion of personal data each need their own owner; uninstalling is not proof that every external copy or scheduled job is gone.</p>
+      <h2>Model savings that can actually occur</h2>
+      <p>Compare the same operating period and workload. Count charges that end, new usage and connector charges, one-time migration work, retained modules and operator time. Show transition overlap separately from steady-state cost. An annual prepaid fee may not yield immediate cash savings; a bundled review feature may still require the suite subscription.</p>
+      <p>Measure incorrect sends, failed transfers, support effort and time spent changing rules alongside costs. Reconcile platform-attributed orders with Shopify orders and refunds; reconciliation does not establish incremental revenue. Estimate causal effects with a suitable contemporaneous holdout where feasible, report uncertainty and accept an inconclusive result at low volume. Do not count discounts or messaging costs twice if already included in contribution.</p>
+      <h2>Handle product availability as a continuity question</h2>
+      <p>Checked 25 November 2026: the <a class="link" href="https://apps.shopify.com/privy">Shopify Privy listing</a> says the app is unavailable and directs support questions to Privy Operations. That establishes listing status, not closure of every existing account. Existing users should confirm account access, exports and service scope with support before planning a replacement. New buyers should not assume an installation route from an old stack diagram.</p>
+      <h2>Close the audit with an evidence packet</h2>
+      <p>Keep the before-and-after job inventory, sample event traces, cancelled queue evidence, permission reconciliation, billing terms and recovery instructions together. Give each unresolved dependency a named owner. Recheck after the first relevant renewal and after a major theme or journey change rather than repeating a fixed twenty-four-week checklist.</p>
+      <p>Use <a class="link" href="/guides/stack-architecture">stack architecture</a> to design responsibility boundaries, <a class="link" href="/guides/popup-to-email-handoff">popup handoff</a> for signup fields, <a class="link" href="/guides/seasonal-campaigns">seasonal governance</a> for overlapping offers and <a class="link" href="/guides/attribution">attribution</a> for measurement. The <a class="link" href="/apps">app directory</a> supplies research candidates, not a default replacement stack.</p>
+    </article>
   </section>
 </BaseLayout>
