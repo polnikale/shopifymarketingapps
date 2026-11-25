@@ -26,7 +26,7 @@ export const APPS: App[] = [
     "slug": "klaviyo",
     "name": "Klaviyo",
     "category": "Email & SMS automation",
-    "bestFor": "Evaluation brief: Stores needing deep ecommerce segmentation and proven Shopify-native flows",
+    "bestFor": "Evaluation brief: Demonstrate required ecommerce segments and Shopify-triggered journeys",
     "pricing": "Current quote required",
     "strengths": [
       "Acceptance check, not a verified capability: demonstrate real-time shopify sync with your store data.",
