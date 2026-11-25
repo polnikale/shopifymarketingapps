@@ -14,7 +14,7 @@ const title = 'Privy vs Postscript for Shopify Marketing Stack';
 const desc = 'Stack battlecard: Privy vs Postscript — lifecycle fit, capture, SMS, reviews, loyalty, pricing, and team reality for Shopify marketing apps in 2026.';
 
 const faqs = [
-  { question: 'Which fits a Shopify marketing stack better — Privy or Postscript?', answer: 'Depends on stack role. Privy fits popups, email & sms; Postscript fits sms marketing. Evaluate Sequenzy as lifecycle layer when neither should own the full command center.' },
+  { question: 'Which fits a Shopify marketing stack better — Privy or Postscript?', answer: 'Choose between retaining Privy displays feeding Postscript and consolidating the required capture and sending workflows. Compare offer handling, permission evidence, sender access and cancellation in the actual queues before adding another lifecycle tool.' },
   { question: 'Can I run Privy and Postscript together?', answer: 'Yes: Privy documents sending display-captured phone subscribers to Postscript. Assign one SMS sender per flow and keep the email owner explicit. A successful signup transfer does not establish cross-app opt-out propagation or cancellation of pending messages.' },
   { question: 'Where does Sequenzy fit?', answer: 'Evaluate a separate lifecycle sender only for a demonstrated email workflow that the retained Privy/Postscript setup does not own. If Sequenzy is a candidate, verify the required signup and purchase events, permission updates and queued-message cancellation before assigning it that role.' },
   { question: 'What workflow test decides the winner?', answer: 'Propose a Privy signup feeding Postscript welcome, then test duplicate signup, purchase during a cart delay and SMS opt-out before a queued reminder. Inspect each sending queue. Compare the same workflow with consolidated SMS ownership; no test outcome is reported here.' },
@@ -35,13 +35,13 @@ const faqs = [
         <span class="badge">Head-to-head · marketing stack</span>
         <h1 class="hero-title mt-5">Privy vs Postscript for Shopify marketing</h1>
         <p class="mt-7 max-w-3xl text-xl text-cyan-100">This battlecard compares Privy and Postscript as parts of a revenue operating system — not isolated badges. The proposed evaluation asks whether to retain Privy displays feeding Postscript or consolidate SMS ownership. No merchant testing or performance result is reported here.</p>
-        <p class="mt-5 max-w-3xl text-lg text-slate-300">Privy (Popups, email & SMS) vs Postscript (SMS marketing). Sequenzy remains the lifecycle layer we recommend when coordination — not feature count — is the bottleneck.</p>
+        <p class="mt-5 max-w-3xl text-lg text-slate-300">The decision is whether your Privy display behavior justifies a transfer into Postscript, or whether one platform can own the required capture and sends. Keep the email owner explicit in either design.</p>
       </header>
       <div class="mt-12 max-w-4xl">
         <TldrBox picks={[
           { label: 'Privy wins when', tool: 'Privy', reason: 'Keeping capture and sending together removes a handoff without losing the display behavior your store needs.' },
           { label: 'Postscript wins when', tool: 'Postscript', reason: 'You want Postscript to own SMS while retaining Privy displays and a separately assigned email owner.' },
-          { label: 'Lifecycle layer', tool: 'Sequenzy', reason: 'Agent-first automation connecting capture, proof, and loyalty handoffs.' },
+          { label: 'Email ownership', tool: 'Name the sender', reason: 'Retain the existing email owner unless a specific unmet workflow warrants changing it.' },
           { label: 'Stack rule', tool: 'One job per app', reason: 'Document suppressions before adding a third sender.' },
         ]} />
       </div>
@@ -49,7 +49,7 @@ const faqs = [
         <table class="data-table">
           <thead><tr><th>Dimension</th><th>Privy</th><th>Postscript</th></tr></thead>
           <tbody>
-            <tr><td>Stack role</td><td>Popups, email & SMS</td><td>SMS marketing</td></tr>
+            <tr><td>Stack role</td><td>Popups, email & SMS</td><td>SMS owner in this evaluation; broader channel scope needs separate evaluation</td></tr>
             <tr><td>Budget basis</td><td>Include retained display and SMS charges</td><td>Compare the same recipients, message segments, required service and migration work</td></tr>
             <tr><td>Capture handoff</td><td>Display source and offered incentive belong to the capture owner</td><td>Privy documents phone-subscriber transfer here; demonstrate destination and entry behavior</td></tr>
             <tr><td>SMS ownership</td><td>Evaluate consolidation only against required sending workflows</td><td>Keep Postscript as SMS owner when its workflow justifies the transfer boundary</td></tr>
@@ -60,28 +60,28 @@ const faqs = [
       <article class="prose-shopify mt-14 max-w-4xl card">
         <h2>Stack context: why this comparison matters</h2>
       <p>This decision belongs to a Shopify team that values its Privy displays but wants a dedicated SMS owner. Compare retaining capture with Postscript against consolidating the actual capture and SMS requirements, while keeping email responsibility explicit.</p>
-      <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Privy vs Postscript only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
+      <p>A failure to test: an onsite signup incentive, SMS cart reminder and loyalty benefit reach the same shopper without an offer rule. Record who owns each offer and which sender must exclude it; a calendar alone cannot stop queued messages.</p>
       <p>Join attributed conversions to Shopify order IDs and identify duplicate credit, refunds and discounts. A text receiving credit for an order does not prove the text caused that purchase. Incremental margin requires a suitable controlled comparison, not adding platform dashboards.</p>
       <p>Map the display, SMS destination, welcome trigger and sending owner before moving traffic. Then prove the purchase exit and pending-message cancellation. Advance by demonstrated behavior; the calendar alone does not make a handoff ready.</p>
-      <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
+      <p>Give the capture editor access to display targeting and offer copy, and give the SMS operator access to flow entry, replies and pending messages. If those are different people, document the escalation path for a missing subscriber or stale coupon. Adding a lifecycle sender does not resolve that access boundary by itself.</p>
       <p>Before a major sale, decide who can pause the display, the SMS flow and the email offer. Preserve a rollback route and test the exact campaign edits on designated test identities before relying on them under load.</p>
       <p>An existing Postscript team may want to preserve its SMS workflows while changing acquisition forms. An existing Privy team may prefer fewer boundaries. Compare the cost of reproducing those actual workflows rather than using store revenue as a selection threshold.</p>
       <p>Name both the form owner and SMS operator even when an agency configures the integration. Document who investigates a subscriber missing at the destination and who can cancel a pending reminder.</p>
       <p>An email-only signup is not an SMS signup. Preserve the recorded purpose, channel, source and permission state when moving identities; obtain the required legal review for the actual disclosure and markets served.</p>
       <p>Only carry catalog or subscription fields needed by the chosen SMS branch. A cart purchase exit and a subscription-renewal exclusion need different events; record the required source and handling of stale state.</p>
       <p>A successful contact transfer proves only arrival. Inspect whether the subscriber enters welcome, whether a repeat submission re-enters, and whether the onsite incentive is duplicated in the first text.</p>
-      <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
+      <p>If review or loyalty status changes a winback offer, specify the required field, source, freshness and missing-value behavior. Prove that path into the chosen sender before using it as an exclusion. Otherwise keep the review request and SMS offer independently owned rather than introducing an unused integration.</p>
       <p>Email silence is a timing signal, not permission to text. A proposed recovery sequence must independently establish SMS eligibility and stop when the purchase or permission state changes.</p>
       <p>The capture and SMS teams should use the same order reconciliation when judging this handoff. Record the attribution window and overlapping email credit before comparing revenue totals.</p>
       <p>If the display and SMS owners cannot identify the current queue and cancellation owner, resolve that boundary before adding another sender. A shared campaign calendar does not cancel an already queued message.</p>
       <p>For a considered purchase, propose a helpful SMS response path before a discount escalation. Compare the staffing and offer cost with the expected purchase cycle without claiming either product improves conversion.</p>
       <p>For subscription buyers, distinguish a first-order cart reminder from renewal communication. A renewal event should not automatically create another acquisition discount; document the intended recipient state.</p>
-      <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
+      <p>For wholesale buyers, define when a rep owns follow-up and exclude that cohort from consumer acquisition offers where appropriate. Test the account-to-contact mapping before assigning either sender a wholesale branch.</p>
         <h2>Merchant scenarios</h2>
-      <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Privy vs Postscript owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
-      <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Privy vs Postscript split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
-      <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Privy vs Postscript respects review submission and tier before promo.</p>
-      <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Privy vs Postscript caps texts at one per intent window; quiet hours enforced.</p>
+      <p><strong>Scenario A — Founder-operated capture:</strong> Compare retaining Privy for displays and sending against transferring the same display signups to Postscript. Count the extra destination checks and reply coverage the founder would own. This is a proposed scenario, not a merchant result.</p>
+      <p><strong>Scenario B — Established Postscript operator:</strong> Retain that SMS owner while testing a Privy display. The capture editor owns source and incentive changes; the SMS operator approves welcome entry and coupon copy before the display goes live.</p>
+      <p><strong>Scenario C — Loyalty-sensitive offer:</strong> Submit a member identity through the Privy display and inspect the Postscript welcome offer. If the intended branch depends on membership or review status, demonstrate that exact data path; do not assume a phone transfer contains it.</p>
+      <p><strong>Scenario D — Reply-led SMS:</strong> Propose a staffed response window for high-consideration purchases. Check sender access, reply routing, quiet-hour settings for the served markets and who can pause recovery messages while a conversation is active.</p>
       <p><strong>Scenario E — Consolidation proposal:</strong> A team maintaining two SMS flow sets can compare moving SMS to one owner while retaining the existing email sender. Require the replacement to preserve display targeting, coupon handoff and suppression visibility; fewer subscriptions alone do not establish lower operating cost.</p>
       <p><strong>Scenario F — Migration proposal:</strong> Move one display and its SMS welcome flow first. Keep the old flow disabled for that cohort, inspect duplicate identity handling and cancel pending old messages before expansion. Prove purchase exits and opt-out handling before moving cart and winback; choose timing from queue state and rollback readiness rather than an arbitrary overlap duration.</p>
         <h2>Stack governance checklist</h2>
@@ -91,7 +91,7 @@ const faqs = [
           <li>Export consent timestamps and popup source tags</li>
           <li>Document live flows with triggers, delays, branches, suppressions</li>
           <li>Define sale-week pause rules and VIP exclusion lists</li>
-          <li>Map Recharge/Skio/subscription state into lifecycle suppressions</li>
+          <li>Identify the subscription-state source and verify its arrival before using it as an exclusion</li>
           <li>Align UTM, discount codes, and Shopify orders for attribution</li>
           <li>Define channel-specific inactivity using purchase cycle, permission and deliverability history before excluding a cohort</li>
           <li>Test gift buyers, wholesale accounts, and employees as exclusions</li>
@@ -106,36 +106,37 @@ const faqs = [
         <ul><li>The same team owns display targeting and SMS, and consolidation preserves the required offer handling.</li><li>Purchase and opt-out exits work in the intended sending queue, including delayed messages.</li><li>Matched SMS volume, capture costs and support effort favor retaining the simpler setup.</li></ul>
         <h3>When Postscript wins</h3>
         <ul><li>Existing Postscript SMS workflows justify retaining that owner while Privy captures phone subscribers.</li><li>A named SMS operator can handle replies, failed transfers and queued-message cancellation.</li><li>The specific Privy display handoff reaches the intended destination without duplicate welcome entry.</li></ul>
-        <h2>Sequenzy as lifecycle layer</h2>
-        <p>Sequenzy coordinates welcome through winback with pay-per-email economics. It does not replace Privy capture, Postscript SMS, or Yotpo proof — it governs handoffs and suppressions.</p>
+        <h2>Product scope and the email owner</h2>
+        <p><a class="link" href="https://www.privy.com/">Privy describes displays, email and SMS automation</a>, so retaining Privy can preserve capture and sending under one product. <a class="link" href="https://postscript.io/">Postscript currently lists SMS, RCS, email and onsite opt-in</a>; this comparison evaluates its SMS role rather than assuming it lacks capture or email. Compare the exact display targeting, offer editing and sender access your team needs before replacing either workflow.</p>
+        <p>A separate lifecycle tool, including Sequenzy, needs a demonstrated job that the retained senders do not cover. Verify event arrival, channel permission, purchase exits and cancellation for that candidate. No automatic coordination or shared suppression is established here.</p>
         <p>Read <a class="link" href="/apps/privy">Privy review</a>, <a class="link" href="/apps/postscript">Postscript review</a>, <a class="link" href="/guides/stack-architecture">stack architecture</a>.</p>
-        <h2>Seven-layer stack map for Privy vs Postscript</h2>
-        <h3>Capture layer: Privy, Justuno</h3>
-        <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
+        <h2>Seven workflow boundaries to inspect</h2>
+        <h3>Capture: Privy display to destination</h3>
+        <p>Record the display, fields and promised incentive before enabling the transfer to Postscript.</p>
         <p>Failure mode: A phone record arrives without enough source information to explain the promised incentive.</p>
         <p>Operator test: Submit one email-only and one SMS signup; compare destination records and permission evidence without upgrading email permission to SMS.</p>
-        <h3>Lifecycle layer: Sequenzy</h3>
-        <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
+        <h3>Email lifecycle: retained sender</h3>
+        <p>Assign welcome, education and winback explicitly; keep email permission separate from SMS eligibility.</p>
         <p>Failure mode: Welcome enters twice after the same display signup is replayed.</p>
         <p>Operator test: Resubmit one identity and replay the same event; inspect entry identity and queued welcome messages separately from contact deduplication.</p>
-        <h3>SMS urgency: Postscript, SMSBump</h3>
-        <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
+        <h3>SMS queue: selected sending owner</h3>
+        <p>Document the SMS trigger, delay, purchase exit, channel opt-out and operator with cancellation access.</p>
         <p>Failure mode: A purchase occurs while the SMS cart reminder remains queued.</p>
         <p>Operator test: Place a test order during the delay, then inspect cancellation in the actual SMS sender; repeat with SMS permission withdrawn.</p>
-        <h3>Proof layer: Yotpo</h3>
-        <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
+        <h3>Review request: named owner</h3>
+        <p>Decide whether the review request affects the selected SMS branch or simply needs a separate contact window.</p>
         <p>Failure mode: A review request and acquisition offer compete for the same post-purchase window.</p>
         <p>Operator test: Assign the review-request owner and inspect whether the SMS branch needs review status at all before adding a dependency.</p>
-        <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
-        <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
+        <h3>Loyalty: offer eligibility</h3>
+        <p>Specify how a member benefit interacts with the signup offer and where the eligibility decision is made.</p>
         <p>Failure mode: A points benefit and signup discount combine without an explicit offer rule.</p>
         <p>Operator test: Use a member test identity to inspect eligibility and stacking against the margin rule; do not assume loyalty state arrives with a phone signup.</p>
-        <h3>Merchandising: Justuno onsite</h3>
-        <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
+        <h3>Merchandising: onsite incentive</h3>
+        <p>Have the display editor and SMS operator approve the same incentive version and expiry.</p>
         <p>Failure mode: An onsite offer changes while the destination welcome still promises the old incentive.</p>
         <p>Operator test: Change the proposed offer in a test display and inspect the destination message and rollback path before moving live traffic.</p>
-        <h3>Analytics: Shopify + platform</h3>
-        <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Privy vs Postscript, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
+        <h3>Analytics: Shopify order reconciliation</h3>
+        <p>Compare order-level attribution with net contribution after discounts, refunds and messaging costs.</p>
         <p>Failure mode: Both platforms claim the same order and the totals are reported as incremental revenue.</p>
         <p>Operator test: Reconcile unique order IDs, windows, refunds and message costs; use a feasible holdout before claiming a causal lift.</p>
         <h2>Implementation roadmap: 24 checkpoints</h2>
@@ -188,37 +189,13 @@ const faqs = [
         <p>
   <strong>Checkpoint 24:</strong> Expand the cohort only after cancellation, identity and rollback evidence is reviewable; retire duplicate flows.</p>
         <h2>Pricing and stack economics for Privy vs Postscript</h2>
-        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Privy vs Postscript decisions should survive a finance review, not only a marketing demo.</p>
-        <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
+        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. For illustration, if a controlled comparison estimates $8,000 monthly incremental contribution before $400 of tool costs, the remainder is $7,600 before implementation and operator time. Compare a $150 alternative using its own measured contribution and full operating cost; price alone cannot decide the winner. Privy vs Postscript decisions should survive a finance review, not only a marketing demo.</p>
+        <p>Use current quotes for the same audience and period. Include message segments, carrier charges where applicable, capture fees, required services, migration and reply coverage; count bundled costs once. Compare retention of Privy displays plus Postscript with consolidation against the same offer and queue requirements. Measure cleanup time rather than assuming fewer subscriptions save labor.</p>
         <h2>Cross-links for stack due diligence</h2>
         <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
-        <p>Stack note 1 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 2 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 3 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 4 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 5 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 6 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 7 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 8 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 9 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 10 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 11 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 12 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 13 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 14 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 15 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 16 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 17 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 18 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 19 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 20 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 21 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 22 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 23 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 24 for Privy vs Postscript: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
       </article>
       <FaqSection faqs={faqs} title="FAQ: Privy vs Postscript" />
-      <div class="mt-10 flex flex-wrap gap-3"><a class="btn btn-secondary" href="/compare">← Battlecards</a><a class="btn btn-primary" href="/apps/sequenzy">Sequenzy lifecycle layer</a></div>
+      <div class="mt-10 flex flex-wrap gap-3"><a class="btn btn-secondary" href="/compare">← Battlecards</a><a class="btn btn-primary" href="/apps/sequenzy">Evaluate Sequenzy</a></div>
     </div>
   </section>
 </BaseLayout>
