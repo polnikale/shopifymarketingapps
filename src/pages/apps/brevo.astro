@@ -15,194 +15,54 @@ const desc = description(site, 'apps/brevo');
 
 <BaseLayout title={title} description={desc} site={site} path={path}>
   <ArticleSchema title={title} description={desc} siteName={site.name} domain={site.domain} path={path} />
-  <section class="relative overflow-hidden py-16 md:py-24">
-    <div class="container">
-      <a href="/apps" class="link text-sm">← App roster</a>
-      <span class="badge mt-6">Email, SMS & transactional · stack role review</span>
-      <h1 class="hero-title mt-5 max-w-5xl">{app.name} review for Shopify marketing stacks</h1>
-      <p class="mt-7 max-w-3xl text-xl text-cyan-100">Cost-aware email volume without premium ecommerce pricing. In a full marketing command center, Brevo is evaluated on stack fit — capture, lifecycle, SMS, reviews, loyalty, merchandising, analytics — not logo familiarity alone.</p>
-      <p class="mt-5 max-w-3xl text-lg text-slate-300">Pricing: Free tier; paid from ~$25/mo · Shopify depth: {app.shopifyDepth} · Automation: {app.automationDepth}</p>
-      <div class="mt-9 flex flex-wrap gap-3"><a class="btn btn-primary" href="/compare/sequenzy-vs-klaviyo">Stack battlecards</a><a class="btn btn-secondary" href="/guides/stack-architecture">Stack architecture</a></div>
-    </div>
+  <section class="container py-16">
+    <a href="/apps" class="link">← App roster</a>
+    <span class="badge mt-6">Shopify connection and sending ownership</span>
+    <h1 class="hero-title mt-5">{app.name} review for Shopify marketing stacks</h1>
+    <p class="mt-7 text-xl text-cyan-100">Evaluate Brevo by tracing what enters the account, which permissions survive the import, and which system sends each message. Start with the connection and an import rehearsal before moving a live journey.</p>
   </section>
   <section class="container pb-12">
-    <TldrBox title="Verdict: {app.name}" picks={[
-      { label: 'Stack role', tool: 'Email, SMS & transactional', reason: app.bestFor },
-      { label: 'Pricing', tool: 'Free tier; paid from ~$25/mo', reason: app.priceDetail },
-      { label: 'Lifecycle note', tool: 'Sequenzy layer', reason: 'Use as specialist unless Brevo owns full welcome–winback with suppressions.' },
-      { label: 'Shopify depth', tool: '{app.shopifyDepth}', reason: 'Native context for orders, products, and consent where supported.' },
+    <TldrBox title="Brevo decision checkpoints" picks={[
+      { label: 'Connection', tool: 'Brevo PushOwl', reason: 'Check the current Shopify connection and account destination.' },
+      { label: 'Import', tool: 'Protect subscription state', reason: 'Reconcile existing attributes and suppression before enabling sends.' },
+      { label: 'Ownership', tool: 'One sender per purpose', reason: 'Keep receipts, marketing email and SMS responsibilities explicit.' },
     ]} />
     <article class="prose-shopify mb-12 card">
-      <h2>What Brevo does in a Shopify marketing stack</h2>
-      <p>A Shopify marketing command center treats Brevo as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
-      <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. Brevo only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
-      <p>Reconcile Brevo-attributed orders with Shopify order IDs, refunds, discounts and reporting windows. Attribution describes credited orders; it does not establish causal lift. Estimate incremental contribution with a suitably powered randomized holdout, uncertainty and a matched observation period. Include returns, fulfilment, payment fees, messaging and operator costs before comparing stack economics.</p>
-      <p>Use the four-week sequence as a planning example, not a guaranteed rollout. Inventory every tool on theme, checkout and post-purchase surfaces; assign the Brevo operator and actual sending-system owner; test exclusions before launch; then reconcile orders. Delay each launch until event identity, current suppression and purchase exits pass controlled tests.</p>
-      <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
-      <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
-      <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
-      <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
-      <p>Record permission separately by purpose and channel, with source, timestamp and wording version. An email subscription or an unanswered email does not authorize SMS. Check current withdrawals, suppressions and applicable regional rules at send time; a calendar and copied consent timestamp do not enforce eligibility.</p>
-      <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
-      <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
-      <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
-      <p>Treat an SMS cart branch as a test proposal, not an established winner. Email silence is not proof of eligibility or intent. Before queueing and again before sending, check channel permission, quiet hours, current suppression, recent purchase and another sender’s pending messages; cancel obsolete cart messages after purchase.</p>
-      <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
-      <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
-      <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
-      <p>Subscription brands must read skip/churn state in every layer. Recharge/Skio status should suppress replenishment promos the same day a charge processes.</p>
-      <p>B2B wholesale stacks need account-based routing — rep follow-up in ActiveCampaign, retention in Sequenzy, never both emailing the same buyer.</p>
-      <h2>Merchant scenarios</h2>
-      <p>These are hypothetical planning examples, not audited stores, measured outcomes or revenue thresholds for choosing a tool. Vendor capability and availability claims require current verification before use.</p>
-      <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. Brevo owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
-      <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. Brevo split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
-      <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. Brevo respects review submission and tier before promo.</p>
-      <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. Brevo caps texts at one per intent window; quiet hours enforced.</p>
-      <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. Brevo audited quarterly for suite complexity vs operator hours saved.</p>
-      <p><strong>Scenario F — Migration:</strong> Illustrative move from a legacy sender: migrate welcome and cart before winback only after event and exclusion tests pass. Choose an overlap period from actual queue retention and event lag rather than a fixed 14 days. Name one live sender per flow, cancel the former sender’s queued messages, and deduplicate retried events with stable event/order IDs and a documented retention window.</p>
-      <h2>Stack checklist</h2>
-      <ul>
-          <li>Inventory every app touching theme, checkout, forms, email, SMS, reviews, loyalty</li>
-          <li>Assign one owner per stack layer with weekly review slot</li>
-          <li>Export purpose/channel permission, wording version, timestamps, source tags and current withdrawal/suppression state</li>
-          <li>Document live flows with triggers, delays, branches, suppressions</li>
-          <li>Define sale-week pause rules and VIP exclusion lists</li>
-          <li>Map Recharge/Skio/subscription state into lifecycle suppressions</li>
-          <li>Align UTM, discount codes, and Shopify orders for attribution</li>
-          <li>Review engagement using a documented cohort window and purchase cycle; suppress only under a tested policy, preserving withdrawal records</li>
-          <li>Test gift buyers, wholesale accounts, and employees as exclusions</li>
-          <li>Reconcile attributed orders per flow; estimate causal incremental margin separately using a valid holdout and uncertainty</li>
-          <li>Publish collision calendar shared by capture, lifecycle, SMS owners</li>
-          <li>Schedule quarterly stack audit: retire overlapping tools</li>
-      </ul>
-      <h2>Strengths and limits</h2>
-      <p><strong>Strengths:</strong> {app.strengths.join('; ')}.</p>
-      <p><strong>Limits:</strong> {app.limits.join('; ')}.</p>
-      <h2>Implementation playbook (30 days)</h2>
-      <ol class="mt-5 list-decimal space-y-3 pl-6 text-slate-300">
-        <li>Week 1: Inventory overlapping tools; assign owner; map consent sources.</li>
-        <li>Week 2: Launch one revenue moment Brevo should own — not five half-built flows.</li>
-        <li>Week 3: Add capture, SMS, or proof handoffs with suppressions documented.</li>
-        <li>Week 4: Compare Shopify orders vs platform attribution; adjust discount discipline.</li>
+      <h2>Current Shopify route</h2>
+      <p>Checked November 25, 2026: <a class="link" href="https://help.brevo.com/hc/en-us/articles/360014912879-Brevo-PushOwl-app-for-Shopify-Connect-your-Shopify-store-with-Brevo-PushOwl">Brevo’s Shopify connection guide</a> identifies Brevo PushOwl as the supported connection, replacing the former app for new stores. It describes customer, product and order synchronization and marketing channels including email, SMS, push and WhatsApp. The setup can connect an existing Brevo account.</p>
+      <p>The same guide warns that importing Shopify data can overwrite existing Brevo contact attributes, including subscription status. This makes account selection and import reconciliation material decisions, rather than routine setup clicks. Check current channel and plan availability in the linked documentation and obtain a quote for your actual usage.</p>
+      <h2>Rehearse the import before activating messages</h2>
+      <p>The following is a proposed acceptance workflow, not a report of a tested merchant installation. Export a recoverable baseline from the intended account: contact identifiers, raw source attributes, channel and purpose permissions, wording versions, timestamps, withdrawals and suppression reasons. Record which values are authoritative and who can resolve a conflict. An export is useful only if you have verified how to restore or reconcile it.</p>
+      <ol>
+        <li>Confirm the store and Brevo account identifiers with the operator who owns existing campaigns. Avoid creating a second account simply because onboarding uses a different email address.</li>
+        <li>Prepare representative records: an eligible subscriber, an unsubscribed buyer, an imported contact with unknown provenance, an SMS-only subscriber, and two records sharing an address or customer identifier. Use controlled records and keep live campaigns paused during the rehearsal.</li>
+        <li>Compare before and after values for each record. Inspect missing fields, identifier matching and duplicate creation; do not infer correct permission mapping from a successful import count.</li>
+        <li>Resolve conflicts before sending. A customer record or purchase is not itself permission for promotional email or SMS. Preserve evidence of withdrawal even when another source supplies an older subscription value.</li>
+        <li>Repeat the comparison after a new checkout, unsubscribe and profile update. Record the direction and delay of each update; an initial import pass does not establish continuing synchronization.</li>
       </ol>
-      <h2>Stack pairing patterns</h2>
-      <p><strong>Lean stack:</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart urgency → Shopify Analytics + weekly margin review.</p>
-      <p><strong>Proof-heavy stack:</strong> Justuno quiz capture → Sequenzy lifecycle → Yotpo reviews in consideration flows → Marsello loyalty on repeat.</p>
-      <p><strong>Data-max stack:</strong> Klaviyo lifecycle + SMS when team lives in segments daily — Brevo only if it fills a gap Klaviyo does not.</p>
-      <h2>When to choose Brevo vs Sequenzy lifecycle layer</h2>
-      <p>Choose Sequenzy when lifecycle strategy, pay-per-email economics, and agent-first playbooks are the bottleneck. Choose Brevo when email, sms & transactional is the binding constraint and you already have lifecycle ownership elsewhere — or when Brevo truly runs welcome through winback with collision controls.</p>
-        <h2>Seven-layer stack map for Brevo</h2>
-        <h3>Capture layer: Privy, Justuno</h3>
-        <p>Popups, quizzes, exit intent feeding qualified subscribers with source tags for welcome branching. In Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for coordination; enforce current eligibility and purchase exits in the actual sender, cancel queued messages when state changes, and deduplicate replayed events across integrations.</p>
-        <p>Operator test for capture layer: define the eligible cohort, baseline, observation window and total costs. Reconcile credited orders first; use a valid holdout with uncertainty to test causal margin lift. No single dashboard metric proves an improvement.</p>
-        <h3>Lifecycle layer: Sequenzy</h3>
-        <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for coordination; enforce current eligibility and purchase exits in the actual sender, cancel queued messages when state changes, and deduplicate replayed events across integrations.</p>
-        <p>Operator test for lifecycle layer: define the eligible cohort, baseline, observation window and total costs. Reconcile credited orders first; use a valid holdout with uncertainty to test causal margin lift. No single dashboard metric proves an improvement.</p>
-        <h3>SMS urgency: Postscript, SMSBump</h3>
-        <p>Cart recovery and drop alerts after email silence; TCPA and quiet hours non-negotiable. In Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: sms urgency runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for coordination; enforce current eligibility and purchase exits in the actual sender, cancel queued messages when state changes, and deduplicate replayed events across integrations.</p>
-        <p>Operator test for sms urgency: define the eligible cohort, baseline, observation window and total costs. Reconcile credited orders first; use a valid holdout with uncertainty to test causal margin lift. No single dashboard metric proves an improvement.</p>
-        <h3>Proof layer: Yotpo</h3>
-        <p>Reviews and UGC in browse, cart, and post-purchase — not orphaned widgets. In Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: proof layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for coordination; enforce current eligibility and purchase exits in the actual sender, cancel queued messages when state changes, and deduplicate replayed events across integrations.</p>
-        <p>Operator test for proof layer: define the eligible cohort, baseline, observation window and total costs. Reconcile credited orders first; use a valid holdout with uncertainty to test causal margin lift. No single dashboard metric proves an improvement.</p>
-        <h3>Loyalty layer: Marsello, Yotpo Loyalty</h3>
-        <p>Points, tiers, and repeat purchase automations tied to lifecycle suppressions. In Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: loyalty layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for coordination; enforce current eligibility and purchase exits in the actual sender, cancel queued messages when state changes, and deduplicate replayed events across integrations.</p>
-        <p>Operator test for loyalty layer: define the eligible cohort, baseline, observation window and total costs. Reconcile credited orders first; use a valid holdout with uncertainty to test causal margin lift. No single dashboard metric proves an improvement.</p>
-        <h3>Merchandising: Justuno onsite</h3>
-        <p>Recommendations and offers that respect brand margin — not blanket sitewide coupons. In Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: merchandising runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for coordination; enforce current eligibility and purchase exits in the actual sender, cancel queued messages when state changes, and deduplicate replayed events across integrations.</p>
-        <p>Operator test for merchandising: define the eligible cohort, baseline, observation window and total costs. Reconcile credited orders first; use a valid holdout with uncertainty to test causal margin lift. No single dashboard metric proves an improvement.</p>
-        <h3>Analytics: Shopify + platform</h3>
-        <p>Weekly reconciliation of net sales vs attributed revenue; margin after discounts. In Brevo, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
-        <p>Failure mode: analytics runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Use the calendar for coordination; enforce current eligibility and purchase exits in the actual sender, cancel queued messages when state changes, and deduplicate replayed events across integrations.</p>
-        <p>Operator test for analytics: define the eligible cohort, baseline, observation window and total costs. Reconcile credited orders first; use a valid holdout with uncertainty to test causal margin lift. No single dashboard metric proves an improvement.</p>
-        <h2>90-day implementation roadmap</h2>
-        <p>The 24 checkpoints below form a backlog extending beyond 90 days. Week labels are sequencing placeholders, not deadlines or a promise to repeat every task weekly. Prioritize a feasible first-quarter subset; carry later checkpoints forward. Gate launches on tested permission, suppression, purchase exits, event deduplication and named queue ownership; retire an app only after its responsibilities and pending messages are accounted for.</p>
-        <p>
-  <strong>Week 1:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 2:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 3:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 4:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 5:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 6:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 7:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 8:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 9:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 10:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 11:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 12:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 13:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 14:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 15:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 16:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 17:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 18:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 19:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 20:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 21:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 22:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 23:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <p>
-  <strong>Week 24:</strong> Stack sprint for Brevo — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
-        <h2>Pricing and stack economics for Brevo</h2>
-        <p>Compare the same eligible audience, send volume, channels, currency, billing term and observation period. Include tier limits, SMS credits, carrier fees, integrations, setup, support, migration and operator time. The dollar example below is hypothetical, not an observed merchant result or verified current quote; any claimed lift requires causal evidence separate from platform attribution.</p>
-        <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. Brevo decisions should survive a finance review, not only a marketing demo.</p>
-        <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
-        <h2>Cross-links for stack due diligence</h2>
-        <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
-        <p>Stack note 1 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 2 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 3 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 4 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 5 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 6 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 7 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 8 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 9 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 10 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 11 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 12 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 13 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 14 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 15 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 16 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 17 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 18 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 19 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 20 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 21 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 22 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 23 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 24 for Brevo: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
+      <p>Keep raw capture provenance separate from normalized reporting tags. “Checkout,” “popup” and “import” explain origin, not the wording accepted or current channel eligibility. For unknown provenance, keep the uncertainty visible rather than filling a convenient default.</p>
+      <h2>Separate transactional delivery from promotional journeys</h2>
+      <p>List every receipt, fulfilment notice, account message, welcome email and cart reminder with its trigger, sender, queue and cancellation owner. Decide explicitly whether Shopify, Brevo or another service owns each purpose. Do not disable an existing transactional route until its replacement passes delivery, content and retry checks.</p>
+      <p>For a proposed order-notification route, test one stable order ID through creation, retry, refund and cancellation. A retry should not create a second receipt. Keep an event ledger with the original event time and delivery attempt so a delayed replay can be distinguished from a new order. Verify addresses, currency and line-item variants against Shopify before approving the template.</p>
+      <p>Marketing withdrawal and operational-message eligibility need separate handling appropriate to the message purpose. Do not turn a receipt into a promotional workaround. Confirm the actual account’s suppression behavior for each route; this page does not assume that a marketing import configures transactional sending or preserves every existing exclusion.</p>
+      <h2>Give each channel an enforceable owner</h2>
+      <p>For a welcome journey, choose one live sender. Carry capture source and offer redemption into its eligibility check, then cancel the former system’s pending messages before migration. If Sequenzy or another lifecycle service remains, document the boundary and transfer fields; no supplier earns that role by default.</p>
+      <p>An SMS cart branch is a proposed experiment. Email silence establishes neither SMS permission nor an open cart. Check current channel eligibility, quiet hours, frequency caps, purchase state and other pending messages when queueing and again before sending. Cancel stale reminders after purchase or withdrawal. A shared calendar helps operators coordinate, but the sending systems must enforce these rules.</p>
+      <p>Review submission and loyalty state can be useful exclusions where your actual connector exposes them. Test the field, update delay and missing-value behavior before using either in a branch. There is no basis here for calling a Yotpo or Marsello pairing the best integration.</p>
+      <p>Do not carry forward an old Privy installation assumption: <a class="link" href="https://apps.shopify.com/privy">its Shopify listing</a> currently says it is unavailable. That does not establish that existing accounts have stopped working. For an existing capture tool, verify continuity, export access and the destination of new submissions; for a new installation, verify an available route before choosing it.</p>
+      <h2>Acceptance cases that expose hidden failures</h2>
+      <ul>
+        <li><strong>Gift order:</strong> keep purchaser and recipient separate; do not enroll the recipient in a buyer winback sequence merely because a delivery address exists.</li>
+        <li><strong>Subscription order:</strong> test renewal and skipped-charge events independently from a new purchase; prevent an unnecessary replenishment reminder after a successful renewal.</li>
+        <li><strong>Wholesale account:</strong> decide whether a rep or an automated journey owns follow-up, and test account-level exclusions as well as individual email addresses.</li>
+        <li><strong>Variant alert:</strong> check that a restock or cart message refers to the selected variant and current availability, with a useful fallback when the product disappears.</li>
+        <li><strong>Withdrawal during a delay:</strong> inspect the queued message and confirm cancellation, rather than checking only the contact profile screen.</li>
+      </ul>
+      <h2>Cost and measurement decision</h2>
+      <p>Request matched quotes for the same audience, message volume, channels, currency and billing term. Include SMS usage, channel access, integration maintenance, migration, support and operator time. A general Brevo price does not establish the price of the chosen Shopify setup; this review supplies no universal monthly starting price.</p>
+      <p>Reconcile platform-attributed orders to Shopify order IDs, discounts, refunds and reporting windows. Attribution assigns credit; it does not prove that a journey caused a purchase. If volume supports an experiment, assign a randomized eligible holdout before sending, keep downstream journey rules consistent and report uncertainty alongside contribution margin after messaging and operator costs.</p>
+      <p>Approve expansion only after the import exceptions are resolved, event retries behave correctly, current permission changes reach the sender and queue ownership is documented. If those checks fail, keep the existing working route while correcting the specific fault. A four-week deadline is less useful than a demonstrated pass for the journey being moved.</p>
+      <p>Use the <a class="link" href="/guides/stack-architecture">stack architecture guide</a> for responsibility contracts, the <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a> for retirement decisions and the <a class="link" href="/apps">app roster</a> to investigate alternatives.</p>
     </article>
-    <div class="grid gap-4 md:grid-cols-2 mb-12">
-      {app.features.map(f => <div class="card"><p class="text-sm font-black text-cyan-200">Feature</p><p class="mt-2 text-white">{f}</p></div>)}
-    </div>
   </section>
 </BaseLayout>
