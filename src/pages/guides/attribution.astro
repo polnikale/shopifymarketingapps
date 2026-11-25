@@ -2,223 +2,81 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
 import { siteFromHost } from '../../content';
-
 const site = siteFromHost();
 const path = '/guides/attribution';
-const title = 'Shopify marketing attribution tools: 13 options compared';
-const desc = 'A practical Shopify attribution shortlist covering email, SMS, paid media, reviews, loyalty, and analytics tools—with pricing, tradeoffs, and a pilot plan.';
-
-const tools = [
-  ['Klaviyo', 'Email/SMS', 'Free tier; paid from about $20/mo', 'Best all-round retention attribution when Shopify events, flow revenue, and profiles need to live together.', 'Pros: deep Shopify event sync, flow-level revenue, predictive segments. Cons: profile-based pricing can climb; influenced revenue is not incrementality.'],
-  ['Sequenzy', 'Lifecycle email', 'From $19/mo; 2,500 emails free', 'A lean lifecycle layer for welcome, post-purchase, replenishment, and winback experiments.', 'Pros: pay-per-email economics, agent-first flow setup, clear sequence ownership. Cons: less Shopify-native depth than Klaviyo; pair it with a dedicated SMS tool.'],
-  ['Omnisend', 'Email/SMS/push', 'Free tier; Standard from about $16/mo', 'Fast SMB attribution across email, SMS, and push when prebuilt ecommerce journeys matter more than a custom data model.', 'Pros: quick Shopify install, product picker, practical reports. Cons: less flexible event analysis; SMS costs need a separate check.'],
-  ['Shopify Email', 'Native email', '10,000 free emails/mo; then about $1 per 1,000', 'A clean baseline for newsletters and sale sends inside Shopify Admin.', 'Pros: low cost, native product blocks, minimal setup. Cons: limited journey attribution and experimentation; not a full measurement layer.'],
-  ['Privy', 'Capture', 'Free tier; paid from about $30/mo', 'Capture-to-email attribution for stores testing popups, exit intent, and coupon handoff.', 'Pros: strong signup surfaces, source-aware offers, easy Shopify setup. Cons: shallow lifecycle reporting; popup conversions can overstate downstream value.'],
-  ['Justuno', 'On-site CRO', 'Custom/traffic-based plans', 'On-site personalization and quizzes where the question is which experience creates qualified revenue, not just more signups.', 'Pros: targeting, quizzes, recommendation logic. Cons: pricing is less transparent; requires clean UTMs and holdouts.'],
-  ['Postscript', 'SMS', 'Usage-based; plan plus message costs', 'SMS cart recovery and campaign attribution for Shopify-first DTC brands.', 'Pros: Shopify-native events, compliance tools, two-way replies. Cons: SMS-only economics; consent and quiet hours must be audited.'],
-  ['Attentive', 'Enterprise SMS', 'Custom enterprise pricing, commonly $500+/mo', 'High-volume SMS acquisition and orchestration with managed support.', 'Pros: premium acquisition tooling, send-time optimization, enterprise service. Cons: overkill for small catalogs; contract and implementation require a real pilot.'],
-  ['Yotpo Email & SMS', 'Retention suite', 'Free and paid tiers; modular pricing', 'Attribution for brands connecting review status, loyalty, email, and SMS in one ecosystem.', 'Pros: review and loyalty context in campaigns, useful consolidation. Cons: suite complexity; email analysis is not as deep as specialist platforms.'],
-  ['Marsello', 'Loyalty', 'Paid plans vary by store size', 'Repeat-purchase attribution when points, VIP tiers, and in-store/online loyalty are central.', 'Pros: tier-aware offers, loyalty reporting, Shopify focus. Cons: loyalty revenue is easily double-counted without a holdout cohort.'],
-  ['Triple Whale', 'Ecommerce analytics', 'Paid plans vary by store size', 'A merchant-facing view across Shopify, paid media, and blended performance metrics.', 'Pros: fast executive dashboard, channel aggregation, useful anomaly review. Cons: modeled metrics are not a causal study; validate against Shopify net sales.'],
-  ['Northbeam', 'Incrementality/attribution', 'Custom pricing', 'Larger brands needing multi-touch and incrementality analysis across paid channels.', 'Pros: stronger measurement workflow, media experimentation, cohort views. Cons: setup and cost demand volume, clean spend data, and an analyst owner.'],
-  ['GA4', 'Web analytics', 'Free; paid 360 edition', 'A flexible event and landing-page layer for acquisition paths that Shopify reports cannot explain alone.', 'Pros: broad ecosystem, custom events, campaign diagnostics. Cons: implementation drift, consent gaps, and modeled attribution make it unsuitable as the only source of truth.'],
-];
-
-
+const title = 'Shopify marketing attribution: reconcile before choosing tools';
+const desc = 'Separate order reconciliation, touchpoint identity and causal experiments so reports lead to defensible budget decisions.';
 ---
 
 <BaseLayout title={title} description={desc} site={site} path={path}>
   <ArticleSchema title={title} description={desc} siteName={site.name} domain={site.domain} path={path} />
   <section class="py-14 md:py-20">
     <div class="container">
-      <nav class="mb-8 text-sm"><a class="link" href="/guides">Guides</a><span class="mx-2 text-slate-400">/</span><span class="text-slate-400">Marketing attribution</span></nav>
-      <header class="max-w-4xl">
-        <span class="badge">2026 operator guide</span>
-        <h1 class="hero-title mt-5">Shopify marketing attribution tools: 13 options compared</h1>
-        <p class="mt-6 max-w-3xl text-xl text-cyan-100">Attribution is not a dashboard purchase. It is a measurement agreement: Shopify keeps the order ledger, channel tools explain touchpoints, and controlled pilots tell you what actually changed.</p>
-      </header>
-
-      <article class="prose-shopify mt-12 max-w-5xl card">
-        <h2>The short answer</h2>
-        <p>For most Shopify stores, start with Shopify Analytics plus GA4, choose one lifecycle owner such as Klaviyo, Sequenzy, or Omnisend, and add channel specialists only when they answer a specific commercial question. A platform claiming $40,000 in attributed revenue is reporting credit; it is not automatically $40,000 of incremental margin.</p>
-        <p>Use attribution to decide what to do next: suppress an email after an SMS click, hold out a loyalty offer, reduce discount overlap, or move budget between acquisition channels. If the report cannot change an operating decision, it is decoration.</p>
-
-        <h2>13 Shopify tools, matched to the job</h2>
-        <div class="not-prose overflow-x-auto">
-          <table class="w-full min-w-[780px] text-left text-sm">
-            <thead><tr class="border-b border-white/15 text-cyan-100"><th class="p-3">Tool</th><th class="p-3">Job</th><th class="p-3">Pricing signal</th><th class="p-3">Best fit</th></tr></thead>
-            <tbody>{tools.map((tool) => <tr class="border-b border-white/10 align-top"><td class="p-3 font-black text-white">{tool[0]}</td><td class="p-3 text-slate-300">{tool[1]}</td><td class="p-3 text-slate-300">{tool[2]}</td><td class="p-3 text-slate-300">{tool[3]}</td></tr>)}</tbody>
-          </table>
-        </div>
-
-        <h2>Tool-specific guidance</h2>
-        {tools.map((tool) => <section class="not-prose mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5"><h3 class="text-xl font-black text-white">{tool[0]} <span class="text-sm font-normal text-cyan-200">· {tool[1]}</span></h3><p class="mt-2 text-slate-300">{tool[3]}</p><p class="mt-2 text-sm text-slate-400">{tool[4]}</p></section>)}
-
-        <h2>Pros and cons by stack pattern</h2>
-        <div class="not-prose grid gap-4 md:grid-cols-3">
-          <div class="rounded-2xl border border-emerald-300/20 bg-emerald-300/5 p-5"><h3 class="font-black text-emerald-200">Lean stack</h3><p class="mt-2 text-sm text-slate-300">Shopify + GA4 + Sequenzy or Shopify Email.</p><p class="mt-3 text-sm text-slate-400">Pros: low cost, clear ownership, easy pilots. Cons: fewer modeled media insights.</p></div>
-          <div class="rounded-2xl border border-cyan-300/20 bg-cyan-300/5 p-5"><h3 class="font-black text-cyan-200">Retention stack</h3><p class="mt-2 text-sm text-slate-300">Klaviyo or Omnisend + Postscript + Yotpo or Marsello.</p><p class="mt-3 text-sm text-slate-400">Pros: rich customer context. Cons: overlap, consent collisions, and double-counted revenue.</p></div>
-          <div class="rounded-2xl border border-amber-300/20 bg-amber-300/5 p-5"><h3 class="font-black text-amber-200">Scale stack</h3><p class="mt-2 text-sm text-slate-300">Lifecycle platform + Triple Whale or Northbeam + paid media tests.</p><p class="mt-3 text-sm text-slate-400">Pros: better budget decisions. Cons: cost, data governance, and analyst dependency.</p></div>
-        </div>
-
-        <h2>A four-week attribution pilot</h2>
-        <p>This is an illustrative planning sequence, not a four-week proof of lift. Set sample size, purchase-cycle coverage, reporting lag and stopping rules before launch; extend observation when the data cannot support a decision.</p>
-        <ol>
-  <li>
-  <strong>Week 1 — ledger:</strong> export Shopify net sales, refunds, discounts, new/returning mix, and contribution-margin assumptions. Name one owner.</li>
-  <li>
-  <strong>Week 2 — instrumentation:</strong> standardize UTMs, coupon names, consent states, event timestamps, and channel suppression rules.</li>
-  <li>
-  <strong>Week 3 — test:</strong> choose one decision: email holdout, loyalty holdout, SMS-after-email rule, or paid audience split. Keep the offer and window fixed.</li>
-  <li>
-  <strong>Week 4 — reconcile:</strong> compare Shopify orders with platform-reported revenue, incremental lift, margin, unsubscribes, and repeat purchase. Keep, change, or retire the tool.</li>
-  </ol>
-        <p><strong>Pilot gate:</strong> do not sign an annual contract until the vendor can export raw events, explain its attribution window, identify modeled revenue, and show how consent deletion is handled. For custom-priced tools such as Attentive and Northbeam, ask for a sandbox or limited cohort rather than a full-store rollout.</p>
-
-        <h2>What to measure every week</h2>
+      <nav class="mb-8 text-sm"><a class="link" href="/guides">Guides</a><span class="mx-2 text-slate-400">/</span><span class="text-slate-400">Shopify marketing attribution: reconcile before choosing tools</span></nav>
+      <header class="max-w-4xl"><span class="badge">Operator guide</span><h1 class="hero-title mt-5">Shopify marketing attribution: reconcile before choosing tools</h1><p class="mt-6 max-w-3xl text-xl text-cyan-100">Separate order reconciliation, touchpoint identity and causal experiments so reports lead to defensible budget decisions.</p></header>
+      <article class="prose-shopify mt-14 max-w-4xl card">
+        <h2>Start with the decision, then the report</h2>
+        <p>Attribution assigns credit to observed touchpoints. Reconciliation checks whether systems describe the same orders and money. An experiment estimates what changes because of an intervention. Keep these jobs separate: a report can allocate credit correctly under its model while saying nothing about whether an email or advertisement created additional demand.</p>
+        <p>Write one decision before adding software: change a campaign budget, retire an overlapping sender, revise a loyalty offer or test a product-proof placement. Name the owner, eligible population, observation window and evidence needed to act. A dashboard that cannot inform that decision adds maintenance without resolving it.</p>
+        <h2>What the documented reports can tell you</h2>
+        <p><a class="link" href="https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/marketing-reports">Shopify marketing reports</a> summarize Online Store channel orders and provide marketing attribution views. Start by checking the report's channel scope and model rather than treating it as every sales channel's complete ledger.</p>
+        <p><a class="link" href="https://support.google.com/analytics/answer/10597962?hl=en">Google Analytics attribution settings</a> control how key-event credit is assigned, including model, eligible channels and lookback settings. Google's documentation distinguishes event-scoped reporting from user- and session-scoped dimensions. Record those choices before comparing reports. These documentation checks were made on November 25, 2026; neither source establishes incremental profit.</p>
+        <h2>Make an order reconciliation contract</h2>
+        <div class="overflow-x-auto"><table class="data-table"><thead><tr><th>Contract item</th><th>Decision to record</th></tr></thead><tbody>
+        <tr><td>Population</td><td>Store, sales channels, test orders, employee orders and wholesale inclusion; use the same cohort in each comparison.</td></tr>
+        <tr><td>Order key</td><td>Stable store and order identifiers; separate line items and transactions without duplicating the order total.</td></tr>
+        <tr><td>Money</td><td>Currency, tax, shipping, discounts, refunds and exchange handling; identify gross sales, net sales and contribution as different measures.</td></tr>
+        <tr><td>Time</td><td>Timezone, order versus payment date, refund booking date, extraction cutoff and reporting lag.</td></tr>
+        <tr><td>Credit</td><td>Model, eligible touchpoints, click/view rules, window and treatment of direct or unknown traffic.</td></tr>
+        <tr><td>Revisions</td><td>Extraction version and late-event policy so a restated report is distinguishable from a changed business result.</td></tr>
+        </tbody></table></div>
+        <p>Retain an order-level comparison with mismatch reasons: missing channel, duplicate event, currency conversion, refund timing, unmatched identity or window difference. Keep unresolved rows visible instead of distributing them proportionally across channels to make totals agree. Re-run after the declared lag and preserve the earlier extraction for audit.</p>
+        <h2>Illustrative arithmetic: credit cannot be added across apps</h2>
+        <p>Suppose one order has $100 in product value before a $10 discount, followed by a $20 refund. With tax and shipping excluded in this example, net product revenue is $70. If both an email platform and an SMS platform claim that order, adding their $70 claims yields $140 of reported credit for $70 of net revenue. That does not create a second order.</p>
+        <p>Keep the $70 once in the ledger and store each attribution claim as a separate view of it. Define product, fulfillment and payment costs before calling the remainder contribution. Compare estimated incremental contribution before tooling with the same-period app, usage and operator costs, without subtracting those costs again in both numerator and denominator. These numbers are an example, not store results.</p>
+        <h2>Identity: preserve unknowns rather than inventing joins</h2>
+        <p>Use documented identifiers and a declared join rule. An anonymous browser, authenticated customer and wholesale account are not automatically the same unit. Shared devices, guest checkout, changed email addresses and cross-device purchases can create missing or incorrect links. A coupon code can be shared; it is evidence of redemption, not reliable proof of the originating channel.</p>
+        <p>Report unmatched orders and the denominator behind every match rate. Segment missingness by device, channel and permission state where appropriate: a model trained on the observable subset may not describe unobserved shoppers. Do not infer a marketing identity or permission from a purchase alone. Minimize retained data and establish deletion and access handling with the responsible team.</p>
+        <p>For event ingestion, use stable event identifiers, event time and receipt time. Deduplicate retries and retain a correction path for late refunds. If client and server events describe the same purchase, verify the deduplication rule instead of counting both. A successful event in a sandbox does not prove the full production feed is complete.</p>
+        <h2>Choose tools by the missing evidence</h2>
         <ul>
-  <li>Shopify net sales and contribution margin after discounts</li>
-  <li>Incremental revenue versus a holdout, where volume allows</li>
-  <li>New-customer rate and 30/60-day repeat purchase</li>
-  <li>Blended MER alongside channel-reported ROAS</li>
-  <li>Unsubscribe, complaint, opt-out, and consent-error rates</li>
-  <li>Overlap: how many shoppers received two promotional touches in one intent window</li>
-  </ul>
-      </article>
-      <article class="prose-shopify mt-12 max-w-4xl card">
-      <h2>How each stack layer changes attribution honesty</h2>
-      <h3>Capture layer</h3>
-      <p>Popups and quizzes should tag source and consent at the moment of capture so welcome branching and suppression downstream are possible. If attribution honesty weakens that handoff, you will pay for it in duplicate offers later.</p>
-      <h3>Lifecycle layer</h3>
-      <p>Welcome through winback needs documented triggers, delays, and exclusions. Prefer the platform that makes exclusions visible to a marketer during sale week, not hidden in support tickets.</p>
-      <h3>SMS layer</h3>
-      <p>An SMS recovery test needs its own channel and purpose permission; email silence does not establish SMS eligibility. Check current opt-out, purchase and quiet-hour state before dispatch. Assign one sender per journey, cancel pending messages in the old tool, and deduplicate replayed events with a stable event or order key before evaluating cross-channel results.</p>
-      <h3>Proof, loyalty, and analytics</h3>
-      <p>Review status and loyalty tier should suppress or reshape offers; analytics should reconcile platform attribution against Shopify net sales. If attribution honesty breaks those reads, margin quietly leaks even while dashboards look green.</p>
-      <h2>90-day comparison plan</h2>
-      <p>The weeks below are illustrative. Required duration depends on event latency, buying cycle and eligible sample size; ninety days alone does not establish causality.</p>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>Weeks</th><th>Test</th><th>Gate</th></tr></thead>
-      <tbody>
-      <tr><td>1–2</td><td>Audit live tools, map consent, rebuild welcome and cart in both the incumbent and the challenger</td><td>Identical rules reproduce in both; exclusions visible</td></tr>
-      <tr><td>3–6</td><td>Post-purchase and winback with journey-specific purchaser exclusions and gift-buyer branches; retain required service messages</td><td>No duplicate touches in one intent window</td></tr>
-      <tr><td>7–10</td><td>Peak-season dry run: edit an exclusion during a simulated sale week</td><td>Marketer completes the edit without developer help</td></tr>
-      <tr><td>11–12</td><td>Reconcile Shopify orders vs platform attribution; holdout if volume allows</td><td>Incremental margin — not last-click — decides the winner</td></tr>
-      </tbody></table></div>
-      <p>Avoid a rushed peak-season migration. Set a rollout window from measured queue delays, event latency and rollback readiness rather than a fixed fourteen days. Keep one active sender per journey while comparing configurations with sends disabled in the challenger.</p>
-      <h2>Common follow-up questions</h2>
-      <h3>Can we run both tools instead of choosing?</h3>
-      <p>Sometimes — assign one active sender per journey and a named queue owner. Disable challenger sends, cancel incumbent queued messages before transfer, recheck current permission and purchase state at dispatch, and deduplicate replayed events with stable keys. A calendar alone does not stop a queued duplicate.</p>
-      <h3>What is the fastest way to test this on a real store?</h3>
-      <p>Rebuild welcome, cart, post-purchase, and winback with identical rules in a sandbox or a suppressed segment, then score exclusion visibility, Shopify event fidelity, and operator minutes. Four flows and one owner are an illustrative starting scope; allow time for queue delays, rollback tests and the buying cycle rather than treating two weeks as a universal deadline.</p>
-      <h3>How do we know it worked after ninety days?</h3>
-      <p>Use a randomized eligible holdout where feasible to estimate incremental contribution margin, with a prespecified window and uncertainty. A prior-period comparison is descriptive: seasonality, acquisition mix and offers can change the result. Include refunds, discounts, product and fulfillment costs, usage fees and operator hours on the same basis; track complaints and maintenance effort separately.</p>
-      <h2>Mistakes that make attribution honesty more expensive</h2>
-      <ul>
-      <li>Copying a competitor stack without matching order volume, catalog complexity, or team size</li>
-      <li>Buying for a feature matrix instead of the one leak that is actually costing margin</li>
-      <li>Letting two apps own the same journey because neither was explicitly assigned away from it</li>
-      <li>Judging success on platform-reported last-click revenue instead of Shopify net margin</li>
-      <li>Deferring list hygiene until deliverability degrades right before peak season</li>
-      <li>Signing annual contracts before the four-flow test produced a number</li>
-      </ul>
-      <p>Keep due diligence honest: <a class="link" href="/guides/tool-sprawl">the tool-sprawl audit</a> <a class="link" href="/guides/stack-architecture">stack architecture</a> <a class="link" href="/guides/list-hygiene">list hygiene</a> <a class="link" href="/guides/seasonal-campaigns">seasonal campaign governance</a> <a class="link" href="/guides/attribution">attribution honesty</a> <a class="link" href="/use-cases/welcome-series">welcome-series playbook</a>, and re-check official pricing pages before any annual commitment.</p>
-      <h2>Field notes from stack audits</h2>
-      <p>A proposed audit should check undocumented exclusions: compare purchaser windows in each tool and inspect pending queues. Different windows can explain inconsistent winback reporting; this is a diagnostic hypothesis, not a finding from merchant tests.</p>
-      <p>Next, inspect capture metadata. A generic "webform" source may conceal which offer and permission wording applied. Retain channel, purpose, source, timestamp and current subscription status; a source tag alone is not permission.</p>
-      <p>For cost review, split fees by layer and job rather than assuming which app is wasteful. Match the same contacts, sends, SMS destinations, seats, traffic, implementation and operator workload across options.</p>
-      <p>A proposed sale-week rehearsal should record who can pause a flow, whether queued messages are cancelled, and how long suppression propagation takes. Include required support and developer time in the comparison; no rehearsal results are claimed here.</p>
-      <h2>Common follow-up questions</h2>
-      <h3>Can we run both tools instead of choosing?</h3>
-      <p>Sometimes — assign one active sender per journey and a named queue owner. Disable challenger sends, cancel incumbent queued messages before transfer, recheck current permission and purchase state at dispatch, and deduplicate replayed events with stable keys. A calendar alone does not stop a queued duplicate.</p>
-      <h3>What is the fastest way to test this on a real store?</h3>
-      <p>Rebuild welcome, cart, post-purchase, and winback with identical rules in a sandbox or a suppressed segment, then score exclusion visibility, Shopify event fidelity, and operator minutes. Four flows and one owner are an illustrative starting scope; allow time for queue delays, rollback tests and the buying cycle rather than treating two weeks as a universal deadline.</p>
-      <h3>How do we know it worked after ninety days?</h3>
-      <p>Use a randomized eligible holdout where feasible to estimate incremental contribution margin, with a prespecified window and uncertainty. A prior-period comparison is descriptive: seasonality, acquisition mix and offers can change the result. Include refunds, discounts, product and fulfillment costs, usage fees and operator hours on the same basis; track complaints and maintenance effort separately.</p>
-      <h3>Do we need to replatform before peak season?</h3>
-      <p>Rarely. Stabilize suppressions and collision calendars first; migrations mid-peak multiply risk. Schedule structural changes for the quiet quarter after your biggest sale week.</p>
-      <h3>Who should own the decision?</h3>
-      <p>One named operator with a finance reviewer. Document agency responsibilities and escalation access so internal ownership remains clear.</p>
-      <h2>Terms that decide the outcome</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>Term</th><th>Why it matters here</th></tr></thead>
-      <tbody>
-      <tr><td>Purchaser suppression</td><td>Removing buyers from the relevant cart or acquisition offer after purchase, cancelling pending sends and rechecking current order state at dispatch; delayed sync needs a defined fail-closed or pause policy</td></tr>
-      <tr><td>Collision calendar</td><td>A shared schedule of which app messages which segment when, so two layers never fire the same offer in one window</td></tr>
-      <tr><td>Contribution margin</td><td>Define net revenue after discounts and refunds, subtract product, fulfillment and payment costs, then compare incremental contribution before tooling with matched app, usage and operator costs; do not deduct the same fees twice</td></tr>
-      <tr><td>Suppression window</td><td>The days after a purchase or offer during which a profile is excluded from overlapping messages</td></tr>
-      <tr><td>Consent state</td><td>The email and SMS permission record, with timestamps and source, that must survive any migration intact</td></tr>
-      <tr><td>Holdout</td><td>A randomly assigned eligible comparison group withheld from the tested intervention; retain required service messages and document other exposure, sample size and uncertainty</td></tr>
-      </tbody></table></div>
-      <p>If any of these are undefined for your store, define them before attribution honesty — they are cheaper to write down than to discover during a peak week.</p>
-      <h2>Vertical adjustments</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>Store type</th><th>Adjustment</th></tr></thead>
-      <tbody>
-      <tr><td>High-AOV (jewelry, furniture)</td><td>Education and proof before discounts; blanket % off trains wait-for-sale behavior</td></tr>
-      <tr><td>Fashion and apparel</td><td>Season, size, and returns data should shape audience logic before any send</td></tr>
-      <tr><td>Subscription boxes</td><td>Billing and delivery state gate every retention message</td></tr>
-      <tr><td>B2B and wholesale</td><td>Account, quote, and rep handoff context outranks consumer discount logic</td></tr>
-      <tr><td>Pet and consumables</td><td>Consumption windows beat calendar timing for replenishment</td></tr>
-      </tbody></table></div>
-      <p>Pair the vertical adjustment with the flow-level test above — attribution honesty resolves differently at $40k/mo than at $400k/mo even inside one vertical.</p>
-      <p>Keep due diligence honest: <a class="link" href="/guides/stack-architecture">stack architecture</a> <a class="link" href="/guides/list-hygiene">list hygiene</a> <a class="link" href="/guides/seasonal-campaigns">seasonal campaign governance</a> <a class="link" href="/guides/attribution">attribution honesty</a> <a class="link" href="/use-cases/welcome-series">welcome-series playbook</a> <a class="link" href="/guides/tool-sprawl">the tool-sprawl audit</a>, and re-check official pricing pages before any annual commitment.</p>
-      <h2>Scenarios worth replaying</h2>
-      <p><strong>Lean DTC ($30–50k/mo):</strong> assume one owner and capture feeding a short welcome path, with SMS cart tests only for separately eligible subscribers. Deployment time depends on integrations and queue tests; this revenue band is not a staffing or one-week rollout rule.</p>
-      <p><strong>Growth ($100–250k/mo):</strong> assume a named analyst is available in this example; revenue alone does not supply staffing or enough eligible observations for a useful holdout.</p>
-      <p><strong>Subscription brand:</strong> check current pause, skip, failed-payment and completed-charge state at dispatch before relevant replenishment promos; cancel queued messages when eligibility changes and retain required billing and service notices. If the platform cannot read that state without middleware, it is the wrong shape.</p>
-      <h2>Pricing deep-dive: model the bill, not the tier</h2>
-      <p>Headline pricing for a headline tier vs the bundle around it is the smallest line item in the decision. Model contacts, sends, SMS volume, seats, onsite usage, and the subscription fees of the capture, reviews, loyalty, and analytics apps that surround your lifecycle layer — then check official pricing pages for both platforms before budgeting, because tiers, allowances, and overage rates change without notice.</p>
-      <p>Two costs merchants routinely forget: overlapping app subscriptions (paying two tools for one job) and operator hours. A cheaper platform that requires weekly CSV cleanup and a developer for exclusion edits can cost more than a pricier one a marketer can safely change on the Friday before a sale week.</p>
-      <p>Compare matched all-in stack costs against estimated incremental contribution before those same tooling costs. Include discounts and refunds once, and separate usage and operator costs so they are not deducted again in the denominator. If a holdout is too small for a useful estimate, report uncertainty and operating outcomes rather than declaring a winning ROI.</p>
-      <h2>Decision table</h2>
-      <div class="overflow-x-auto"><table class="data-table">
-      <thead><tr><th>If your bottleneck is…</th><th>Lean toward</th><th>Why it matters</th></tr></thead>
-      <tbody>
-      <tr><td>Consent clarity and purchaser suppression</td><td>The tool that reads Shopify order state natively</td><td>Recheck current purchase and permission state before each relevant promotional send and cancel obsolete queued offers; preserve required service messages</td></tr>
-      <tr><td>Welcome and cart recovery depth</td><td>The tool your marketer can edit without a ticket</td><td>Sale-week editability is the real feature</td></tr>
-      <tr><td>Testing SMS after email silence</td><td>A separately permissioned SMS test with one queue owner and shared current exclusions</td><td>Email silence establishes neither SMS permission nor lift; check purchase, opt-out and quiet-hour state before dispatch</td></tr>
-      <tr><td>Proof and loyalty handoffs</td><td>The tool that reads review and tier state</td><td>Winback offers should respect loyalty status</td></tr>
-      <tr><td>Peak-season governance</td><td>The tool with visible exclusions and collision controls</td><td>BFCM punishes undocumented suppressions</td></tr>
-      <tr><td>Reporting you can defend to finance</td><td>The tool that reconciles with Shopify net sales</td><td>Platform last-click is not margin</td></tr>
-      </tbody></table></div>
-      <p>Read the table against your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting — not against feature counts. When both columns point at the same tool, name one owner and one metric before installing anything else around attribution honesty.</p>
-      <h2>Consent, suppression, and margin checklist</h2>
-      <ul>
-      <li>Export consent timestamps and popup source tags before changing any sender</li>
-      <li>Apply journey-specific purchaser exclusions, cancel obsolete queued offers and recheck current eligibility at dispatch; pause sends if state freshness is inadequate</li>
-      <li>Share one suppression calendar across email, SMS, and onsite layers</li>
-      <li>Cap discounts by cart value and customer discount-sensitivity history</li>
-      <li>Verify channel-specific permission, applicable quiet hours and opt-out handling with the responsible legal reviewer; wording alone does not certify compliance</li>
-      <li>Read subscription pause, skip, and failed-payment state before replenishment sends</li>
-      <li>Branch confirmed gift buyers away from self-use replenishment assumptions; test an appropriate gift-repeat path where permitted, and retain receipts, fulfillment and required service messages</li>
-      <li>Exclude employees, wholesale accounts, and test orders from lifecycle metrics</li>
-      <li>Choose an inactivity policy using buying cycle, reliable engagement signals and current permission; test exclusions before peak season rather than using a universal cutoff</li>
-      <li>Reconcile platform-attributed revenue with Shopify net sales weekly</li>
-      <li>Track app costs as a percentage of contribution margin, not of revenue</li>
-      <li>Run a holdout on one flow per quarter if volume allows</li>
-      </ul>
-      <h2>Source scope</h2>
-      <p>Shopify’s <a class="link" href="https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/marketing-reports">marketing reports documentation</a> explains attribution reporting; Google’s <a class="link" href="https://support.google.com/analytics/answer/10597962?hl=en">attribution guidance</a> describes how credit is assigned. Credit allocation is not a randomized estimate of incremental margin. The queue checks and planning examples here are proposed operating controls, not observed merchant results or legal certification. These sources do not verify the supplier prices or comparisons above.</p>
-      <h2>App costs, margin, and the suppression tax</h2>
-      <p>Every additional app that can message a shopper adds a coordination tax. Consent stored in several tools can drift; define a written ownership map — which app owns capture, which owns lifecycle, which owns SMS urgency, which owns proof — plus current suppression propagation checked before dispatch. Monthly exports alone cannot protect a queued message after an opt-out.</p>
-      <p>Purchaser suppression can prevent inappropriate acquisition discounts, but its value depends on the journey. Verify order-state sync latency with controlled test events, purchase-during-delay cases and replayed webhooks. Recheck current eligibility at dispatch and confirm both tools cancel pending sends; a successful sandbox event alone does not establish production behavior.</p>
-      <p>Defend the stack budget in margin terms: total SaaS fees plus usage plus operator hours, against incremental contribution margin after discounts. Apps that cannot name the metric they move should be the first candidates for retirement at renewal.</p>
+        <li><strong>Missing order totals:</strong> repair the export scope and reconciliation first. Another attribution model cannot fix an omitted sales channel.</li>
+        <li><strong>Missing journey context:</strong> ask the current sender for order-level claims, event timestamps, window settings and raw export examples. Judge the actual configuration rather than a generic best-platform ranking.</li>
+        <li><strong>Cross-channel budget question:</strong> evaluate whether a specialist can expose modeled versus observed results, spend inputs, identity rules and revisions. Require a sample mismatch investigation before buying.</li>
+        <li><strong>Unknown incremental return:</strong> design an experiment or state the limits of a descriptive comparison. More detailed credit allocation alone does not resolve causality.</li>
+        </ul>
+        <p>The <a class="link" href="/apps">app directory</a> is a research starting point, not an attribution ranking. Klaviyo, Sequenzy, Omnisend and other senders must demonstrate your export and event contract before selection; this guide does not assert comparative depth or current pricing. Request matched quotes for contacts, sends, destinations, seats, traffic, implementation and operator hours.</p>
+        <p>Old capture recommendations need an availability check: <a class="link" href="https://apps.shopify.com/privy">Privy's Shopify listing</a> says it is not currently available as of November 25, 2026. Existing installations need a continuity and export assessment, not an assumed new-install route. Retain historical source tags during any capture migration so a naming change does not appear to be a sudden channel performance change.</p>
+        <h2>Design a causal test around one intervention</h2>
+        <ol>
+        <li>Specify a decision and eligible population before assignment. Choose a randomization unit that limits cross-group contamination: customer, account or another defensible unit.</li>
+        <li>Define treatment and control, primary outcome, buying-cycle coverage, reporting lag, sample requirement and stopping rules. Keep required service messages in both groups.</li>
+        <li>Keep assignment stable. Log exposure, delivery failures and other promotions; do not drop non-openers or non-buyers after assignment to manufacture a responsive cohort.</li>
+        <li>Compare outcomes on the assigned population and report uncertainty. Include refunds, discounts and variable costs consistently. If the sample is too small, preserve the uncertainty rather than announcing a winner.</li>
+        <li>Record whether to expand, change or stop the intervention. Distinguish operational savings from estimated commercial lift.</li>
+        </ol>
+        <p>A prior-period comparison can describe change but is vulnerable to seasonality, acquisition mix, prices and inventory. A four-week or ninety-day pilot is not inherently enough evidence. For geo or media experiments, document spillover and other simultaneous campaigns with an analyst before treating the result as causal.</p>
+        <h2>Keep operational controls distinct from measurement</h2>
+        <p>Purchase state should cancel obsolete cart promotions; current channel and purpose eligibility should gate dispatch. An attributed click does not itself authorize SMS or prove that a shopper no longer needs an email. If testing SMS after email silence, use separately eligible recipients, current quiet-hour and opt-out checks, one queue owner and a declared comparison.</p>
+        <p>During sender comparisons, keep challenger sends disabled until ownership transfers. Cancel incumbent jobs, deduplicate replayed events and test purchase during delay. A collision calendar plans contact pressure; sender-side checks enforce it. Preserve required billing, fulfillment and support notices even when promotional treatment is withheld.</p>
+        <h2>Adapt the population to the business</h2>
+        <ul>
+        <li><strong>Subscriptions:</strong> separate first purchase from renewal, failed charge, pause and skip. Report whether the test concerns acquisition or retention rather than blending both.</li>
+        <li><strong>Gifts:</strong> purchaser and recipient may differ. A recipient's later order is not safely attributable to the purchaser's identity without a defensible link.</li>
+        <li><strong>Apparel:</strong> allow the relevant return window before final margin interpretation; inspect size and inventory changes between groups.</li>
+        <li><strong>High-value purchases:</strong> longer consideration and sparse orders can make short tests inconclusive. Report intervals rather than treating no detected difference as proof of no effect.</li>
+        <li><strong>B2B:</strong> account-level exposure and rep activity can cross individual profiles. Choose an assignment unit and revenue window that respect that sales process.</li>
+        </ul>
+        <h2>A practical acceptance sequence</h2>
+        <p>First reconcile one closed cohort at order level, including a partial refund and duplicate-event case. Next freeze model, currency, timezone and extraction settings and explain remaining mismatches. Then rehearse a controlled intervention with sends disabled and verify assignment, current eligibility, exposure logging and rollback. Launch only the agreed scope and observe for the predefined period.</p>
+        <p>A finance reviewer should be able to trace a reported result to its order cohort, cost definition and attribution settings. An operator should be able to pause the intervention without destroying the underlying records. Neither acceptance test requires replacing every app or signing an annual contract.</p>
+        <p>For proof-specific experiments, use the <a class="link" href="/guides/review-ugc">reviews and UGC guide</a>: invitation completion, media reuse rights and widget lift are different outcomes. For retirement decisions, use the <a class="link" href="/guides/tool-sprawl">tool-sprawl audit</a>. These are proposed procedures, not observations from merchant audits.</p>
       </article>
       <div class="mt-10 grid gap-4 md:grid-cols-3">
-  <a class="card" href="/apps">
-  <h3 class="text-lg font-black text-white">App roster</h3>
-  <p class="mt-2 text-sm text-slate-300">Compare Shopify marketing tools</p>
-  </a>
-  <a class="card" href="/compare">
-  <h3 class="text-lg font-black text-white">Battlecards</h3>
-  <p class="mt-2 text-sm text-slate-300">Head-to-head verdicts</p>
-  </a>
-  <a class="card" href="/use-cases/analytics">
-  <h3 class="text-lg font-black text-white">Analytics use case</h3>
-  <p class="mt-2 text-sm text-slate-300">Turn reporting into action</p>
-  </a>
-  </div>
+        <a class="card" href="/apps">App roster</a>
+        <a class="card" href="/guides/stack-architecture">Stack architecture</a>
+        <a class="card" href="/guides/tool-sprawl">Tool-sprawl audit</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
