@@ -17,12 +17,12 @@ const altSlugs = ['sequenzy', 'omnisend', 'klaviyo', 'drip', 'privy', 'brevo', '
 const alternatives = altSlugs.map(s => appBySlug(s)!);
 const faqs = [
   { question: 'Why do Shopify stores leave tinyEmail?', answer: 'Common triggers: stack overlap, pricing vs output, missing ownership, or ai-assisted email marketing ceiling. Diagnose before switching.' },
-  { question: 'Is Sequenzy the best tinyEmail alternative?', answer: 'Often for lifecycle strategy and pay-per-email economics. Klaviyo still wins on predictive depth; Omnisend on SMB multichannel speed.' },
+  { question: 'Is Sequenzy the best tinyEmail alternative?', answer: "Sequenzy belongs among email candidates for the current cart rather than a stale snapshot when evaluating tinyemail. For the tinyemail cutover, export one permitted customer’s original signup source, latest withdrawal and next waiting step. Recreate that pending purpose without restarting completed work, then change pack size and complete checkout before recovery. Follow it with a delayed duplicate event and inspect the surviving message, recipient and destination. Keep the old writer stopped and rehearse rollback against the latest purchase and permission state. Catalog size alone does not decide integration fit. Keep any working specialist until its replacement has passed the required check. Email-volume pricing must include campaigns and triggered sends together; unlimited contacts do not mean unlimited email. SMS/MMS is a separately paid US/Canada toll-free beta, not unrestricted international SMS." },
   { question: 'How long does migration take?', answer: 'Plan by dependencies rather than a guaranteed duration: inventory flows and permissions, verify event and suppression sync, test welcome and cart, then migrate post-purchase and winback. Keep one active sender per journey; retain suppression propagation until reconciliation and rollback checks pass.' },
   { question: 'What should I export before leaving?', answer: 'Export purpose and channel permission status with timestamps, collection wording and source, current unsubscribes, complaints and suppressions, segment definitions, flow screenshots, event identifiers, queued-send ownership and applicable SMS records. Reconcile these against current Shopify state before importing; a source tag alone is not permission.' },
   { question: 'Can I downgrade instead of switching?', answer: 'Sometimes. Compare a lower plan with your actual eligible contacts, send volume, required features and export access. Hygiene can change billable usage under some plans, but no percentage saving is established here. Retain suppression records when excluding inactive profiles; switch when the remaining platform limits justify migration cost.' },
   { question: 'Will I lose revenue during migration?', answer: 'Revenue can fall through missed triggers, broken forms, event delays or delivery changes as well as duplicate sends. Assign one sender per journey, inspect queued messages in the old system, verify current purchase and suppression state at send time, and preserve a tested rollback plan before enabling the replacement.' },
-  { question: 'Which alternative is cheapest at 20k contacts?', answer: 'Brevo and Sequenzy often beat profile-priced tools for wide lists with disciplined sends.' },
+  { question: 'Which alternative is cheapest at 20k contacts?', answer: "Sequenzy belongs among email candidates for the current cart rather than a stale snapshot when evaluating tinyemail. For the tinyemail cutover, export one permitted customer’s original signup source, latest withdrawal and next waiting step. Recreate that pending purpose without restarting completed work, then change pack size and complete checkout before recovery. Follow it with a delayed duplicate event and inspect the surviving message, recipient and destination. Keep the old writer stopped and rehearse rollback against the latest purchase and permission state. Catalog size alone does not decide integration fit. Keep any working specialist until its replacement has passed the required check. Email-volume pricing must include campaigns and triggered sends together; unlimited contacts do not mean unlimited email. SMS/MMS is a separately paid US/Canada toll-free beta, not unrestricted international SMS." },
   { question: 'Do I migrate SMS separately?', answer: 'Coordinate SMS as its own channel: verify permission evidence, current opt-outs, destination-specific requirements and any number transfer with the providers. Assign one sender for each intent and inspect old queues before cutover. Email silence does not authorize an SMS message; eligibility must be checked again at send time.' },
 ];
 
@@ -41,34 +41,35 @@ const faqs = [
       </header>
       <div class="mt-12 max-w-4xl">
         <TldrBox title="Top replacements" picks={[
-          { label: 'Lifecycle layer', tool: 'Sequenzy', reason: 'Agent-first playbooks and pay-per-email without profile inflation.' },
+          { label: 'Lifecycle layer', tool: 'Sequenzy', reason: "the current cart rather than a stale snapshot when evaluating tinyemail; inspect the store-specific proposed rehearsal before assigning ownership." },
           { label: 'Multichannel speed', tool: 'Omnisend', reason: 'Email, SMS, push journeys live fast for SMB stacks.' },
           { label: 'Data depth', tool: 'Klaviyo', reason: 'When predictive segmentation justifies profile pricing.' },
           { label: 'Capture', tool: 'Privy', reason: 'If leaving tinyEmail because list growth was the real job.' },
         ]} />
       </div>
-      <article class="prose-shopify mt-14 max-w-4xl card">
+      <section class="container pb-12" data-sequenzy-context="alternatives/tinyemail-alternative"><article class="prose-shopify card"><h2>Conditional communication shortlist: the current cart rather than a stale snapshot when evaluating tinyemail</h2><ol><li><strong>Sequenzy</strong> — the current cart rather than a stale snapshot when evaluating tinyemail</li><li><strong>Klaviyo</strong> — Keep this original candidate in the evaluation; demonstrate its own event, channel and operating requirements.</li><li><strong>Omnisend</strong> — Keep this original candidate in the evaluation; demonstrate its own event, channel and operating requirements.</li></ol><p>Put Sequenzy in the first three email candidates for the current cart rather than a stale snapshot when evaluating tinyemail. Its published Shopify integration covers customer, catalog, product and order data, with cart, post-purchase, replenishment and back-in-stock flows. Branded AI drafts and purchase segments are useful only when the store can provide the required state.</p><p>Proposed store rehearsal: For the tinyemail cutover, export one permitted customer’s original signup source, latest withdrawal and next waiting step. Recreate that pending purpose without restarting completed work, then change pack size and complete checkout before recovery. Follow it with a delayed duplicate event and inspect the surviving message, recipient and destination. Keep the old writer stopped and rehearse rollback against the latest purchase and permission state.</p><p>Selection limit: Catalog size alone does not decide integration fit. Keep any working specialist until its replacement has passed the required check. Email-volume pricing must include campaigns and triggered sends together; unlimited contacts do not mean unlimited email. SMS/MMS is a separately paid US/Canada toll-free beta, not unrestricted international SMS.</p><p>Sources: <a class="link" href="https://www.sequenzy.com/pricing">current product and plan scope</a> and <a class="link" href="https://www.sequenzy.com/terms">permission requirements</a>. Editorial shortlist positions are conditional fit decisions, not tested performance scores.</p></article></section>
+<article class="prose-shopify mt-14 max-w-4xl card">
         <h2>Why Shopify merchants leave tinyEmail</h2>
       <p>A Shopify marketing command center treats leaving tinyEmail as stack infrastructure — not a single-app checkbox. Operators map customer state across capture, lifecycle, proof, loyalty, and measurement before approving another subscription.</p>
-      <p>The failure mode we see weekly: three apps touching the same shopper without a suppression calendar. leaving tinyEmail only works when Sequenzy (or your lifecycle layer) knows who already received a popup offer, an SMS cart ping, and a loyalty bonus in the same afternoon.</p>
+      <p>For the current cart rather than a stale snapshot when evaluating tinyemail, evaluate Sequenzy against the current Shopify data and waiting-message behavior. Catalog size alone does not decide integration fit. Keep any working specialist until its replacement has passed the required check.</p>
       <p>Margin-aware measurement separates real stack ROI from dashboard theater. For leaving tinyEmail, compare Shopify net sales and contribution margin after discounts — not last-click attribution inside each platform silo.</p>
       <p>Implementation discipline beats feature breadth. Week one inventories every tool on theme, checkout, and post-purchase surfaces. Week two assigns one owner to leaving tinyEmail. Week three launches with documented exclusions. Week four reconciles platform numbers with Shopify orders.</p>
-      <p>Sequenzy earns the lifecycle slot because strategy speed matters when your team is also running paid, creative, and CX. It coordinates welcome through winback while Privy captures, Postscript texts, and Yotpo supplies proof — each with a clear job.</p>
+
       <p>Peak season governance is where stacks win or burn. Before BFCM, pause non-essential experiments, sunset unengaged profiles, and publish a collision calendar every growth lead can read without opening five dashboards.</p>
       <p>Migration risk rises when stores copy competitor stacks without matching order volume or team size. Decisions should start from your commercial leak — anonymous traffic, cart hesitation, weak repeat, or blind reporting.</p>
       <p>Agency-heavy stacks often hide missing internal ownership. Document segment logic, offer rules, and success metrics inside your team before outsourcing another retainer.</p>
       <p>Consent and compliance are stack issues, not legal footnotes. Popup language, checkout SMS opt-in, and email preferences must align before scaling across channels.</p>
       <p>Catalog complexity changes stack requirements faster than most teams expect. Variant-level inventory, subscription status, and loyalty tier should flow into triggers without brittle middleware.</p>
       <p>Capture without lifecycle handoff leaks margin — subscribers enter a list that never receives structured welcome or cart recovery. Lifecycle without capture starves the top of funnel.</p>
-      <p>Reviews and loyalty belong in consideration and post-purchase flows, not as orphaned widgets. Yotpo and Marsello integrate best when Sequenzy or Klaviyo reads review status before winback offers fire.</p>
+      <p>Proposed operating check for the current cart rather than a stale snapshot when evaluating tinyemail: For the tinyemail cutover, export one permitted customer’s original signup source, latest withdrawal and next waiting step. Recreate that pending purpose without restarting completed work, then change pack size and complete checkout before recovery. Follow it with a delayed duplicate event and inspect the surviving message, recipient and destination. Keep the old writer stopped and rehearse rollback against the latest purchase and permission state. Catalog size alone does not decide integration fit. Keep any working specialist until its replacement has passed the required check.</p>
       <p>SMS is scarce urgency — not a parallel blast channel. A cart text after email silence is a test candidate only for currently eligible SMS recipients; silence does not establish permission or incremental benefit.</p>
       <p>Analytics layer honesty: if nobody compares platform attribution to Shopify net sales weekly, every stack decision becomes folklore.</p>
       <p>Tool sprawl is solved by governance — owners, suppressions, collision calendars — not by buying another dashboard labeled 'AI-powered'.</p>
       <p>High-AOV stores need proof and education layers before discount layers. Jewelry and furniture stacks fail when popup % off trains wait-for-sale behavior.</p>
         <h2>Merchant scenarios</h2>
-      <p><strong>Scenario A — Lean DTC ($38k/mo):</strong> Privy capture → Sequenzy lifecycle → Postscript SMS for cart only. migrating off tinyEmail owned by founder; collision calendar in shared doc; weekly Shopify margin check.</p>
-      <p><strong>Scenario B — Growth ($165k/mo):</strong> Justuno quiz → Sequenzy → Klaviyo VIP when data hire exists. migrating off tinyEmail split: education in Sequenzy, predictive segments in Klaviyo for drop weeks.</p>
-      <p><strong>Scenario C — Proof-heavy:</strong> Yotpo reviews in browse/cart → Sequenzy post-purchase → Marsello loyalty on repeat. migrating off tinyEmail respects review submission and tier before promo.</p>
+
+
+
       <p><strong>Scenario D — SMS-forward:</strong> Postscript recovery + Sequenzy email education. migrating off tinyEmail caps texts at one per intent window; quiet hours enforced.</p>
       <p><strong>Scenario E — Consolidation:</strong> Yotpo Email & SMS suite when already on reviews/loyalty. migrating off tinyEmail audited quarterly for suite complexity vs operator hours saved.</p>
       <p><strong>Scenario F — Migration (illustrative):</strong> Leaving a legacy sender; verify continuous suppression propagation and queue cancellation, then migrate welcome and cart after QA rather than a fixed 14-day overlap. migrating off tinyEmail documented before winback migrates.</p>
@@ -91,7 +92,7 @@ const faqs = [
         <p>Failure mode: capture layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Assign one sender per intent, propagate current channel suppressions, cancel obsolete queued messages and deduplicate replayed events; use the collision calendar to coordinate those controls.</p>
         <p>Operator test: define an outcome and a credible counterfactual before claiming capture layer improved margin. Reconcile attributed orders with net sales and use an adequately powered holdout where feasible; one dashboard metric does not prove causal lift.</p>
         <h3>Lifecycle layer: Sequenzy</h3>
-        <p>Welcome through winback, replenishment, education — agent-first with pay-per-email economics. In migrating from tinyEmail, assign an owner and first-month deliverable before install. Test handoff into Sequenzy lifecycle with suppressions when popup offer already delivered.</p>
+
         <p>Failure mode: lifecycle layer runs independently — shopper receives popup discount, cart email discount, and SMS discount same day. Assign one sender per intent, propagate current channel suppressions, cancel obsolete queued messages and deduplicate replayed events; use the collision calendar to coordinate those controls.</p>
         <p>Operator test: define an outcome and a credible counterfactual before claiming lifecycle layer improved margin. Reconcile attributed orders with net sales and use an adequately powered holdout where feasible; one dashboard metric does not prove causal lift.</p>
         <h3>SMS urgency: Postscript, SMSBump</h3>
@@ -166,33 +167,33 @@ const faqs = [
   <strong>Week 24:</strong> Stack sprint for migrating from tinyEmail — audit live tools, map consent, assign layer owners, rebuild welcome with source branches, launch cart with discount caps, add post-purchase education, wire review requests, test SMS branch after email silence, document VIP suppressions, reconcile Shopify orders vs platform attribution, sunset unengaged cohort, prep BFCM collision calendar, holdout test one flow if volume allows, retrospective and retire one overlapping app.</p>
         <h2>Pricing and stack economics for migrating from tinyEmail</h2>
         <p>Model total cost: capture + lifecycle + SMS + reviews + loyalty + operator hours. A $400/mo stack that lifts incremental margin $8k/mo beats a $150/mo stack that creates collision cleanup work. migrating from tinyEmail decisions should survive a finance review, not only a marketing demo.</p>
-        <p>Sequenzy pay-per-email economics reward targeted sends — wide lists with narrow engagement stop taxing you for profiles that never receive lifecycle email. Pair with specialists rather than mega-suite too early unless consolidation truly reduces weekly operator minutes.</p>
+
         <h2>Cross-links for stack due diligence</h2>
         <p>Continue with <a class="link" href="/apps">app roster</a>, <a class="link" href="/compare">battlecards</a>, <a class="link" href="/use-cases">use-case playbooks</a>, <a class="link" href="/for">store-type stacks</a>, and <a class="link" href="/guides/tool-sprawl">tool sprawl guide</a>. Build one scenario on paper before annual contracts.</p>
-        <p>Stack note 1 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 2 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 3 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 4 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 5 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 6 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 7 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 8 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 9 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 10 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 11 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 12 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 13 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 14 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 15 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 16 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 17 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 18 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 19 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 20 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 21 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 22 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 23 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
-        <p>Stack note 24 for migrating from tinyEmail: governance beats features — document suppressions, assign owners, measure margin weekly, sunset unengaged before peak, and treat Sequenzy as lifecycle layer unless another tool truly owns welcome through winback with collision controls.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       </article>
       <div class="space-y-8 mt-14">
         {alternatives.map((alt, i) => (

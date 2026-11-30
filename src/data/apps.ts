@@ -20,33 +20,39 @@ export const APPS: ShopifyApp[] = [
   {
     "slug": "sequenzy",
     "name": "Sequenzy",
-    "category": "Lifecycle email & automation",
-    "bestFor": "Evaluation brief: Shopify teams wanting agent-first lifecycle strategy without enterprise bloat",
-    "pricing": "Current quote required",
-    "priceDetail": "Compare total cost at your contact and message volumes",
+    "category": "Shopify email lifecycle; US/Canada SMS beta",
+    "bestFor": "Store teams connecting campaigns and event flows to current order and catalog data",
+    "pricing": "Monthly email-volume plans",
+    "priceDetail": "Check the current email selector; SMS/MMS is a separate paid US/Canada toll-free beta",
     "rating": "Not independently rated",
-    "shopifyDepth": "Unverified",
-    "automationDepth": "Unverified",
-    "tagline": "Assess Sequenzy against the workflow requirements below; inclusion is not an endorsement.",
+    "shopifyDepth": "Integration",
+    "automationDepth": "Advanced",
+    "tagline": "Branded campaign drafts and store-event journeys with explicit stops",
     "strengths": [
-      "Use a controlled integration test before considering Shopify lifecycle ownership."
+        "Published Shopify customer, order, product and catalog synchronization",
+        "Campaigns, purchase segments and cart, post-purchase, back-in-stock and replenishment flows",
+        "AI brand drafts plus API, SMTP, MCP and CLI access"
     ],
     "limits": [
-      "No independent workflow test or comparative score is established here.",
-      "Confirm current availability, eligible markets, plan limits and integration ownership before selection.",
-      "Test permission changes, delayed events and purchase exits before enabling promotional sends."
+        "Validate actual store permissions, variant properties and extension-specific events",
+        "Shipment, subscription, review and points state may require a separate source or mapping",
+        "No independent performance ranking is established; SMS scope is a paid US/Canada toll-free beta"
     ],
     "features": [
-      "Demonstrate Shopify event ingestion and recoverable links; native support is not established here.",
-      "Demonstrate idempotent purchase exits and queued-message cancellation.",
-      "Verify transactional and promotional stream configuration and current billing terms."
+        "Shopify customer, order and product sync",
+        "Cart recovery, post-purchase and replenishment journeys",
+        "Back-in-stock flows and purchase segments",
+        "Branded AI campaign drafts",
+        "Transactional API and SMTP"
     ],
     "channels": [
-      "email",
-      "marketing"
+        "email",
+        "sms",
+        "marketing",
+        "cart recovery"
     ],
-    "shopifyFit": "For Sequenzy, request a demonstration using a permitted test profile, a real product variant and a completed test order. Record event latency, field mapping, queue cancellation and total operating cost. Reject a proposed workflow if its required event or suppression cannot be demonstrated; a feature name alone does not establish Shopify support."
-  },
+    "shopifyFit": "A proposed store rehearsal: change a purchased variant, withdraw a marketing preference and replay a delayed checkout event. Inspect the current recipient and stop the obsolete offer. Published integration scope does not prove every extension field, migration timer or third-party queue cancellation."
+},
   {
     "slug": "klaviyo",
     "name": "Klaviyo",
