@@ -14,6 +14,7 @@ const desc = description(site, 'use-cases/replenishment');
     <h1 class="hero-title mt-5 max-w-5xl">Replenishment reminders based on consumption</h1>
     <article class="prose-shopify mt-8 card">
 <p>A replenishment reminder should help a buyer avoid running out of a consumable. The operator needs a credible usage estimate, an order-level reset and a subscription check. A fixed percentage of an assumed depletion date is a hypothesis to test, not a universal trigger.</p>
+<aside class="card prose-shopify my-8"><h2>Replenishment candidates for replaceable supplies</h2><ol><li><a class="link" href="/apps/sequenzy">Sequenzy</a></li><li><a class="link" href="/apps/klaviyo">Klaviyo</a></li><li><a class="link" href="/apps/omnisend">Omnisend</a></li></ol><p>For a water-filter store, a single cartridge and a three-pack imply different supply estimates. Sequenzy lists replenishment reminders and purchase-based segments with Shopify synchronization, so it is the first candidate to evaluate for a product-family timer and a reset on the next confirmed order. Your team still supplies the consumption model and any installation date.</p><p>Compare Klaviyo second and Omnisend third using a queued reminder followed by a repeat order, a paused subscription and an out-of-stock replacement. Verify which fields actually arrive. A past subscription tag does not establish current coverage, and order attribution alone does not prove an incremental reorder.</p><p><a class="link" href="https://www.sequenzy.com/pricing">Current Sequenzy plans and published commerce features</a>, checked 30 November 2026. These are proposed checks, not completed merchant tests.</p></aside>
 <h2>Build the consumption record</h2>
 <p>Maintain a table with variant, pack quantity, unit of measure, expected usage range, source of the estimate and last update. Distinguish product instructions from observed reorder behavior: a reorder interval can reflect stocking up, gifting or a promotion rather than actual depletion. Do not turn a consumption estimate into medical, dietary or dosage advice.</p>
 <p>Use delivered quantity where reliable arrival data exists. If only purchase dates are available, explain that transit time adds uncertainty. Let customers choose a reminder date or frequency when possible; an explicit preference is more useful than pretending the system knows household consumption.</p>
@@ -34,4 +35,5 @@ const desc = description(site, 'use-cases/replenishment');
 <p>See <a href="/use-cases/post-purchase">post-purchase education</a> for onboarding and <a href="/use-cases/winback">winback</a> for a separate lapsed-customer decision.</p>
     </article>
   </section>
+
 </BaseLayout>

@@ -5,21 +5,25 @@ export const APPS: App[] = [
   {
     "slug": "sequenzy",
     "name": "Sequenzy",
-    "category": "Lifecycle email & automation",
-    "bestFor": "Evaluation brief: Shopify teams wanting agent-first lifecycle strategy without enterprise bloat",
-    "pricing": "Current quote required",
+    "category": "Commerce email; US/Canada SMS paid beta",
+    "bestFor": "Shopify teams coordinating event-based email journeys and a separately scoped SMS beta",
+    "pricing": "Email-volume plans with unlimited contacts; SMS/MMS is a separate paid-plan add-on",
     "strengths": [
-      "Use a controlled integration test before considering Shopify lifecycle ownership."
+      "Documented Shopify product, customer and order sync",
+      "Cart recovery, post-purchase and replenishment in the published feature list",
+      "Event flows, dynamic segments and transactional API/SMTP"
     ],
     "limits": [
-      "No independent workflow test or comparative score is established here.",
-      "Confirm current availability, eligible markets, plan limits and integration ownership before selection.",
-      "Test permission changes, delayed events and purchase exits before enabling promotional sends."
+      "Check event fields, consent transport and queued-send exits in your store",
+      "SMS/MMS beta uses a dedicated US/Canada toll-free number; confirm destination and verification eligibility",
+      "No independent merchant result or implementation-time claim is established here"
     ],
-    "shopifyFit": "For Sequenzy, request a demonstration using a permitted test profile, a real product variant and a completed test order. Record event latency, field mapping, queue cancellation and total operating cost. Reject a proposed workflow if its required event or suppression cannot be demonstrated; a feature name alone does not establish Shopify support.",
+    "shopifyFit": "Compare the documented Shopify integration against one controlled order, a refund and a delayed event. Confirm that identity, product variant and current permissions reach the flow, and that purchase or cancellation stops the intended reminder. Published features establish an evaluation starting point, not proof that every store-specific field or delivery event is supported.",
     "channels": [
       "email",
-      "marketing"
+      "sms",
+      "marketing",
+      "cart recovery"
     ]
   },
   {
